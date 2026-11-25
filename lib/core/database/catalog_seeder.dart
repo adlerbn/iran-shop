@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:isolate';
 
+import 'package:injectable/injectable.dart';
 import 'package:drift/drift.dart';
 import 'package:iran_shop_hub/core/database/app_database.dart';
 import 'package:iran_shop_hub/core/utils/persian_text_normalizer.dart';
@@ -17,6 +18,7 @@ class SeedBatchPayload {
   final List<NotificationsCompanion> notifications;
 }
 
+@singleton
 class CatalogSeeder {
   CatalogSeeder(this._db);
 

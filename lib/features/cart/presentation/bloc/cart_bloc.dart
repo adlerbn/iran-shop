@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
@@ -116,6 +117,7 @@ class CartState extends Equatable {
       ];
 }
 
+@injectable
 class CartBloc extends Bloc<CartEvent, CartState> {
   CartBloc({
     required this._repository,

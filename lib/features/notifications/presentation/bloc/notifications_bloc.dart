@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:iran_shop_hub/features/notifications/data/services/push_notification_service.dart';
@@ -79,6 +80,7 @@ class NotificationsState extends Equatable {
   List<Object?> get props => [items, isLoading];
 }
 
+@injectable
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   NotificationsBloc({
     required this._repository,

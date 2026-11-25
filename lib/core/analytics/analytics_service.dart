@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import 'package:equatable/equatable.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
@@ -63,6 +64,7 @@ abstract interface class AnalyticsService {
   });
 }
 
+@Singleton(as: AnalyticsService)
 class FirebaseAnalyticsService implements AnalyticsService {
   FirebaseAnalyticsService({required this._firebaseAvailable});
 

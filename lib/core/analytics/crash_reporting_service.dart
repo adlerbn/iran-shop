@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import 'package:equatable/equatable.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -40,6 +41,7 @@ abstract interface class CrashReportingService {
   });
 }
 
+@Singleton(as: CrashReportingService)
 class FirebaseCrashReportingService implements CrashReportingService {
   FirebaseCrashReportingService({required this._firebaseAvailable});
 

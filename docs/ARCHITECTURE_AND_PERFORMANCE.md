@@ -24,3 +24,6 @@
 ## ADR-4: پیاده‌سازی واقعی Firebase با Safe Bootstrap Fallback
 * **چالش:** طبق مستند تسک، ساخت پروژه در Firebase Console و قرار دادن کلید واقعی الزامی نیست اما پیاده‌سازی سرویس‌های Firebase الزامی است.
 * **راه‌حل:** `Firebase.initializeApp()` در `main.dart` با محافظ امن اجرا می‌شود. سرویس‌های `FirebaseAnalyticsService`، `FirebaseCrashReportingService` و `PushNotificationService` کد واقعی FlutterFire را صدا می‌زنند و هم‌زمان تمام رویدادها و خطاها را در یک Buffer محلی قابل مشاهده در صفحه **Diagnostics** ثبت می‌کنند تا در محیط بدون کلید Console هم اپ بدون کرش کار کند و قابل راستی‌آزمایی باشد.
+
+## تزریق وابستگی در زمان راه‌اندازی
+تابع `configureDependencies` وضعیت واقعی راه‌اندازی Firebase و نمونه دیتابیس را به GetIt می‌دهد. تست‌ها می‌توانند دیتابیس درون‌حافظه‌ای را از همین مسیر وارد کنند. سپس کد تولیدشده با `injectable` سرویس‌ها را به‌صورت Singleton، مخزن‌ها را به‌صورت Lazy Singleton و BLoCها و Cubit را به‌صورت Factory ثبت می‌کند. در نتیجه دو صفحه می‌توانند از یک مخزن بخوانند و هر کدام چرخهٔ عمر BLoC خود را مدیریت کنند.

@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
@@ -59,6 +60,7 @@ class AuthState extends Equatable {
   List<Object?> get props => [status, user, errorMessage];
 }
 
+@injectable
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc({
     required this._repository,

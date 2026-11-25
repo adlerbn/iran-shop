@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
@@ -10,6 +11,7 @@ import 'package:iran_shop_hub/features/products/domain/repositories/product_repo
 import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_event.dart';
 import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_state.dart';
 
+@injectable
 class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   ProductListBloc({
     required this._productRepository,

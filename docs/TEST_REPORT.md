@@ -3,13 +3,13 @@
 ## ۱. تحلیل استاتیک کد (`flutter analyze`)
 * **دستور اجراشده:** `fvm flutter analyze`
 * **قوانین فعال:** `package:very_good_analysis/analysis_options.yaml` (`very_good_analysis: ^11.0.0`)
-* **نتیجه:** `No issues found! (ran in 3.6s)` — **۰ خطا، ۰ هشدار**
+* **نتیجه:** `No issues found!` — **۰ خطا، ۰ هشدار**
 
 ---
 
 ## ۲. مجموعه تست‌های خودکار (`flutter test`)
 * **دستور اجراشده:** `fvm flutter test --reporter expanded`
-* **نتیجه کلی:** **۱۹ از ۱۹ تست با موفقیت پاس شد (`All tests passed!` در حدود ۲ ثانیه)**
+* **نتیجه کلی:** **۲۰ از ۲۰ تست با موفقیت پاس شد (`All tests passed!` در حدود ۲ ثانیه)**
 
 ### الف) تست‌های Core، نرمال‌سازی فارسی، Deep Link و Notification Routing
 فایل: `test/core/persian_normalizer_and_deeplink_test.dart`
@@ -41,3 +41,6 @@
 فایل: `test/widget/app_widgets_test.dart`
 1. `ProductCard`: نمایش نام، دسته‌بندی، نشانگر موجودی محدود، تعداد تصاویر و عملکرد دکمه علاقه‌مندی
 2. `CartPage`: نمایش اقلام، تعداد کل اقلام (`2 عدد`) و مبلغ نهایی محاسبه‌شده (`9,000,000 تومان`)
+
+### ث) راه‌اندازی وابستگی‌ها
+تست `test/core/service_locator_test.dart` همان تابع راه‌اندازی برنامه را با Firebase غیرفعال و SQLite در حافظه اجرا می‌کند. تست هویت دیتابیس تزریق‌شده، خواندن تعداد محصولات از Repository، اشتراک نمونه Repository و مستقل بودن دو نمونه ProductListBloc را بررسی می‌کند.

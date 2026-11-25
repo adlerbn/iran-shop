@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:injectable/injectable.dart';
 import 'package:drift/drift.dart';
 import 'package:iran_shop_hub/core/database/app_database.dart';
 import 'package:iran_shop_hub/core/utils/persian_text_normalizer.dart';
@@ -10,6 +11,7 @@ import 'package:iran_shop_hub/features/products/domain/entities/product_image.da
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
 import 'package:iran_shop_hub/features/products/domain/repositories/product_repository.dart';
 
+@LazySingleton(as: ProductRepository)
 class DriftProductRepository implements ProductRepository {
   DriftProductRepository(this._db);
 

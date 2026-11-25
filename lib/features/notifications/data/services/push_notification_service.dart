@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:injectable/injectable.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -8,6 +9,7 @@ import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/features/notifications/domain/entities/app_notification.dart';
 import 'package:iran_shop_hub/features/notifications/domain/repositories/notifications_repository.dart';
 
+@singleton
 class PushNotificationService {
   PushNotificationService({
     required this._repository,

@@ -1,8 +1,10 @@
+import 'package:injectable/injectable.dart';
 import 'package:drift/drift.dart';
 import 'package:iran_shop_hub/core/database/app_database.dart';
 import 'package:iran_shop_hub/features/favorites/domain/repositories/favorites_repository.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
 
+@LazySingleton(as: FavoritesRepository)
 class DriftFavoritesRepository implements FavoritesRepository {
   DriftFavoritesRepository(this._db);
 

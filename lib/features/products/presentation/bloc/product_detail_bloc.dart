@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
@@ -79,6 +80,7 @@ class ProductDetailState extends Equatable {
   List<Object?> get props => [status, detail, selectedImageIndex, errorMessage];
 }
 
+@injectable
 class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
   ProductDetailBloc({
     required this._productRepository,

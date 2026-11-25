@@ -1,8 +1,10 @@
+import 'package:injectable/injectable.dart';
 import 'package:drift/drift.dart';
 import 'package:iran_shop_hub/core/database/app_database.dart';
 import 'package:iran_shop_hub/features/notifications/domain/entities/app_notification.dart';
 import 'package:iran_shop_hub/features/notifications/domain/repositories/notifications_repository.dart';
 
+@LazySingleton(as: NotificationsRepository)
 class DriftNotificationsRepository implements NotificationsRepository {
   DriftNotificationsRepository(this._db);
 

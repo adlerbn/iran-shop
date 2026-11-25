@@ -1,9 +1,11 @@
+import 'package:injectable/injectable.dart';
 import 'package:drift/drift.dart';
 import 'package:iran_shop_hub/core/database/app_database.dart';
 import 'package:iran_shop_hub/features/cart/domain/entities/cart_item.dart';
 import 'package:iran_shop_hub/features/cart/domain/repositories/cart_repository.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
 
+@LazySingleton(as: CartRepository)
 class DriftCartRepository implements CartRepository {
   DriftCartRepository(this._db);
 
