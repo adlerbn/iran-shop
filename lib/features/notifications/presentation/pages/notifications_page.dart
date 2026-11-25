@@ -1,0 +1,180 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
+import 'package:iran_shop_hub/core/design_system/widgets/app_common_widgets.dart';
+import 'package:iran_shop_hub/core/utils/persian_text_normalizer.dart';
+import 'package:iran_shop_hub/features/notifications/domain/entities/app_notification.dart';
+import 'package:iran_shop_hub/features/notifications/presentation/bloc/notifications_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+class NotificationsPage extends StatelessWidget {
+  const NotificationsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'مرکز اعلان‌ها',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => context
+                .read<NotificationsBloc>()
+                .add(const NotificationsMarkedAllRead()),
+            child: const Text('خواندن همه'),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            color: context.colors.surfaceContainerHighest.withValues(alpha: 0.45),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'شبیه‌سازی دریافت اعلان آزمایشی (Local + FCM Handler):',
+                  style: context.textStyles.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Wrap(
+                  spacing: AppSpacing.xs,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    FilledButton.tonalIcon(
+                      onPressed: () => context.read<NotificationsBloc>().add(
+                            const NotificationSimulated(
+                              type: NotificationType.product,
+                              productId: 25,
+                            ),
+                          ),
+                      icon: const Icon(Icons.shopping_bag_outlined, size: 16),
+                      label: const Text('اعلان محصول'),
+                    ),
+                    FilledButton.tonalIcon(
+                      onPressed: () => context.read<NotificationsBloc>().add(
+                            const NotificationSimulated(
+                              type: NotificationType.general,
+                              topicId: 'flash-sale',
+                            ),
+                          ),
+                      icon: const Icon(Icons.campaign_outlined, size: 16),
+                      label: const Text('اعلان عمومی'),
+                    ),
+                    FilledButton.tonalIcon(
+                      onPressed: () => context.read<NotificationsBloc>().add(
+                            const NotificationSimulated(
+                              type: NotificationType.account,
+                            ),
+                          ),
+                      icon: const Icon(Icons.manage_accounts_outlined, size: 16),
+                      label: const Text('اعلان حساب کاربری'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: BlocBuilder<NotificationsBloc, NotificationsState>(
+              builder: (context, state) {
+                if (state.isLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (state.items.isEmpty) {
+                  return const AppEmptyState(
+                    icon: Icons.notifications_none_rounded,
+                    title: 'اعلانی وجود ندارد',
+                    subtitle:
+                        'از دکمه‌های بالا برای شبیه‌سازی اعلان محصول، عمومی یا حساب کاربری استفاده کنید.',
+                  );
+                }
+
+                return ListView.separated(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  itemCount: state.items.length,
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(height: AppSpacing.xs),
+                  itemBuilder: (context, index) {
+                    final item = state.items[index];
+                    final (icon, typeLabel) = switch (item.type) {
+                      NotificationType.product => (
+                          Icons.local_offer_outlined,
+                          'اعلان محصول',
+                        ),
+                      NotificationType.general => (
+                          Icons.campaign_outlined,
+                          'اعلان عمومی',
+                        ),
+                      NotificationType.account => (
+                          Icons.person_outline_rounded,
+                          'حساب کاربری',
+                        ),
+                    };
+
+                    return Card(
+                      color: item.isRead
+                          ? null
+                          : context.colors.primaryContainer
+                              .withValues(alpha: 0.25),
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: context.colors.primaryContainer,
+                          child: Icon(icon, color: context.colors.primary),
+                        ),
+                        title: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                item.title,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            if (!item.isRead)
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  color: context.colors.primary,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                          ],
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(height: 4),
+                            Text(item.body),
+                            const SizedBox(height: 6),
+                            Text(
+                              '$typeLabel • ${formatDateShort(item.receivedAt)}',
+                              style: context.textStyles.labelSmall?.copyWith(
+                                color: context.colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => context
+                            .read<NotificationsBloc>()
+                            .add(NotificationTapped(item)),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,43 @@
+# گزارش تست‌های انجام‌شده (Test Report)
+
+## ۱. تحلیل استاتیک کد (`flutter analyze`)
+* **دستور اجراشده:** `fvm flutter analyze`
+* **قوانین فعال:** `package:very_good_analysis/analysis_options.yaml` (`very_good_analysis: ^11.0.0`)
+* **نتیجه:** `No issues found! (ran in 3.6s)` — **۰ خطا، ۰ هشدار**
+
+---
+
+## ۲. مجموعه تست‌های خودکار (`flutter test`)
+* **دستور اجراشده:** `fvm flutter test --reporter expanded`
+* **نتیجه کلی:** **۱۹ از ۱۹ تست با موفقیت پاس شد (`All tests passed!` در حدود ۲ ثانیه)**
+
+### الف) تست‌های Core، نرمال‌سازی فارسی، Deep Link و Notification Routing
+فایل: `test/core/persian_normalizer_and_deeplink_test.dart`
+1. نرمال‌سازی حروف عربی/فارسی (`ي/ى/ئ` به `ی`، `ك` به `ک`) و حذف فاصله‌های اضافه
+2. فرمت‌بندی قیمت به تومان با جداکننده هزارگان
+3. پارس لینک اختصاصی محصول (`iranshop://product/42`)
+4. پارس لینک App Link محصول (`https://iranshop.hub/product/105`)
+5. پارس لینک‌های `cart`، `favorites`، `account`، `notifications` و `promo`
+6. هدایت دقیق هر ۳ نوع اعلان (`product`، `general`، `account`) به مسیر مقصد
+
+### ب) تست‌های دیتابیس SQLite (Drift) با ۱۰,۵۰۰ محصول و Repositoryها
+فایل: `test/features/database/catalog_and_repositories_test.dart` (اجرا روی `NativeDatabase.memory()`)
+1. تولید و درج ۱۰,۵۰۰ محصول در Background Isolate و عدم Seed مجدد غیرضروری
+2. صفحه‌بندی ۲۰تایی بدون هم‌پوشانی یا جاافتادگی در مرز صفحات
+3. جستجو + فیلتر دسته‌بندی + محدوده قیمت + مرتب‌سازی هم‌زمان
+4. ارائه هم‌زمان ۱۰۰ تا ۳۰۰ تصویر در `ProductDetail.images` برای محصولات مختلف
+5. افزودن/حذف علاقه‌مندی‌ها و Persist در SQLite
+6. اعمال قوانین موجودی سبد خرید (جلوگیری از خرید کالای ناموجود و سقف موجودی انبار)
+7. حفظ نشست کاربری در `LocalAuthRepository` پس از شبیه‌سازی اجرای مجدد
+
+### پ) تست‌های لایه BLoC و Analytics
+فایل: `test/features/bloc/blocs_test.dart`
+1. `ProductListBloc`: بارگذاری صفحه اول ۲۰تایی و دسته‌بندی‌ها
+2. `ProductDetailBloc`: بارگذاری گالری ۱۴۰ تصویری و ثبت رویداد `view_product`
+3. `CartBloc`: نمایش پیام هشدار هنگام عبور از سقف موجودی
+4. `AuthBloc`: ورود موفق و ثبت رویداد `login`
+
+### ت) تست‌های ویجت (Widget Tests)
+فایل: `test/widget/app_widgets_test.dart`
+1. `ProductCard`: نمایش نام، دسته‌بندی، نشانگر موجودی محدود، تعداد تصاویر و عملکرد دکمه علاقه‌مندی
+2. `CartPage`: نمایش اقلام، تعداد کل اقلام (`2 عدد`) و مبلغ نهایی محاسبه‌شده (`9,000,000 تومان`)
