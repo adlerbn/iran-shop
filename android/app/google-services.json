@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "273116884365",
+    "project_id": "iran-shop-hub-test",
+    "storage_bucket": "iran-shop-hub-test.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273116884365:android:591fab6e397406543761c4",
+        "android_client_info": {
+          "package_name": "com.iranshop.hub.iran_shop_hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYWfxcAC3nZbqBQrZZrbGmPsiwlUQVB_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -32,9 +32,9 @@ Future<void> main() async {
   // Seed 10,500 products in a background isolate if database is empty.
   await getIt<CatalogSeeder>().seedIfNeeded();
 
-  await getIt<PushNotificationService>().initialize();
+  final notificationRoute = await getIt<PushNotificationService>().initialize();
 
-  final initialRoute = await getIt<DeepLinkService>().getInitialRoute();
+  final initialRoute = notificationRoute ?? await getIt<DeepLinkService>().getInitialRoute();
 
   runApp(IranShopHubApp(initialRoute: initialRoute));
 }

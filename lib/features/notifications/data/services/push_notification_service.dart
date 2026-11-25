@@ -33,7 +33,7 @@ class PushNotificationService {
   static const _channelId = 'iran_shop_hub_channel';
   static const _channelName = 'اعلان‌های فروشگاه';
 
-  Future<void> initialize() async {
+  Future<String?> initialize() async {
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     const darwinInit = DarwinInitializationSettings();
     const initSettings = InitializationSettings(
@@ -75,12 +75,15 @@ class PushNotificationService {
             FirebaseMessaging.onMessageOpenedApp.listen(_onFcmMessageOpened);
         final initialMsg = await FirebaseMessaging.instance.getInitialMessage();
         if (initialMsg != null) {
-          await _onFcmMessageOpened(initialMsg);
+          final notification = _mapRemoteMessage(initialMsg);
+          await _recordRemoteOpen(notification);
+          return routeForNotification(notification);
         }
       } catch (e) {
         debugPrint('FCM setup fallback: $e');
       }
     }
+    return null;
   }
 
   Future<void> _onFcmForegroundMessage(RemoteMessage message) async {
@@ -90,8 +93,16 @@ class PushNotificationService {
 
   Future<void> _onFcmMessageOpened(RemoteMessage message) async {
     final notification = _mapRemoteMessage(message);
+    await _recordRemoteOpen(notification);
+    _routeController.add(routeForNotification(notification));
+  }
+
+  Future<void> _recordRemoteOpen(AppNotification notification) async {
     await _repository.addNotification(notification.copyWith(isRead: true));
-    await openNotification(notification);
+    await _analytics.logNotificationOpened(
+      notificationId: notification.id,
+      type: notification.type.name,
+    );
   }
 
   AppNotification _mapRemoteMessage(RemoteMessage message) {

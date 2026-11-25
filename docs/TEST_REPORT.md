@@ -44,3 +44,9 @@
 
 ### ث) راه‌اندازی وابستگی‌ها
 تست `test/core/service_locator_test.dart` همان تابع راه‌اندازی برنامه را با Firebase غیرفعال و SQLite در حافظه اجرا می‌کند. تست هویت دیتابیس تزریق‌شده، خواندن تعداد محصولات از Repository، اشتراک نمونه Repository و مستقل بودن دو نمونه ProductListBloc را بررسی می‌کند.
+
+### تست زنده Firebase روی Android 14
+
+در پروژهٔ آزمایشی `iran-shop-hub-test`، پیام واقعی FCM HTTP v1 به توکن نصب شبیه‌ساز Google Play ارسال شد. در پیش‌زمینه عنوان اعلان در سرویس اعلان Android مشاهده شد. در پس‌زمینه، لمس اعلان محصول ۱۰۵ را باز کرد. روی APK نهایی Release نیز پس از بستن پردازش با `am stop-app`، لمس پیام تازه مستقیماً صفحهٔ همان محصول با ۱۶۶ تصویر را باز کرد.
+
+در بیلد آزمایشی، فراخوانی Crashlytics.crash در بافر crash اندروید با FirebaseCrashlyticsTestCrash ثبت شد و اپ مجدداً اجرا شد. در شبکهٔ آزمایش، DNS برای app-measurement.com و firebase-settings.crashlytics.com آدرس مسدودشده برگرداند. دریافت رویداد Analytics و گزارش کرش در کنسول تأیید نشد.
