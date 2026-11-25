@@ -73,15 +73,14 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
         builder: (context, state) {
           return RefreshIndicator(
             onRefresh: () async {
-              context
-                  .read<ProductListBloc>()
-                  .add(const ProductListRefreshed());
+              context.read<ProductListBloc>().add(const ProductListRefreshed());
             },
             child: CustomScrollView(
               controller: _scrollController,
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
                 SliverAppBar(
+                  toolbarHeight: 72,
                   floating: true,
                   snap: true,
                   title: Column(
@@ -93,7 +92,9 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                       ),
                       if (state.totalCatalogCount > 0)
                         Text(
-                          context.strings.productsPerPage(state.totalCatalogCount),
+                          context.strings.productsPerPage(
+                            state.totalCatalogCount,
+                          ),
                           style: context.textStyles.labelSmall?.copyWith(
                             color: context.colors.onSurfaceVariant,
                           ),
@@ -136,46 +137,62 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                controller: _searchController,
-                                textInputAction: TextInputAction.search,
-                                decoration: InputDecoration(
-                                  hintText: context.strings.searchProductsByName,
-                                  prefixIcon: const Icon(Icons.search_rounded),
-                                  suffixIcon: state.filter.query.isNotEmpty
-                                      ? IconButton(
-                                          onPressed: () {
-                                            _searchController.clear();
-                                            context.read<ProductListBloc>().add(
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: context.colors.primaryContainer,
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppSpacing.sm),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: TextField(
+                                    controller: _searchController,
+                                    textInputAction: TextInputAction.search,
+                                    decoration: InputDecoration(
+                                      hintText:
+                                          context.strings.searchProductsByName,
+                                      prefixIcon: const Icon(
+                                        Icons.search_rounded,
+                                      ),
+                                      suffixIcon: state.filter.query.isNotEmpty
+                                          ? IconButton(
+                                              onPressed: () {
+                                                _searchController.clear();
+                                                context.read<ProductListBloc>().add(
                                                   const ProductListSearchChanged(
                                                     '',
                                                   ),
                                                 );
-                                          },
-                                          icon: const Icon(Icons.close_rounded),
-                                        )
-                                      : null,
+                                              },
+                                              icon: const Icon(
+                                                Icons.close_rounded,
+                                              ),
+                                            )
+                                          : null,
+                                    ),
+                                    onChanged: (val) => context
+                                        .read<ProductListBloc>()
+                                        .add(ProductListSearchChanged(val)),
+                                  ),
                                 ),
-                                onChanged: (val) => context
-                                    .read<ProductListBloc>()
-                                    .add(ProductListSearchChanged(val)),
-                              ),
+                                const SizedBox(width: AppSpacing.xs),
+                                FilledButton.icon(
+                                  onPressed: () => _openFilterSheet(state),
+                                  icon: state.filter.activeFilterBadgeCount > 0
+                                      ? Badge.count(
+                                          count: state
+                                              .filter
+                                              .activeFilterBadgeCount,
+                                          child: const Icon(Icons.tune_rounded),
+                                        )
+                                      : const Icon(Icons.tune_rounded),
+                                  label: Text(context.strings.filter),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: AppSpacing.xs),
-                            FilledButton.tonalIcon(
-                              onPressed: () => _openFilterSheet(state),
-                              icon: state.filter.activeFilterBadgeCount > 0
-                                  ? Badge.count(
-                                      count: state.filter.activeFilterBadgeCount,
-                                      child: const Icon(Icons.tune_rounded),
-                                    )
-                                  : const Icon(Icons.tune_rounded),
-                              label: Text(context.strings.filter),
-                            ),
-                          ],
+                          ),
                         ),
                         if (state.categories.isNotEmpty) ...[
                           const SizedBox(height: AppSpacing.sm),
@@ -188,8 +205,8 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                   const SizedBox(width: AppSpacing.xs),
                               itemBuilder: (context, index) {
                                 final cat = state.categories[index];
-                                final isSelected =
-                                    state.filter.categoryIds.contains(cat.id);
+                                final isSelected = state.filter.categoryIds
+                                    .contains(cat.id);
                                 return FilterChip(
                                   label: Text(cat.title),
                                   selected: isSelected,
@@ -203,12 +220,12 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                       nextSet.remove(cat.id);
                                     }
                                     context.read<ProductListBloc>().add(
-                                          ProductListFilterApplied(
-                                            state.filter.copyWith(
-                                              categoryIds: nextSet,
-                                            ),
-                                          ),
-                                        );
+                                      ProductListFilterApplied(
+                                        state.filter.copyWith(
+                                          categoryIds: nextSet,
+                                        ),
+                                      ),
+                                    );
                                   },
                                 );
                               },
@@ -226,47 +243,61 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                   state.filter.maxPrice != null)
                                 Chip(
                                   label: Text(
-                                    context.strings.priceTo(formatPriceToman(state.filter.minPrice ?? state.minBoundPrice), formatPriceToman(state.filter.maxPrice ?? state.maxBoundPrice)),
+                                    context.strings.priceTo(
+                                      formatPriceToman(
+                                        state.filter.minPrice ??
+                                            state.minBoundPrice,
+                                      ),
+                                      formatPriceToman(
+                                        state.filter.maxPrice ??
+                                            state.maxBoundPrice,
+                                      ),
+                                    ),
                                   ),
                                   onDeleted: () {
                                     context.read<ProductListBloc>().add(
-                                          ProductListFilterApplied(
-                                            state.filter.copyWith(
-                                              minPrice: () => null,
-                                              maxPrice: () => null,
-                                            ),
-                                          ),
-                                        );
+                                      ProductListFilterApplied(
+                                        state.filter.copyWith(
+                                          minPrice: () => null,
+                                          maxPrice: () => null,
+                                        ),
+                                      ),
+                                    );
                                   },
                                 ),
                               if (state.filter.sortBy != ProductSortBy.newest)
                                 Chip(
-                                  label: Text(
-                                    switch (state.filter.sortBy) {
-                                      ProductSortBy.newest => context.strings.newestFirst,
-                                      ProductSortBy.oldest => context.strings.oldestFirst,
-                                      ProductSortBy.priceAsc => context.strings.lowestPrice,
-                                      ProductSortBy.priceDesc => context.strings.highestPrice,
-                                    },
-                                  ),
+                                  label: Text(switch (state.filter.sortBy) {
+                                    ProductSortBy.newest =>
+                                      context.strings.newestFirst,
+                                    ProductSortBy.oldest =>
+                                      context.strings.oldestFirst,
+                                    ProductSortBy.priceAsc =>
+                                      context.strings.lowestPrice,
+                                    ProductSortBy.priceDesc =>
+                                      context.strings.highestPrice,
+                                  }),
                                   onDeleted: () {
                                     context.read<ProductListBloc>().add(
-                                          ProductListFilterApplied(
-                                            state.filter.copyWith(
-                                              sortBy: ProductSortBy.newest,
-                                            ),
-                                          ),
-                                        );
+                                      ProductListFilterApplied(
+                                        state.filter.copyWith(
+                                          sortBy: ProductSortBy.newest,
+                                        ),
+                                      ),
+                                    );
                                   },
                                 ),
                               TextButton.icon(
                                 onPressed: () {
                                   _searchController.clear();
                                   context.read<ProductListBloc>().add(
-                                        const ProductListFiltersCleared(),
-                                      );
+                                    const ProductListFiltersCleared(),
+                                  );
                                 },
-                                icon: const Icon(Icons.filter_alt_off_rounded, size: 16),
+                                icon: const Icon(
+                                  Icons.filter_alt_off_rounded,
+                                  size: 16,
+                                ),
                                 label: Text(context.strings.removeFilters),
                               ),
                             ],
@@ -275,7 +306,10 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                         Padding(
                           padding: const EdgeInsets.only(top: AppSpacing.xs),
                           child: Text(
-                            context.strings.matchingProductCount(state.products.length, state.totalMatchingCount),
+                            context.strings.matchingProductCount(
+                              state.products.length,
+                              state.totalMatchingCount,
+                            ),
                             style: context.textStyles.bodySmall?.copyWith(
                               color: context.colors.onSurfaceVariant,
                             ),
@@ -306,10 +340,11 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                 else if (state.status == ProductListStatus.failure)
                   SliverFillRemaining(
                     child: AppErrorState(
-                      message: state.errorMessage ?? context.strings.unknownError,
-                      onRetry: () => context
-                          .read<ProductListBloc>()
-                          .add(const ProductListStarted()),
+                      message:
+                          state.errorMessage ?? context.strings.unknownError,
+                      onRetry: () => context.read<ProductListBloc>().add(
+                        const ProductListStarted(),
+                      ),
                     ),
                   )
                 else if (state.products.isEmpty)
@@ -322,9 +357,9 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                       actionLabel: context.strings.clearFilters,
                       onAction: () {
                         _searchController.clear();
-                        context
-                            .read<ProductListBloc>()
-                            .add(const ProductListFiltersCleared());
+                        context.read<ProductListBloc>().add(
+                          const ProductListFiltersCleared(),
+                        );
                       },
                     ),
                   )
@@ -360,14 +395,15 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                         child: state.isLoadingMore
                             ? const CircularProgressIndicator()
                             : !state.hasMore
-                                ? Text(
-                                    context.strings.endOfListProducts(state.products.length),
-                                    style: context.textStyles.bodySmall
-                                        ?.copyWith(
-                                      color: context.colors.onSurfaceVariant,
-                                    ),
-                                  )
-                                : const SizedBox.shrink(),
+                            ? Text(
+                                context.strings.endOfListProducts(
+                                  state.products.length,
+                                ),
+                                style: context.textStyles.bodySmall?.copyWith(
+                                  color: context.colors.onSurfaceVariant,
+                                ),
+                              )
+                            : const SizedBox.shrink(),
                       ),
                     ),
                   ),
