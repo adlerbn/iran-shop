@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
@@ -14,9 +15,9 @@ class CartPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'سبد خرید',
-          style: TextStyle(fontWeight: FontWeight.w800),
+        title: Text(
+          context.strings.cart,
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
         actions: [
           BlocSelector<CartBloc, CartState, bool>(
@@ -27,7 +28,7 @@ class CartPage extends StatelessWidget {
                 onPressed: () =>
                     context.read<CartBloc>().add(const CartCleared()),
                 icon: const Icon(Icons.delete_sweep_outlined),
-                label: const Text('خالی کردن'),
+                label: Text(context.strings.clearCart),
               );
             },
           ),
@@ -41,10 +42,10 @@ class CartPage extends StatelessWidget {
           if (state.items.isEmpty) {
             return AppEmptyState(
               icon: Icons.shopping_cart_outlined,
-              title: 'سبد خرید شما خالی است',
+              title: context.strings.yourCartIsEmpty,
               subtitle:
-                  'محصولات موردنظر خود را به سبد خرید اضافه کنید. اطلاعات سبد پس از بستن برنامه حفظ می‌شود.',
-              actionLabel: 'مرور فروشگاه',
+                  context.strings.addProductsToYourCartYourItems,
+              actionLabel: context.strings.browseTheShop,
               onAction: () => context.go('/products'),
             );
           }
@@ -96,7 +97,7 @@ class CartPage extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'موجودی انبار: ${product.stock} عدد • قیمت واحد: ${formatPriceToman(product.price)}',
+                                      context.strings.unitPriceAndStock(product.stock, formatPriceToman(product.price)),
                                       style:
                                           context.textStyles.bodySmall?.copyWith(
                                         color: context.colors.onSurfaceVariant,
@@ -189,11 +190,11 @@ class CartPage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'تعداد کل اقلام',
+                            context.strings.totalQuantity,
                             style: context.textStyles.bodyMedium,
                           ),
                           Text(
-                            '${state.totalItemsCount} عدد',
+                            context.strings.itemsSummary(state.totalItemsCount),
                             style: context.textStyles.titleSmall?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -205,7 +206,7 @@ class CartPage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'مبلغ نهایی قابل پرداخت',
+                            context.strings.orderTotal,
                             style: context.textStyles.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -227,14 +228,14 @@ class CartPage extends StatelessWidget {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  'سفارش آزمایشی (${state.totalItemsCount} کالا به مبلغ ${formatPriceToman(state.totalPrice)}) ثبت شد.',
+                                  context.strings.demoOrderPlacedForItemsTotaling(state.totalItemsCount, formatPriceToman(state.totalPrice)),
                                 ),
                               ),
                             );
                             context.read<CartBloc>().add(const CartCleared());
                           },
                           icon: const Icon(Icons.check_circle_outline_rounded),
-                          label: const Text('ثبت سفارش آزمایشی'),
+                          label: Text(context.strings.placeDemoOrder),
                         ),
                       ),
                     ],

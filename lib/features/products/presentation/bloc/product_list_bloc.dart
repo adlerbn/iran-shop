@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 
 import 'package:injectable/injectable.dart';
@@ -80,7 +81,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       emit(
         state.copyWith(
           status: ProductListStatus.failure,
-          errorMessage: () => 'خطا در بارگذاری لیست محصولات: $e',
+          errorMessage: () => appLanguage.strings.couldNotLoadProducts(e),
         ),
       );
     }
@@ -192,7 +193,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       emit(
         state.copyWith(
           status: ProductListStatus.failure,
-          errorMessage: () => 'خطا در جستجو و فیلتر محصولات: $e',
+          errorMessage: () => appLanguage.strings.couldNotSearchOrFilterProducts(e),
         ),
       );
     }

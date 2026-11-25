@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:intl/intl.dart';
 
 /// Normalizes Arabic/Persian character variants and trims whitespace for fast,
@@ -19,7 +20,7 @@ String normalizePersianSearch(String input) {
 
 final NumberFormat _tomanFormatter = NumberFormat('#,###', 'en_US');
 
-String formatPriceToman(int price) => '${_tomanFormatter.format(price)} تومان';
+String formatPriceToman(int price) => appLanguage.strings.priceInTomans(_tomanFormatter.format(price));
 
 String formatDateShort(DateTime date) {
   final y = date.year.toString();

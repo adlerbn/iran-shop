@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
@@ -16,9 +17,9 @@ class FavoritesPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'علاقه‌مندی‌ها',
-          style: TextStyle(fontWeight: FontWeight.w800),
+        title: Text(
+          context.strings.favorites,
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
       body: BlocBuilder<FavoritesCubit, FavoritesState>(
@@ -29,10 +30,10 @@ class FavoritesPage extends StatelessWidget {
           if (state.items.isEmpty) {
             return AppEmptyState(
               icon: Icons.favorite_border_rounded,
-              title: 'لیست علاقه‌مندی‌ها خالی است',
+              title: context.strings.yourFavoritesListIsEmpty,
               subtitle:
-                  'محصولات موردعلاقه خود را با لمس آیکون قلب ذخیره کنید تا همیشه در دسترس باشند.',
-              actionLabel: 'مشاهده محصولات',
+                  context.strings.tapTheHeartOnAProductTo,
+              actionLabel: context.strings.browseProducts,
               onAction: () => context.go('/products'),
             );
           }

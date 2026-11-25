@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 
 import 'package:injectable/injectable.dart';
@@ -7,78 +8,8 @@ import 'package:iran_shop_hub/features/notifications/data/services/push_notifica
 import 'package:iran_shop_hub/features/notifications/domain/entities/app_notification.dart';
 import 'package:iran_shop_hub/features/notifications/domain/repositories/notifications_repository.dart';
 
-sealed class NotificationsEvent extends Equatable {
-  const NotificationsEvent();
-
-  @override
-  List<Object?> get props => [];
-}
-
-final class NotificationsStarted extends NotificationsEvent {
-  const NotificationsStarted();
-}
-
-final class _NotificationsUpdated extends NotificationsEvent {
-  const _NotificationsUpdated(this.items);
-
-  final List<AppNotification> items;
-
-  @override
-  List<Object?> get props => [items];
-}
-
-final class NotificationTapped extends NotificationsEvent {
-  const NotificationTapped(this.notification);
-
-  final AppNotification notification;
-
-  @override
-  List<Object?> get props => [notification];
-}
-
-final class NotificationSimulated extends NotificationsEvent {
-  const NotificationSimulated({
-    required this.type,
-    this.productId,
-    this.topicId,
-  });
-
-  final NotificationType type;
-  final int? productId;
-  final String? topicId;
-
-  @override
-  List<Object?> get props => [type, productId, topicId];
-}
-
-final class NotificationsMarkedAllRead extends NotificationsEvent {
-  const NotificationsMarkedAllRead();
-}
-
-class NotificationsState extends Equatable {
-  const NotificationsState({
-    this.items = const [],
-    this.isLoading = true,
-  });
-
-  final List<AppNotification> items;
-  final bool isLoading;
-
-  int get unreadCount => items.where((n) => !n.isRead).length;
-
-  NotificationsState copyWith({
-    List<AppNotification>? items,
-    bool? isLoading,
-  }) {
-    return NotificationsState(
-      items: items ?? this.items,
-      isLoading: isLoading ?? this.isLoading,
-    );
-  }
-
-  @override
-  List<Object?> get props => [items, isLoading];
-}
+part 'notifications_event.dart';
+part 'notifications_state.dart';
 
 @injectable
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
@@ -130,8 +61,8 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
     final notification = switch (event.type) {
       NotificationType.product => AppNotification(
           id: id,
-          title: 'پیشنهاد ویژه محصول #${event.productId ?? 15}',
-          body: 'موجودی جدید ثبت شد! برای مشاهده جزئیات و ۳۰۰ تصویر کالا کلیک کنید.',
+          title: appLanguage.strings.specialOfferOnProduct(event.productId ?? 15),
+          body: appLanguage.strings.backInStockTapToSeeProduct,
           type: NotificationType.product,
           receivedAt: now,
           isRead: false,
@@ -139,8 +70,8 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
         ),
       NotificationType.general => AppNotification(
           id: id,
-          title: 'اطلاعیه ویژه جشنواره فصلی',
-          body: 'تخفیف‌های شگفت‌انگیز امروز فعال شدند. جزئیات کمپین را ببینید.',
+          title: appLanguage.strings.seasonalFestivalUpdate,
+          body: appLanguage.strings.todaySDiscountsAreLiveSeeThe,
           type: NotificationType.general,
           receivedAt: now,
           isRead: false,
@@ -148,8 +79,8 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
         ),
       NotificationType.account => AppNotification(
           id: id,
-          title: 'به‌روزرسانی امنیتی و حساب کاربری',
-          body: 'وضعیت اشتراک و امتیاز حساب کاربری شما بررسی و به‌روزرسانی شد.',
+          title: appLanguage.strings.securityAndAccountUpdate,
+          body: appLanguage.strings.yourMembershipStatusAndPointsHaveBeen,
           type: NotificationType.account,
           receivedAt: now,
           isRead: false,

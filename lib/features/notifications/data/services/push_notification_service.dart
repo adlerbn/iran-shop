@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -31,7 +32,7 @@ class PushNotificationService {
   Stream<String> get navigationRoutes => _routeController.stream;
 
   static const _channelId = 'iran_shop_hub_channel';
-  static const _channelName = 'اعلان‌های فروشگاه';
+  static String get _channelName => appLanguage.strings.shopNotifications;
 
   Future<String?> initialize() async {
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -56,10 +57,10 @@ class PushNotificationService {
           .resolvePlatformSpecificImplementation<
               AndroidFlutterLocalNotificationsPlugin>();
       await androidPlugin?.createNotificationChannel(
-        const AndroidNotificationChannel(
+        AndroidNotificationChannel(
           _channelId,
           _channelName,
-          description: 'اعلان‌های محصولات، پیشنهادات و حساب کاربری',
+          description: appLanguage.strings.productUpdatesOffersAndAccountNotifications,
           importance: Importance.high,
         ),
       );
@@ -114,7 +115,7 @@ class PushNotificationService {
     );
     return AppNotification(
       id: message.messageId ?? 'fcm-${DateTime.now().microsecondsSinceEpoch}',
-      title: message.notification?.title ?? 'اعلان جدید',
+      title: message.notification?.title ?? appLanguage.strings.newNotification,
       body: message.notification?.body ?? '',
       type: type,
       receivedAt: DateTime.now(),
@@ -146,14 +147,14 @@ class PushNotificationService {
           id: notification.id.hashCode & 0x7FFFFFFF,
           title: notification.title,
           body: notification.body,
-          notificationDetails: const NotificationDetails(
+          notificationDetails: NotificationDetails(
             android: AndroidNotificationDetails(
               _channelId,
               _channelName,
               importance: Importance.high,
               priority: Priority.high,
             ),
-            iOS: DarwinNotificationDetails(),
+            iOS: const DarwinNotificationDetails(),
           ),
           payload: payload,
         );

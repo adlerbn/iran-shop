@@ -1,0 +1,359 @@
+{
+  "@@locale": "en",
+  "iranShopHub": "Iran Shop Hub",
+  "outOfStock": "Out of stock",
+  "onlyLeft": "Only {stock} left",
+  "@onlyLeft": {
+    "placeholders": {
+      "stock": {
+        "type": "Object"
+      }
+    }
+  },
+  "lowStockLeft": "Low stock ({stock} left)",
+  "@lowStockLeft": {
+    "placeholders": {
+      "stock": {
+        "type": "Object"
+      }
+    }
+  },
+  "inStock": "In stock",
+  "inStockAvailable": "In stock ({stock} available)",
+  "@inStockAvailable": {
+    "placeholders": {
+      "stock": {
+        "type": "Object"
+      }
+    }
+  },
+  "somethingWentWrong": "Something went wrong",
+  "tryAgain": "Try again",
+  "shop": "Shop",
+  "favorites": "Favorites",
+  "cart": "Cart",
+  "account": "Account",
+  "myAccount": "My account",
+  "priceInTomans": "{amount} tomans",
+  "@priceInTomans": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "premiumUserAliRezaei": "Premium user (Ali Rezaei)",
+  "standardUserSaraMohammadi": "Standard user (Sara Mohammadi)",
+  "enterAValidEmailAddressAndA": "Enter a valid email address and a password of at least 6 characters.",
+  "goldMember": "Gold member",
+  "silverMember": "Silver member",
+  "newMember": "New member",
+  "signInToYourAccount": "Sign in to your account",
+  "signInToManageYourProfileAnd": "Sign in to manage your profile and see your account details. You will stay signed in when you reopen the app.",
+  "accountSignIn": "Account sign-in",
+  "email": "Email",
+  "phoneNumber": "Phone number",
+  "memberSince": "Member since",
+  "signOut": "Sign out",
+  "favoriteProducts": "Favorite products",
+  "products": "{count} products",
+  "@products": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "myCart": "My cart",
+  "items": "{count} items",
+  "@items": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "receivedNotifications": "Received notifications",
+  "unread": "{count} unread",
+  "@unread": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "view": "View",
+  "firebaseEventsErrorsAndDeepLinks": "Firebase events, errors and deep links",
+  "signInWithADemoAccount": "Sign in with a demo account",
+  "chooseADemoAccountBelowOrEnter": "Choose a demo account below or enter your own email address.",
+  "enterAValidEmailAddress": "Enter a valid email address",
+  "password": "Password",
+  "useAtLeastCharacters": "Use at least 6 characters",
+  "signIn": "Sign in",
+  "addedToCartItems": "Added to cart ({count} items)",
+  "@addedToCartItems": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "cartQuantityUpdated": "Cart quantity updated",
+  "thisProductIsOutOfStock": "This product is out of stock.",
+  "youHaveSelectedAllAvailableUnits": "You have selected all {count} available units.",
+  "@youHaveSelectedAllAvailableUnits": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "productNotFound": "Product not found.",
+  "orderQuantityCannotExceedTheUnitsAvailable": "Order quantity cannot exceed the {count} units available.",
+  "@orderQuantityCannotExceedTheUnitsAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "clearCart": "Clear cart",
+  "yourCartIsEmpty": "Your cart is empty",
+  "addProductsToYourCartYourItems": "Add products to your cart. Your items will be saved when you close the app.",
+  "browseTheShop": "Browse the shop",
+  "unitPriceAndStock": "Stock: {stock} • Unit price: {price}",
+  "@unitPriceAndStock": {
+    "placeholders": {
+      "stock": {
+        "type": "Object"
+      },
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "totalQuantity": "Total quantity",
+  "itemsSummary": "{count} items",
+  "@itemsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "orderTotal": "Order total",
+  "demoOrderPlacedForItemsTotaling": "Demo order placed for {count} items totaling {amount}.",
+  "@demoOrderPlacedForItemsTotaling": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "placeDemoOrder": "Place demo order",
+  "yourFavoritesListIsEmpty": "Your favorites list is empty",
+  "tapTheHeartOnAProductTo": "Tap the heart on a product to save it here.",
+  "browseProducts": "Browse products",
+  "shopNotifications": "Shop notifications",
+  "productUpdatesOffersAndAccountNotifications": "Product updates, offers and account notifications",
+  "newNotification": "New notification",
+  "specialOfferOnProduct": "Special offer on product #{id}",
+  "@specialOfferOnProduct": {
+    "placeholders": {
+      "id": {
+        "type": "Object"
+      }
+    }
+  },
+  "backInStockTapToSeeProduct": "Back in stock! Tap to see product details and images.",
+  "seasonalFestivalUpdate": "Seasonal festival update",
+  "todaySDiscountsAreLiveSeeThe": "Today’s discounts are live. See the campaign details.",
+  "securityAndAccountUpdate": "Security and account update",
+  "yourMembershipStatusAndPointsHaveBeen": "Your membership status and points have been updated.",
+  "eventsErrorsAndDeepLinks": "Events, errors and deep links",
+  "testADeepLink": "Test a deep link",
+  "product": "Product #42",
+  "festival": "Festival",
+  "openLink": "Open link",
+  "crashReportsCrashlytics": "Crash reports (Crashlytics)",
+  "simulateAnError": "Simulate an error",
+  "noErrorsRecordedYet": "No errors recorded yet.",
+  "recordedEventsFirebaseAnalytics": "Recorded events (Firebase Analytics)",
+  "noEventsRecordedYet": "No events recorded yet.",
+  "notificationCenter": "Notification center",
+  "markAllAsRead": "Mark all as read",
+  "simulateANotification": "Simulate a notification",
+  "productNotification": "Product notification",
+  "generalNotification": "General notification",
+  "accountNotification": "Account notification",
+  "noNotifications": "No notifications",
+  "useTheButtonsAboveToSimulateA": "Use the buttons above to simulate a product, general or account notification.",
+  "todaySFlashSale": "Today’s flash sale",
+  "limitedStockProductsWithSameDayShipping": "Limited-stock products with same-day shipping.",
+  "iranShopAutumnFestival": "Iran Shop autumn festival",
+  "exploreElectronicsHomeGoodsSportsAndTools": "Explore electronics, home goods, sports and tools with detailed galleries.",
+  "campaignCode": "Campaign code: {id}",
+  "@campaignCode": {
+    "placeholders": {
+      "id": {
+        "type": "Object"
+      }
+    }
+  },
+  "browseStoreProducts": "Browse store products",
+  "couldNotLoadProductDetails": "Could not load product details: {error}",
+  "@couldNotLoadProductDetails": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "couldNotLoadProducts": "Could not load products: {error}",
+  "@couldNotLoadProducts": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "couldNotSearchOrFilterProducts": "Could not search or filter products: {error}",
+  "@couldNotSearchOrFilterProducts": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "productDetails": "Product details",
+  "productNotFoundSummary": "Product not found",
+  "thisProductMayHaveBeenRemovedOr": "This product may have been removed or the ID may be invalid.",
+  "couldNotLoadThisProduct": "Could not load this product",
+  "removeFromFavorites": "Remove from favorites",
+  "addToFavorites": "Add to favorites",
+  "images": "{count} images",
+  "@images": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "addedOn": "Added on {date}",
+  "@addedOn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "productDescription": "Product description",
+  "specifications": "Specifications",
+  "retailPrice": "Retail price",
+  "addToCart": "Add to cart",
+  "galleryImages": "Gallery ({count} images)",
+  "@galleryImages": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "iranShop": "Iran Shop",
+  "productsPerPage": "{count} products • 20 per page",
+  "@productsPerPage": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "notifications": "Notifications",
+  "firebaseEventsAndDeepLinks": "Firebase events and deep links",
+  "searchProductsByName": "Search products by name…",
+  "filter": "Filter",
+  "priceTo": "Price: {low} to {high}",
+  "@priceTo": {
+    "placeholders": {
+      "low": {
+        "type": "Object"
+      },
+      "high": {
+        "type": "Object"
+      }
+    }
+  },
+  "newestFirst": "Newest first",
+  "oldestFirst": "Oldest first",
+  "lowestPrice": "Lowest price",
+  "highestPrice": "Highest price",
+  "removeFilters": "Remove filters",
+  "matchingProductCount": "Showing {shown} of {total} matching products",
+  "@matchingProductCount": {
+    "placeholders": {
+      "shown": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "unknownError": "Unknown error",
+  "noProductsMatch": "No products match",
+  "tryAnotherSearchCategoryOrPriceRange": "Try another search, category or price range.",
+  "clearFilters": "Clear filters",
+  "endOfListProducts": "End of list ({count} products)",
+  "@endOfListProducts": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "filterAndSort": "Filter and sort",
+  "clearAll": "Clear all",
+  "sortBy": "Sort by",
+  "categoriesSelectMultiple": "Categories (select multiple)",
+  "priceRange": "Price range",
+  "from": "From {price}",
+  "@from": {
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "to": "To {price}",
+  "@to": {
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "applyFilters": "Apply filters",
+  "zoom": "Zoom",
+  "all": "All ({count})",
+  "@all": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "imagePosition": "Image {index} of {count}",
+  "@imagePosition": {
+    "placeholders": {
+      "index": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "Object"
+      }
+    }
+  }
+}

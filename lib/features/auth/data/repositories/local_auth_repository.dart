@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -6,7 +7,7 @@ import 'package:iran_shop_hub/features/auth/domain/repositories/auth_repository.
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthException implements Exception {
-  const AuthException(this.message);
+  AuthException(this.message);
 
   final String message;
 
@@ -26,16 +27,16 @@ class LocalAuthRepository implements AuthRepository {
   static const _sessionKey = 'iran_shop_hub_auth_user_v1';
 
   @override
-  List<DemoCredential> get demoCredentials => const [
+  List<DemoCredential> get demoCredentials => [
         DemoCredential(
           email: 'ali@iranshop.ir',
           password: 'password123',
-          label: 'کاربر ویژه (علی رضایی)',
+          label: appLanguage.strings.premiumUserAliRezaei,
         ),
         DemoCredential(
           email: 'sara@iranshop.ir',
           password: 'password123',
-          label: 'کاربر استاندارد (سارا محمدی)',
+          label: appLanguage.strings.standardUserSaraMohammadi,
         ),
       ];
 
@@ -68,7 +69,7 @@ class LocalAuthRepository implements AuthRepository {
   }) async {
     final normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail.contains('@') || password.trim().length < 6) {
-      throw const AuthException('لطفاً ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کنید.');
+      throw AuthException(appLanguage.strings.enterAValidEmailAddressAndA);
     }
 
     final user = switch (normalizedEmail) {
@@ -77,7 +78,7 @@ class LocalAuthRepository implements AuthRepository {
           fullName: 'علی رضایی',
           email: 'ali@iranshop.ir',
           phone: '۰۹۱۲۳۴۵۶۷۸۹',
-          tierLabel: 'عضو طلایی',
+          tierLabel: appLanguage.strings.goldMember,
           memberSince: DateTime(2024, 5, 12),
         ),
       'sara@iranshop.ir' => UserProfile(
@@ -85,7 +86,7 @@ class LocalAuthRepository implements AuthRepository {
           fullName: 'سارا محمدی',
           email: 'sara@iranshop.ir',
           phone: '۰۹۳۵۱۲۳۴۵۶۷',
-          tierLabel: 'عضو نقره‌ای',
+          tierLabel: appLanguage.strings.silverMember,
           memberSince: DateTime(2025, 2, 18),
         ),
       _ => UserProfile(
@@ -93,7 +94,7 @@ class LocalAuthRepository implements AuthRepository {
           fullName: normalizedEmail.split('@').first,
           email: normalizedEmail,
           phone: '۰۹۱۲۰۰۰۰۰۰۰',
-          tierLabel: 'عضو جدید',
+          tierLabel: appLanguage.strings.newMember,
           memberSince: DateTime(2026, 11),
         ),
     };

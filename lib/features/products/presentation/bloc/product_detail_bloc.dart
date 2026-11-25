@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 
 import 'package:injectable/injectable.dart';
@@ -9,76 +10,8 @@ import 'package:iran_shop_hub/features/favorites/domain/repositories/favorites_r
 import 'package:iran_shop_hub/features/products/domain/entities/product_detail.dart';
 import 'package:iran_shop_hub/features/products/domain/repositories/product_repository.dart';
 
-sealed class ProductDetailEvent extends Equatable {
-  const ProductDetailEvent();
-
-  @override
-  List<Object?> get props => [];
-}
-
-final class ProductDetailRequested extends ProductDetailEvent {
-  const ProductDetailRequested(this.productId);
-
-  final int productId;
-
-  @override
-  List<Object?> get props => [productId];
-}
-
-final class ProductDetailImageSelected extends ProductDetailEvent {
-  const ProductDetailImageSelected(this.index);
-
-  final int index;
-
-  @override
-  List<Object?> get props => [index];
-}
-
-final class ProductDetailFavoriteToggled extends ProductDetailEvent {
-  const ProductDetailFavoriteToggled();
-}
-
-final class ProductDetailFavoritesSynced extends ProductDetailEvent {
-  const ProductDetailFavoritesSynced(this.favoriteIds);
-
-  final Set<int> favoriteIds;
-
-  @override
-  List<Object?> get props => [favoriteIds];
-}
-
-enum ProductDetailStatus { initial, loading, loaded, notFound, failure }
-
-class ProductDetailState extends Equatable {
-  const ProductDetailState({
-    this.status = ProductDetailStatus.initial,
-    this.detail,
-    this.selectedImageIndex = 0,
-    this.errorMessage,
-  });
-
-  final ProductDetailStatus status;
-  final ProductDetail? detail;
-  final int selectedImageIndex;
-  final String? errorMessage;
-
-  ProductDetailState copyWith({
-    ProductDetailStatus? status,
-    ProductDetail? detail,
-    int? selectedImageIndex,
-    String? Function()? errorMessage,
-  }) {
-    return ProductDetailState(
-      status: status ?? this.status,
-      detail: detail ?? this.detail,
-      selectedImageIndex: selectedImageIndex ?? this.selectedImageIndex,
-      errorMessage: errorMessage != null ? errorMessage() : this.errorMessage,
-    );
-  }
-
-  @override
-  List<Object?> get props => [status, detail, selectedImageIndex, errorMessage];
-}
+part 'product_detail_event.dart';
+part 'product_detail_state.dart';
 
 @injectable
 class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
@@ -141,7 +74,7 @@ class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
       emit(
         state.copyWith(
           status: ProductDetailStatus.failure,
-          errorMessage: () => 'خطا در دریافت اطلاعات محصول: $e',
+          errorMessage: () => appLanguage.strings.couldNotLoadProductDetails(e),
         ),
       );
     }

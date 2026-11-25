@@ -1,3 +1,5 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:iran_shop_hub/app.dart';
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
@@ -27,6 +29,7 @@ Future<void> main() async {
 
   await configureDependencies(firebaseAvailable: firebaseAvailable);
 
+  appLanguage.restore(getIt<SharedPreferences>());
   getIt<CrashReportingService>().installGlobalHandlers();
 
   // Seed 10,500 products in a background isolate if database is empty.

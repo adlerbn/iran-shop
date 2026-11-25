@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
@@ -48,7 +49,7 @@ class _LoginPageState extends State<LoginPage> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('ورود به حساب کاربری')),
+        appBar: AppBar(title: Text(context.strings.accountSignIn)),
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Form(
@@ -57,14 +58,14 @@ class _LoginPageState extends State<LoginPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'ورود با حساب آزمایشی',
+                  context.strings.signInWithADemoAccount,
                   style: context.textStyles.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'برای تست سریع یکی از حساب‌های آماده زیر را انتخاب کنید یا ایمیل دلخواه وارد نمایید.',
+                  context.strings.chooseADemoAccountBelowOrEnter,
                   style: context.textStyles.bodyMedium?.copyWith(
                     color: context.colors.onSurfaceVariant,
                   ),
@@ -90,13 +91,13 @@ class _LoginPageState extends State<LoginPage> {
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'ایمیل',
-                    prefixIcon: Icon(Icons.email_outlined),
+                  decoration: InputDecoration(
+                    labelText: context.strings.email,
+                    prefixIcon: const Icon(Icons.email_outlined),
                   ),
                   validator: (v) {
                     if (v == null || !v.contains('@')) {
-                      return 'ایمیل معتبر وارد کنید';
+                      return context.strings.enterAValidEmailAddress;
                     }
                     return null;
                   },
@@ -105,13 +106,13 @@ class _LoginPageState extends State<LoginPage> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'رمز عبور',
-                    prefixIcon: Icon(Icons.lock_outline_rounded),
+                  decoration: InputDecoration(
+                    labelText: context.strings.password,
+                    prefixIcon: const Icon(Icons.lock_outline_rounded),
                   ),
                   validator: (v) {
                     if (v == null || v.trim().length < 6) {
-                      return 'رمز عبور حداقل ۶ کاراکتر باشد';
+                      return context.strings.useAtLeastCharacters;
                     }
                     return null;
                   },
@@ -144,7 +145,7 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 )
                               : const Icon(Icons.login_rounded),
-                          label: const Text('ورود'),
+                          label: Text(context.strings.signIn),
                         ),
                       ],
                     );

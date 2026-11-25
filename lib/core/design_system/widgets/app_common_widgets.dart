@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/utils/persian_text_normalizer.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
@@ -17,16 +18,16 @@ class AppStockBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final sem = context.semanticColors;
     final (bg, fg, label) = switch (stock) {
-      <= 0 => (sem.outOfStockBg, sem.outOfStockFg, 'ناموجود'),
+      <= 0 => (sem.outOfStockBg, sem.outOfStockFg, context.strings.outOfStock),
       <= 5 => (
           sem.lowStockBg,
           sem.lowStockFg,
-          compact ? 'تنها $stock عدد' : 'موجودی محدود ($stock عدد)',
+          compact ? context.strings.onlyLeft(stock) : context.strings.lowStockLeft(stock),
         ),
       _ => (
           sem.inStockBg,
           sem.inStockFg,
-          compact ? 'موجود' : 'موجود در انبار ($stock عدد)',
+          compact ? context.strings.inStock : context.strings.inStockAvailable(stock),
         ),
     };
 
@@ -155,9 +156,9 @@ class AppErrorState extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppEmptyState(
       icon: Icons.error_outline_rounded,
-      title: 'مشکلی پیش آمد',
+      title: context.strings.somethingWentWrong,
       subtitle: message,
-      actionLabel: 'تلاش مجدد',
+      actionLabel: context.strings.tryAgain,
       onAction: onRetry,
     );
   }

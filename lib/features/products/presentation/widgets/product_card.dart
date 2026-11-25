@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/design_system/widgets/app_common_widgets.dart';
@@ -140,8 +141,8 @@ class ProductCard extends StatelessWidget {
                         return IconButton.filledTonal(
                           visualDensity: VisualDensity.compact,
                           tooltip: isOutOfStock
-                              ? 'ناموجود'
-                              : 'افزودن به سبد خرید',
+                              ? context.strings.outOfStock
+                              : context.strings.addToCart,
                           onPressed: isOutOfStock
                               ? null
                               : () => context

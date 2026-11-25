@@ -7,28 +7,7 @@ import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/features/favorites/domain/repositories/favorites_repository.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
 
-class FavoritesState extends Equatable {
-  const FavoritesState({
-    this.items = const [],
-    this.isLoading = true,
-  });
-
-  final List<ProductSummary> items;
-  final bool isLoading;
-
-  FavoritesState copyWith({
-    List<ProductSummary>? items,
-    bool? isLoading,
-  }) {
-    return FavoritesState(
-      items: items ?? this.items,
-      isLoading: isLoading ?? this.isLoading,
-    );
-  }
-
-  @override
-  List<Object?> get props => [items, isLoading];
-}
+part 'favorites_state.dart';
 
 @injectable
 class FavoritesCubit extends Cubit<FavoritesState> {

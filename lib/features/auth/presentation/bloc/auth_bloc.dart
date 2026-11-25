@@ -6,59 +6,8 @@ import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
 import 'package:iran_shop_hub/features/auth/domain/entities/user_profile.dart';
 import 'package:iran_shop_hub/features/auth/domain/repositories/auth_repository.dart';
 
-sealed class AuthEvent extends Equatable {
-  const AuthEvent();
-
-  @override
-  List<Object?> get props => [];
-}
-
-final class AuthSessionChecked extends AuthEvent {
-  const AuthSessionChecked();
-}
-
-final class AuthLoginRequested extends AuthEvent {
-  const AuthLoginRequested({required this.email, required this.password});
-
-  final String email;
-  final String password;
-
-  @override
-  List<Object?> get props => [email, password];
-}
-
-final class AuthLogoutRequested extends AuthEvent {
-  const AuthLogoutRequested();
-}
-
-enum AuthStatus { initial, loading, authenticated, unauthenticated }
-
-class AuthState extends Equatable {
-  const AuthState({
-    this.status = AuthStatus.initial,
-    this.user,
-    this.errorMessage,
-  });
-
-  final AuthStatus status;
-  final UserProfile? user;
-  final String? errorMessage;
-
-  AuthState copyWith({
-    AuthStatus? status,
-    UserProfile? Function()? user,
-    String? Function()? errorMessage,
-  }) {
-    return AuthState(
-      status: status ?? this.status,
-      user: user != null ? user() : this.user,
-      errorMessage: errorMessage != null ? errorMessage() : this.errorMessage,
-    );
-  }
-
-  @override
-  List<Object?> get props => [status, user, errorMessage];
-}
+part 'auth_event.dart';
+part 'auth_state.dart';
 
 @injectable
 class AuthBloc extends Bloc<AuthEvent, AuthState> {

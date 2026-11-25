@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
@@ -38,7 +39,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('گزارش رویدادها، خطاها و دیپ‌لینک'),
+        title: Text(context.strings.eventsErrorsAndDeepLinks),
       ),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -50,7 +51,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'تست ورود از طریق لینک (Deep Link)',
+                    context.strings.testADeepLink,
                     style: context.textStyles.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -68,24 +69,24 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                     runSpacing: AppSpacing.xs,
                     children: [
                       ActionChip(
-                        label: const Text('محصول #42'),
+                        label: Text(context.strings.product),
                         onPressed: () =>
                             _openDeepLink('iranshop://product/42'),
                       ),
                       ActionChip(
-                        label: const Text('سبد خرید'),
+                        label: Text(context.strings.cart),
                         onPressed: () => _openDeepLink('iranshop://cart'),
                       ),
                       ActionChip(
-                        label: const Text('علاقه‌مندی‌ها'),
+                        label: Text(context.strings.favorites),
                         onPressed: () => _openDeepLink('iranshop://favorites'),
                       ),
                       ActionChip(
-                        label: const Text('حساب کاربری'),
+                        label: Text(context.strings.account),
                         onPressed: () => _openDeepLink('iranshop://account'),
                       ),
                       ActionChip(
-                        label: const Text('جشنواره'),
+                        label: Text(context.strings.festival),
                         onPressed: () =>
                             _openDeepLink('https://iranshop.hub/promo/autumn-festival'),
                       ),
@@ -94,7 +95,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                   const SizedBox(height: AppSpacing.xs),
                   FilledButton.tonal(
                     onPressed: () => _openDeepLink(_linkController.text),
-                    child: const Text('اجرای لینک ورودی'),
+                    child: Text(context.strings.openLink),
                   ),
                 ],
               ),
@@ -111,7 +112,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                     children: [
                       Expanded(
                         child: Text(
-                          'گزارش خطاها (Crashlytics)',
+                          context.strings.crashReportsCrashlytics,
                           style: context.textStyles.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
@@ -125,7 +126,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                             reason: 'ManualDiagnosticsTest',
                           );
                         },
-                        child: const Text('شبیه‌سازی خطا'),
+                        child: Text(context.strings.simulateAnError),
                       ),
                     ],
                   ),
@@ -134,7 +135,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                     valueListenable: crashReporting.recentErrors,
                     builder: (context, errors, _) {
                       if (errors.isEmpty) {
-                        return const Text('هنوز خطایی ثبت نشده است.');
+                        return Text(context.strings.noErrorsRecordedYet);
                       }
                       return Column(
                         children: errors
@@ -169,7 +170,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'رویدادهای ثبت‌شده (Firebase Analytics)',
+                    context.strings.recordedEventsFirebaseAnalytics,
                     style: context.textStyles.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -179,7 +180,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                     valueListenable: analytics.recentEvents,
                     builder: (context, events, _) {
                       if (events.isEmpty) {
-                        return const Text('هنوز رویدادی ثبت نشده است.');
+                        return Text(context.strings.noEventsRecordedYet);
                       }
                       return Column(
                         children: events

@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 
 import 'package:injectable/injectable.dart';
@@ -9,113 +10,8 @@ import 'package:iran_shop_hub/features/cart/domain/entities/cart_item.dart';
 import 'package:iran_shop_hub/features/cart/domain/repositories/cart_repository.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
 
-sealed class CartEvent extends Equatable {
-  const CartEvent();
-
-  @override
-  List<Object?> get props => [];
-}
-
-final class CartStarted extends CartEvent {
-  const CartStarted();
-}
-
-final class _CartItemsUpdated extends CartEvent {
-  const _CartItemsUpdated(this.items);
-
-  final List<CartItem> items;
-
-  @override
-  List<Object?> get props => [items];
-}
-
-final class CartItemAdded extends CartEvent {
-  const CartItemAdded(this.product, {this.delta = 1});
-
-  final ProductSummary product;
-  final int delta;
-
-  @override
-  List<Object?> get props => [product, delta];
-}
-
-final class CartItemQuantityUpdated extends CartEvent {
-  const CartItemQuantityUpdated(this.productId, this.quantity);
-
-  final int productId;
-  final int quantity;
-
-  @override
-  List<Object?> get props => [productId, quantity];
-}
-
-final class CartItemRemoved extends CartEvent {
-  const CartItemRemoved(this.productId);
-
-  final int productId;
-
-  @override
-  List<Object?> get props => [productId];
-}
-
-final class CartCleared extends CartEvent {
-  const CartCleared();
-}
-
-class CartState extends Equatable {
-  const CartState({
-    this.items = const [],
-    this.isLoading = true,
-    this.feedbackMessage,
-    this.feedbackIsError = false,
-    this.feedbackId = 0,
-  });
-
-  final List<CartItem> items;
-  final bool isLoading;
-  final String? feedbackMessage;
-  final bool feedbackIsError;
-  final int feedbackId;
-
-  int get totalItemsCount =>
-      items.fold<int>(0, (sum, item) => sum + item.quantity);
-
-  int get totalPrice =>
-      items.fold<int>(0, (sum, item) => sum + item.lineTotal);
-
-  int quantityFor(int productId) {
-    for (final item in items) {
-      if (item.product.id == productId) return item.quantity;
-    }
-    return 0;
-  }
-
-  CartState copyWith({
-    List<CartItem>? items,
-    bool? isLoading,
-    String? Function()? feedbackMessage,
-    bool? feedbackIsError,
-    int? feedbackId,
-  }) {
-    return CartState(
-      items: items ?? this.items,
-      isLoading: isLoading ?? this.isLoading,
-      feedbackMessage:
-          feedbackMessage != null ? feedbackMessage() : this.feedbackMessage,
-      feedbackIsError: feedbackIsError ?? this.feedbackIsError,
-      feedbackId: feedbackId ?? this.feedbackId,
-    );
-  }
-
-  @override
-  List<Object?> get props => [
-        items,
-        isLoading,
-        feedbackMessage,
-        feedbackIsError,
-        feedbackId,
-      ];
-}
+part 'cart_event.dart';
+part 'cart_state.dart';
 
 @injectable
 class CartBloc extends Bloc<CartEvent, CartState> {
@@ -170,8 +66,8 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           emit(
             state.copyWith(
               feedbackMessage: () => event.delta > 0
-                  ? 'به سبد خرید اضافه شد (${result.newQuantity} عدد)'
-                  : 'تعداد در سبد خرید به‌روزرسانی شد',
+                  ? appLanguage.strings.addedToCartItems(result.newQuantity)
+                  : appLanguage.strings.cartQuantityUpdated,
               feedbackIsError: false,
               feedbackId: state.feedbackId + 1,
             ),
@@ -179,7 +75,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         case CartMutationStatus.outOfStock:
           emit(
             state.copyWith(
-              feedbackMessage: () => 'این محصول در حال حاضر ناموجود است.',
+              feedbackMessage: () => appLanguage.strings.thisProductIsOutOfStock,
               feedbackIsError: true,
               feedbackId: state.feedbackId + 1,
             ),
@@ -188,7 +84,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           emit(
             state.copyWith(
               feedbackMessage: () =>
-                  'حداکثر موجودی قابل سفارش (${result.availableStock} عدد) انتخاب شده است.',
+                  appLanguage.strings.youHaveSelectedAllAvailableUnits(result.availableStock),
               feedbackIsError: true,
               feedbackId: state.feedbackId + 1,
             ),
@@ -196,7 +92,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         case CartMutationStatus.productNotFound:
           emit(
             state.copyWith(
-              feedbackMessage: () => 'محصول یافت نشد.',
+              feedbackMessage: () => appLanguage.strings.productNotFound,
               feedbackIsError: true,
               feedbackId: state.feedbackId + 1,
             ),
@@ -218,7 +114,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         emit(
           state.copyWith(
             feedbackMessage: () =>
-                'تعداد سفارش نمی‌تواند بیشتر از موجودی (${result.availableStock} عدد) باشد.',
+                appLanguage.strings.orderQuantityCannotExceedTheUnitsAvailable(result.availableStock),
             feedbackIsError: true,
             feedbackId: state.feedbackId + 1,
           ),

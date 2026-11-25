@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/design_system/widgets/product_image_view.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_image.dart';
@@ -25,7 +26,7 @@ class ProductGalleryGridPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('گالری تصاویر (${images.length} تصویر)'),
+        title: Text(context.strings.galleryImages(images.length)),
       ),
       body: GridView.builder(
         padding: const EdgeInsets.all(AppSpacing.sm),

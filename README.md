@@ -78,3 +78,5 @@ adb shell am start -a android.intent.action.VIEW -d "https://iranshop.hub/promo/
 * [مستندات قابلیت‌های پیاده‌سازی‌شده](docs/FEATURES.md)
 * [تصمیم‌های معماری و بهینه‌سازی گلوگاه‌های عملکردی (ADRs)](docs/ARCHITECTURE_AND_PERFORMANCE.md)
 * [گزارش تست‌های انجام‌شده](docs/TEST_REPORT.md)
+
+زبان پیش‌فرض رابط فارسی است. از آیکون کرهٔ زمین در «حساب من» می‌توانید انگلیسی یا فارسی را انتخاب کنید. انتخاب پس از اجرای مجدد حفظ می‌شود. رشته‌های رابط در `lib/l10n` قرار دارند و با `fvm flutter gen-l10n` تولید می‌شوند.

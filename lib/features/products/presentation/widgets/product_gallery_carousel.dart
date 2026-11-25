@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/design_system/widgets/product_artwork_provider.dart';
 import 'package:iran_shop_hub/core/design_system/widgets/product_image_view.dart';
@@ -153,7 +154,7 @@ class _ProductGalleryCarouselState extends State<ProductGalleryCarousel> {
                       onPressed: () =>
                           widget.onOpenFullscreen(widget.selectedIndex),
                       icon: const Icon(Icons.zoom_in_rounded, size: 18),
-                      label: const Text('بزرگنمایی'),
+                      label: Text(context.strings.zoom),
                     ),
                     const SizedBox(width: AppSpacing.xs),
                     FilledButton.tonalIcon(
@@ -164,7 +165,7 @@ class _ProductGalleryCarouselState extends State<ProductGalleryCarousel> {
                       ),
                       onPressed: widget.onOpenAllGrid,
                       icon: const Icon(Icons.grid_view_rounded, size: 18),
-                      label: Text('همه (${images.length})'),
+                      label: Text(context.strings.all(images.length)),
                     ),
                   ],
                 ),
@@ -272,7 +273,7 @@ class _FullscreenImageViewerPageState extends State<FullscreenImageViewerPage> {
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         title: Text(
-          'تصویر ${_currentIndex + 1} از ${widget.images.length}',
+          context.strings.imagePosition(_currentIndex + 1, widget.images.length),
         ),
       ),
       body: Stack(

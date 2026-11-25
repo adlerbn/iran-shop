@@ -1,3 +1,5 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
+import 'package:iran_shop_hub/l10n/app_localizations.dart';
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
@@ -74,17 +76,20 @@ class _IranShopHubAppState extends State<IranShopHubApp> {
               getIt<NotificationsBloc>()..add(const NotificationsStarted()),
         ),
       ],
-      child: MaterialApp.router(
-        title: 'ایران‌شاپ هاب',
+      child: ValueListenableBuilder<Locale>(
+        valueListenable: appLanguage,
+        builder: (context, locale, _) => MaterialApp.router(
+        title: appLanguage.strings.iranShopHub,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
-        locale: const Locale('fa', 'IR'),
+        locale: locale,
         supportedLocales: const [
           Locale('fa', 'IR'),
           Locale('en', 'US'),
         ],
         localizationsDelegates: const [
+          AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
@@ -112,6 +117,7 @@ class _IranShopHubAppState extends State<IranShopHubApp> {
             child: child ?? const SizedBox.shrink(),
           );
         },
+      ),
       ),
     );
   }

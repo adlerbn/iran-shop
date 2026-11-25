@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/utils/persian_text_normalizer.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/category_item.dart';
@@ -81,7 +82,7 @@ class _ProductFilterSheetState extends State<ProductFilterSheet> {
               Row(
                 children: [
                   Text(
-                    'فیلتر و مرتب‌سازی پیشرفته',
+                    context.strings.filterAndSort,
                     style: context.textStyles.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
@@ -96,13 +97,13 @@ class _ProductFilterSheetState extends State<ProductFilterSheet> {
                         _priceRange = RangeValues(minBound, maxBound);
                       });
                     },
-                    child: const Text('پاک کردن همه'),
+                    child: Text(context.strings.clearAll),
                   ),
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'مرتب‌سازی بر اساس',
+                context.strings.sortBy,
                 style: context.textStyles.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -112,15 +113,15 @@ class _ProductFilterSheetState extends State<ProductFilterSheet> {
                 spacing: AppSpacing.xs,
                 runSpacing: AppSpacing.xs,
                 children: [
-                  _buildSortChip(ProductSortBy.newest, 'جدیدترین'),
-                  _buildSortChip(ProductSortBy.oldest, 'قدیمی‌ترین'),
-                  _buildSortChip(ProductSortBy.priceAsc, 'ارزان‌ترین'),
-                  _buildSortChip(ProductSortBy.priceDesc, 'گران‌ترین'),
+                  _buildSortChip(ProductSortBy.newest, context.strings.newestFirst),
+                  _buildSortChip(ProductSortBy.oldest, context.strings.oldestFirst),
+                  _buildSortChip(ProductSortBy.priceAsc, context.strings.lowestPrice),
+                  _buildSortChip(ProductSortBy.priceDesc, context.strings.highestPrice),
                 ],
               ),
               const SizedBox(height: AppSpacing.lg),
               Text(
-                'دسته‌بندی‌ها (انتخاب چندگانه)',
+                context.strings.categoriesSelectMultiple,
                 style: context.textStyles.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -150,7 +151,7 @@ class _ProductFilterSheetState extends State<ProductFilterSheet> {
               Row(
                 children: [
                   Text(
-                    'محدوده قیمت',
+                    context.strings.priceRange,
                     style: context.textStyles.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -178,11 +179,11 @@ class _ProductFilterSheetState extends State<ProductFilterSheet> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'از ${formatPriceToman(_priceRange.start.round())}',
+                    context.strings.from(formatPriceToman(_priceRange.start.round())),
                     style: context.textStyles.bodySmall,
                   ),
                   Text(
-                    'تا ${formatPriceToman(_priceRange.end.round())}',
+                    context.strings.to(formatPriceToman(_priceRange.end.round())),
                     style: context.textStyles.bodySmall,
                   ),
                 ],
@@ -201,7 +202,7 @@ class _ProductFilterSheetState extends State<ProductFilterSheet> {
                   Navigator.of(context).pop(next);
                 },
                 icon: const Icon(Icons.check_rounded),
-                label: const Text('اعمال فیلترها'),
+                label: Text(context.strings.applyFilters),
               ),
             ],
           ),

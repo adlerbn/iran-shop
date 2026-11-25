@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/features/auth/presentation/pages/account_page.dart';
@@ -117,10 +118,10 @@ class _AppShell extends StatelessWidget {
               onDestinationSelected: onDestinationSelected,
               labelType: NavigationRailLabelType.all,
               destinations: [
-                const NavigationRailDestination(
-                  icon: Icon(Icons.storefront_outlined),
-                  selectedIcon: Icon(Icons.storefront_rounded),
-                  label: Text('فروشگاه'),
+                NavigationRailDestination(
+                  icon: const Icon(Icons.storefront_outlined),
+                  selectedIcon: const Icon(Icons.storefront_rounded),
+                  label: Text(context.strings.shop),
                 ),
                 NavigationRailDestination(
                   icon: favCount > 0
@@ -130,7 +131,7 @@ class _AppShell extends StatelessWidget {
                         )
                       : const Icon(Icons.favorite_border_rounded),
                   selectedIcon: const Icon(Icons.favorite_rounded),
-                  label: const Text('علاقه‌مندی‌ها'),
+                  label: Text(context.strings.favorites),
                 ),
                 NavigationRailDestination(
                   icon: cartCount > 0
@@ -140,12 +141,12 @@ class _AppShell extends StatelessWidget {
                         )
                       : const Icon(Icons.shopping_cart_outlined),
                   selectedIcon: const Icon(Icons.shopping_cart_rounded),
-                  label: const Text('سبد خرید'),
+                  label: Text(context.strings.cart),
                 ),
-                const NavigationRailDestination(
-                  icon: Icon(Icons.person_outline_rounded),
-                  selectedIcon: Icon(Icons.person_rounded),
-                  label: Text('حساب کاربری'),
+                NavigationRailDestination(
+                  icon: const Icon(Icons.person_outline_rounded),
+                  selectedIcon: const Icon(Icons.person_rounded),
+                  label: Text(context.strings.account),
                 ),
               ],
             ),
@@ -162,10 +163,10 @@ class _AppShell extends StatelessWidget {
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: onDestinationSelected,
         destinations: [
-          const NavigationDestination(
-            icon: Icon(Icons.storefront_outlined),
-            selectedIcon: Icon(Icons.storefront_rounded),
-            label: 'فروشگاه',
+          NavigationDestination(
+            icon: const Icon(Icons.storefront_outlined),
+            selectedIcon: const Icon(Icons.storefront_rounded),
+            label: context.strings.shop,
           ),
           NavigationDestination(
             icon: favCount > 0
@@ -175,7 +176,7 @@ class _AppShell extends StatelessWidget {
                   )
                 : const Icon(Icons.favorite_border_rounded),
             selectedIcon: const Icon(Icons.favorite_rounded),
-            label: 'علاقه‌مندی‌ها',
+            label: context.strings.favorites,
           ),
           NavigationDestination(
             icon: cartCount > 0
@@ -185,12 +186,12 @@ class _AppShell extends StatelessWidget {
                   )
                 : const Icon(Icons.shopping_cart_outlined),
             selectedIcon: const Icon(Icons.shopping_cart_rounded),
-            label: 'سبد خرید',
+            label: context.strings.cart,
           ),
-          const NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            selectedIcon: Icon(Icons.person_rounded),
-            label: 'حساب من',
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline_rounded),
+            selectedIcon: const Icon(Icons.person_rounded),
+            label: context.strings.myAccount,
           ),
         ],
       ),

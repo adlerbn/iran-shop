@@ -1,3 +1,5 @@
+import 'package:iran_shop_hub/features/auth/presentation/widgets/profile_row.dart';
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
@@ -15,9 +17,17 @@ class AccountPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'حساب کاربری',
-          style: TextStyle(fontWeight: FontWeight.w800),
+        actions: [PopupMenuButton<Locale>(
+          icon: const Icon(Icons.language),
+          onSelected: appLanguage.select,
+          itemBuilder: (_) => const [
+            PopupMenuItem(value: Locale('fa', 'IR'), child: Text('فارسی')),
+            PopupMenuItem(value: Locale('en', 'US'), child: Text('English')),
+          ],
+        )],
+        title: Text(
+          context.strings.account,
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
       body: BlocBuilder<AuthBloc, AuthState>(
@@ -48,14 +58,14 @@ class AccountPage extends StatelessWidget {
                         ),
                         const SizedBox(height: AppSpacing.md),
                         Text(
-                          'وارد حساب کاربری شوید',
+                          context.strings.signInToYourAccount,
                           style: context.textStyles.titleMedium?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         const SizedBox(height: AppSpacing.xs),
                         Text(
-                          'برای مدیریت پروفایل و مشاهده اطلاعات حساب خود وارد شوید. وضعیت ورود پس از بستن برنامه حفظ می‌شود.',
+                          context.strings.signInToManageYourProfileAnd,
                           style: context.textStyles.bodyMedium?.copyWith(
                             color: context.colors.onSurfaceVariant,
                           ),
@@ -67,7 +77,7 @@ class AccountPage extends StatelessWidget {
                           child: FilledButton.icon(
                             onPressed: () => context.push('/login'),
                             icon: const Icon(Icons.login_rounded),
-                            label: const Text('ورود به حساب کاربری'),
+                            label: Text(context.strings.accountSignIn),
                           ),
                         ),
                       ],
@@ -117,10 +127,10 @@ class AccountPage extends StatelessWidget {
                           ],
                         ),
                         const Divider(height: AppSpacing.lg),
-                        _ProfileRow(label: 'ایمیل', value: user.email),
-                        _ProfileRow(label: 'شماره تماس', value: user.phone),
-                        _ProfileRow(
-                          label: 'عضویت از تاریخ',
+                        ProfileRow(label: context.strings.email, value: user.email),
+                        ProfileRow(label: context.strings.phoneNumber, value: user.phone),
+                        ProfileRow(
+                          label: context.strings.memberSince,
                           value: formatDateShort(user.memberSince),
                         ),
                         const SizedBox(height: AppSpacing.md),
@@ -132,7 +142,7 @@ class AccountPage extends StatelessWidget {
                               .read<AuthBloc>()
                               .add(const AuthLogoutRequested()),
                           icon: const Icon(Icons.logout_rounded),
-                          label: const Text('خروج از حساب کاربری'),
+                          label: Text(context.strings.signOut),
                         ),
                       ],
                     ),
@@ -146,8 +156,8 @@ class AccountPage extends StatelessWidget {
                       selector: (s) => s.items.length,
                       builder: (context, favCount) => ListTile(
                         leading: const Icon(Icons.favorite_outline_rounded),
-                        title: const Text('لیست علاقه‌مندی‌ها'),
-                        trailing: Text('$favCount کالا'),
+                        title: Text(context.strings.favoriteProducts),
+                        trailing: Text(context.strings.products(favCount)),
                         onTap: () => context.go('/favorites'),
                       ),
                     ),
@@ -156,8 +166,8 @@ class AccountPage extends StatelessWidget {
                       selector: (s) => s.totalItemsCount,
                       builder: (context, cartCount) => ListTile(
                         leading: const Icon(Icons.shopping_cart_outlined),
-                        title: const Text('سبد خرید من'),
-                        trailing: Text('$cartCount عدد'),
+                        title: Text(context.strings.myCart),
+                        trailing: Text(context.strings.items(cartCount)),
                         onTap: () => context.go('/cart'),
                       ),
                     ),
@@ -166,9 +176,9 @@ class AccountPage extends StatelessWidget {
                       selector: (s) => s.unreadCount,
                       builder: (context, unread) => ListTile(
                         leading: const Icon(Icons.notifications_outlined),
-                        title: const Text('اعلان‌های دریافتی'),
+                        title: Text(context.strings.receivedNotifications),
                         trailing: Text(
-                          unread > 0 ? '$unread خوانده‌نشده' : 'مشاهده',
+                          unread > 0 ? context.strings.unread(unread) : context.strings.view,
                         ),
                         onTap: () => context.push('/notifications'),
                       ),
@@ -176,8 +186,8 @@ class AccountPage extends StatelessWidget {
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.bug_report_outlined),
-                      title: const Text(
-                        'گزارش رویدادهای Firebase، خطاها و تست دیپ‌لینک',
+                      title: Text(
+                        context.strings.firebaseEventsErrorsAndDeepLinks,
                       ),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push('/diagnostics'),
@@ -188,37 +198,6 @@ class AccountPage extends StatelessWidget {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-class _ProfileRow extends StatelessWidget {
-  const _ProfileRow({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: context.textStyles.bodyMedium?.copyWith(
-              color: context.colors.onSurfaceVariant,
-            ),
-          ),
-          Text(
-            value,
-            style: context.textStyles.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
       ),
     );
   }

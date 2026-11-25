@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/design_system/widgets/app_common_widgets.dart';
@@ -13,16 +14,16 @@ class NotificationsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'مرکز اعلان‌ها',
-          style: TextStyle(fontWeight: FontWeight.w800),
+        title: Text(
+          context.strings.notificationCenter,
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
         actions: [
           TextButton(
             onPressed: () => context
                 .read<NotificationsBloc>()
                 .add(const NotificationsMarkedAllRead()),
-            child: const Text('خواندن همه'),
+            child: Text(context.strings.markAllAsRead),
           ),
         ],
       ),
@@ -36,7 +37,7 @@ class NotificationsPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'شبیه‌سازی دریافت اعلان آزمایشی (Local + FCM Handler):',
+                  context.strings.simulateANotification,
                   style: context.textStyles.labelMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -54,7 +55,7 @@ class NotificationsPage extends StatelessWidget {
                             ),
                           ),
                       icon: const Icon(Icons.shopping_bag_outlined, size: 16),
-                      label: const Text('اعلان محصول'),
+                      label: Text(context.strings.productNotification),
                     ),
                     FilledButton.tonalIcon(
                       onPressed: () => context.read<NotificationsBloc>().add(
@@ -64,7 +65,7 @@ class NotificationsPage extends StatelessWidget {
                             ),
                           ),
                       icon: const Icon(Icons.campaign_outlined, size: 16),
-                      label: const Text('اعلان عمومی'),
+                      label: Text(context.strings.generalNotification),
                     ),
                     FilledButton.tonalIcon(
                       onPressed: () => context.read<NotificationsBloc>().add(
@@ -73,7 +74,7 @@ class NotificationsPage extends StatelessWidget {
                             ),
                           ),
                       icon: const Icon(Icons.manage_accounts_outlined, size: 16),
-                      label: const Text('اعلان حساب کاربری'),
+                      label: Text(context.strings.accountNotification),
                     ),
                   ],
                 ),
@@ -87,11 +88,11 @@ class NotificationsPage extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (state.items.isEmpty) {
-                  return const AppEmptyState(
+                  return AppEmptyState(
                     icon: Icons.notifications_none_rounded,
-                    title: 'اعلانی وجود ندارد',
+                    title: context.strings.noNotifications,
                     subtitle:
-                        'از دکمه‌های بالا برای شبیه‌سازی اعلان محصول، عمومی یا حساب کاربری استفاده کنید.',
+                        context.strings.useTheButtonsAboveToSimulateA,
                   );
                 }
 
@@ -105,15 +106,15 @@ class NotificationsPage extends StatelessWidget {
                     final (icon, typeLabel) = switch (item.type) {
                       NotificationType.product => (
                           Icons.local_offer_outlined,
-                          'اعلان محصول',
+                          context.strings.productNotification,
                         ),
                       NotificationType.general => (
                           Icons.campaign_outlined,
-                          'اعلان عمومی',
+                          context.strings.generalNotification,
                         ),
                       NotificationType.account => (
                           Icons.person_outline_rounded,
-                          'حساب کاربری',
+                          context.strings.account,
                         ),
                     };
 

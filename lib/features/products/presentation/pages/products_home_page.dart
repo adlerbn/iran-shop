@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
@@ -86,13 +87,13 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                   title: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'فروشگاه ایران‌شاپ',
-                        style: TextStyle(fontWeight: FontWeight.w800),
+                      Text(
+                        context.strings.iranShop,
+                        style: const TextStyle(fontWeight: FontWeight.w800),
                       ),
                       if (state.totalCatalogCount > 0)
                         Text(
-                          '${state.totalCatalogCount} محصول • صفحه‌بندی ۲۰تایی',
+                          context.strings.productsPerPage(state.totalCatalogCount),
                           style: context.textStyles.labelSmall?.copyWith(
                             color: context.colors.onSurfaceVariant,
                           ),
@@ -104,7 +105,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                       selector: (s) => s.unreadCount,
                       builder: (context, unread) {
                         return IconButton(
-                          tooltip: 'اعلان‌ها',
+                          tooltip: context.strings.notifications,
                           onPressed: () => context.push('/notifications'),
                           icon: unread > 0
                               ? Badge.count(
@@ -118,7 +119,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                       },
                     ),
                     IconButton(
-                      tooltip: 'گزارش رویدادهای Firebase و دیپ‌لینک',
+                      tooltip: context.strings.firebaseEventsAndDeepLinks,
                       onPressed: () => context.push('/diagnostics'),
                       icon: const Icon(Icons.analytics_outlined),
                     ),
@@ -142,7 +143,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                 controller: _searchController,
                                 textInputAction: TextInputAction.search,
                                 decoration: InputDecoration(
-                                  hintText: 'جستجوی محصول (مثلاً هدفون، اسپرسوساز)...',
+                                  hintText: context.strings.searchProductsByName,
                                   prefixIcon: const Icon(Icons.search_rounded),
                                   suffixIcon: state.filter.query.isNotEmpty
                                       ? IconButton(
@@ -172,7 +173,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                       child: const Icon(Icons.tune_rounded),
                                     )
                                   : const Icon(Icons.tune_rounded),
-                              label: const Text('فیلتر'),
+                              label: Text(context.strings.filter),
                             ),
                           ],
                         ),
@@ -225,7 +226,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                   state.filter.maxPrice != null)
                                 Chip(
                                   label: Text(
-                                    'قیمت: ${formatPriceToman(state.filter.minPrice ?? state.minBoundPrice)} تا ${formatPriceToman(state.filter.maxPrice ?? state.maxBoundPrice)}',
+                                    context.strings.priceTo(formatPriceToman(state.filter.minPrice ?? state.minBoundPrice), formatPriceToman(state.filter.maxPrice ?? state.maxBoundPrice)),
                                   ),
                                   onDeleted: () {
                                     context.read<ProductListBloc>().add(
@@ -242,10 +243,10 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                 Chip(
                                   label: Text(
                                     switch (state.filter.sortBy) {
-                                      ProductSortBy.newest => 'جدیدترین',
-                                      ProductSortBy.oldest => 'قدیمی‌ترین',
-                                      ProductSortBy.priceAsc => 'ارزان‌ترین',
-                                      ProductSortBy.priceDesc => 'گران‌ترین',
+                                      ProductSortBy.newest => context.strings.newestFirst,
+                                      ProductSortBy.oldest => context.strings.oldestFirst,
+                                      ProductSortBy.priceAsc => context.strings.lowestPrice,
+                                      ProductSortBy.priceDesc => context.strings.highestPrice,
                                     },
                                   ),
                                   onDeleted: () {
@@ -266,7 +267,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                       );
                                 },
                                 icon: const Icon(Icons.filter_alt_off_rounded, size: 16),
-                                label: const Text('حذف فیلترها'),
+                                label: Text(context.strings.removeFilters),
                               ),
                             ],
                           ),
@@ -274,7 +275,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                         Padding(
                           padding: const EdgeInsets.only(top: AppSpacing.xs),
                           child: Text(
-                            'نمایش ${state.products.length} از ${state.totalMatchingCount} محصول یافت‌شده',
+                            context.strings.matchingProductCount(state.products.length, state.totalMatchingCount),
                             style: context.textStyles.bodySmall?.copyWith(
                               color: context.colors.onSurfaceVariant,
                             ),
@@ -305,7 +306,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                 else if (state.status == ProductListStatus.failure)
                   SliverFillRemaining(
                     child: AppErrorState(
-                      message: state.errorMessage ?? 'خطای ناشناخته',
+                      message: state.errorMessage ?? context.strings.unknownError,
                       onRetry: () => context
                           .read<ProductListBloc>()
                           .add(const ProductListStarted()),
@@ -315,10 +316,10 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                   SliverFillRemaining(
                     child: AppEmptyState(
                       icon: Icons.search_off_rounded,
-                      title: 'محصولی با این مشخصات پیدا نشد',
+                      title: context.strings.noProductsMatch,
                       subtitle:
-                          'عبارت جستجو یا فیلترهای قیمت و دسته‌بندی را تغییر دهید.',
-                      actionLabel: 'پاک کردن فیلترها',
+                          context.strings.tryAnotherSearchCategoryOrPriceRange,
+                      actionLabel: context.strings.clearFilters,
                       onAction: () {
                         _searchController.clear();
                         context
@@ -360,7 +361,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                             ? const CircularProgressIndicator()
                             : !state.hasMore
                                 ? Text(
-                                    'پایان فهرست محصولات (${state.products.length} مورد)',
+                                    context.strings.endOfListProducts(state.products.length),
                                     style: context.textStyles.bodySmall
                                         ?.copyWith(
                                       color: context.colors.onSurfaceVariant,

@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,12 +12,12 @@ class PromoTopicPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final (title, subtitle) = switch (topicId) {
       'flash-sale' => (
-          'فروش شگفت‌انگیز امروز',
-          'محصولات منتخب با موجودی محدود و ارسال همان‌روز در این کمپین قرار دارند.',
+          context.strings.todaySFlashSale,
+          context.strings.limitedStockProductsWithSameDayShipping,
         ),
       _ => (
-          'جشنواره پاییزی ایران‌شاپ',
-          'بهترین کالاهای دیجیتال، خانه و آشپزخانه، ورزش و ابزار با بررسی تخصصی و گالری کامل.',
+          context.strings.iranShopAutumnFestival,
+          context.strings.exploreElectronicsHomeGoodsSportsAndTools,
         ),
     };
 
@@ -62,7 +63,7 @@ class PromoTopicPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  Chip(label: Text('کد کمپین: $topicId')),
+                  Chip(label: Text(context.strings.campaignCode(topicId))),
                 ],
               ),
             ),
@@ -70,7 +71,7 @@ class PromoTopicPage extends StatelessWidget {
             FilledButton.icon(
               onPressed: () => context.go('/products'),
               icon: const Icon(Icons.storefront_rounded),
-              label: const Text('مشاهده محصولات فروشگاه'),
+              label: Text(context.strings.browseStoreProducts),
             ),
           ],
         ),

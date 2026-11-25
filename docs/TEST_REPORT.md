@@ -9,7 +9,7 @@
 
 ## ۲. مجموعه تست‌های خودکار (`flutter test`)
 * **دستور اجراشده:** `fvm flutter test --reporter expanded`
-* **نتیجه کلی:** **۲۰ از ۲۰ تست با موفقیت پاس شد (`All tests passed!` در حدود ۲ ثانیه)**
+* **نتیجه کلی:** **۲۱ از ۲۱ تست با موفقیت پاس شد (`All tests passed!` در حدود ۲ ثانیه)**
 
 ### الف) تست‌های Core، نرمال‌سازی فارسی، Deep Link و Notification Routing
 فایل: `test/core/persian_normalizer_and_deeplink_test.dart`
@@ -50,3 +50,6 @@
 در پروژهٔ آزمایشی `iran-shop-hub-test`، پیام واقعی FCM HTTP v1 به توکن نصب شبیه‌ساز Google Play ارسال شد. در پیش‌زمینه عنوان اعلان در سرویس اعلان Android مشاهده شد. در پس‌زمینه، لمس اعلان محصول ۱۰۵ را باز کرد. روی APK نهایی Release نیز پس از بستن پردازش با `am stop-app`، لمس پیام تازه مستقیماً صفحهٔ همان محصول با ۱۶۶ تصویر را باز کرد.
 
 در بیلد آزمایشی، فراخوانی Crashlytics.crash در بافر crash اندروید با FirebaseCrashlyticsTestCrash ثبت شد و اپ مجدداً اجرا شد. در شبکهٔ آزمایش، DNS برای app-measurement.com و firebase-settings.crashlytics.com آدرس مسدودشده برگرداند. دریافت رویداد Analytics و گزارش کرش در کنسول تأیید نشد.
+
+### زبان رابط
+تست `test/core/app_language_test.dart` زبان پیش‌فرض فارسی، انتخاب انگلیسی و بازیابی ترجیح از SharedPreferences را بررسی می‌کند. روی Android 14 نیز پس از تغییر زبان در «حساب من» و توقف و اجرای مجدد پردازش، صفحهٔ اصلی انگلیسی نمایش داده شد. محتوای ذخیره‌شدهٔ محصولات و پیام‌های دریافتی به زبان دادهٔ اصلی نمایش داده می‌شوند.
