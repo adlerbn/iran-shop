@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/router/open_link_destination.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:iran_shop_hub/l10n/app_localizations.dart';
 import 'dart:async';
@@ -43,7 +44,7 @@ class _IranShopHubAppState extends State<IranShopHubApp> {
     });
 
     _notifNavSub = getIt<PushNotificationService>().navigationRoutes.listen((route) {
-      _router.push(route);
+      openLinkDestination(_router, route);
     });
   }
 

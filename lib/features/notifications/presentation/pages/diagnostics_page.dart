@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/router/open_link_destination.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
@@ -28,7 +29,7 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
     if (uri == null) return;
     final route = DeepLinkService.parseUriToRoute(uri);
     if (route != null) {
-      context.push(route);
+      openLinkDestination(GoRouter.of(context), route);
     }
   }
 
