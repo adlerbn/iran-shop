@@ -1,3 +1,4 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -29,7 +30,7 @@ class FavoritesPage extends StatelessWidget {
           }
           if (state.items.isEmpty) {
             return AppEmptyState(
-              icon: Icons.favorite_border_rounded,
+              icon: tabler.Heart.new,
               title: context.strings.yourFavoritesListIsEmpty,
               subtitle:
                   context.strings.tapTheHeartOnAProductTo,

@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/utils/persian_text_normalizer.dart';
@@ -201,7 +203,7 @@ class _ProductFilterSheetState extends State<ProductFilterSheet> {
                   );
                   Navigator.of(context).pop(next);
                 },
-                icon: const Icon(Icons.check_rounded),
+                icon: const AppIcon(tabler.Check.new),
                 label: Text(context.strings.applyFilters),
               ),
             ],

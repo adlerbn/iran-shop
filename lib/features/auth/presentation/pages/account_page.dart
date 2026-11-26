@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/features/auth/presentation/widgets/profile_row.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,7 +20,7 @@ class AccountPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         actions: [PopupMenuButton<Locale>(
-          icon: const Icon(Icons.language),
+          icon: const AppIcon(tabler.Language.new),
           onSelected: appLanguage.select,
           itemBuilder: (_) => const [
             PopupMenuItem(value: Locale('fa', 'IR'), child: Text('فارسی')),
@@ -50,8 +52,8 @@ class AccountPage extends StatelessWidget {
                         CircleAvatar(
                           radius: 34,
                           backgroundColor: context.colors.primaryContainer,
-                          child: Icon(
-                            Icons.person_outline_rounded,
+                          child: AppIcon(
+                            tabler.User.new,
                             size: 36,
                             color: context.colors.primary,
                           ),
@@ -76,7 +78,7 @@ class AccountPage extends StatelessWidget {
                           width: double.infinity,
                           child: FilledButton.icon(
                             onPressed: () => context.push('/login'),
-                            icon: const Icon(Icons.login_rounded),
+                            icon: const AppIcon(tabler.Login.new),
                             label: Text(context.strings.accountSignIn),
                           ),
                         ),
@@ -141,7 +143,7 @@ class AccountPage extends StatelessWidget {
                           onPressed: () => context
                               .read<AuthBloc>()
                               .add(const AuthLogoutRequested()),
-                          icon: const Icon(Icons.logout_rounded),
+                          icon: const AppIcon(tabler.Logout.new),
                           label: Text(context.strings.signOut),
                         ),
                       ],
@@ -155,7 +157,7 @@ class AccountPage extends StatelessWidget {
                     BlocSelector<FavoritesCubit, FavoritesState, int>(
                       selector: (s) => s.items.length,
                       builder: (context, favCount) => ListTile(
-                        leading: const Icon(Icons.favorite_outline_rounded),
+                        leading: const AppIcon(tabler.Heart.new),
                         title: Text(context.strings.favoriteProducts),
                         trailing: Text(context.strings.products(favCount)),
                         onTap: () => context.go('/favorites'),
@@ -165,7 +167,7 @@ class AccountPage extends StatelessWidget {
                     BlocSelector<CartBloc, CartState, int>(
                       selector: (s) => s.totalItemsCount,
                       builder: (context, cartCount) => ListTile(
-                        leading: const Icon(Icons.shopping_cart_outlined),
+                        leading: const AppIcon(tabler.ShoppingCart.new),
                         title: Text(context.strings.myCart),
                         trailing: Text(context.strings.items(cartCount)),
                         onTap: () => context.go('/cart'),
@@ -175,7 +177,7 @@ class AccountPage extends StatelessWidget {
                     BlocSelector<NotificationsBloc, NotificationsState, int>(
                       selector: (s) => s.unreadCount,
                       builder: (context, unread) => ListTile(
-                        leading: const Icon(Icons.notifications_outlined),
+                        leading: const AppIcon(tabler.Bell.new),
                         title: Text(context.strings.receivedNotifications),
                         trailing: Text(
                           unread > 0 ? context.strings.unread(unread) : context.strings.view,
@@ -185,11 +187,11 @@ class AccountPage extends StatelessWidget {
                     ),
                     const Divider(height: 1),
                     ListTile(
-                      leading: const Icon(Icons.bug_report_outlined),
+                      leading: const AppIcon(tabler.Bug.new),
                       title: Text(
                         context.strings.firebaseEventsErrorsAndDeepLinks,
                       ),
-                      trailing: const Icon(Icons.chevron_right_rounded),
+                      trailing: const AppIcon(tabler.ChevronRight.new),
                       onTap: () => context.push('/diagnostics'),
                     ),
                   ],

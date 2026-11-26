@@ -1,0 +1,139 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:iran_shop_hub/core/design_system/app_theme.dart';
+import 'package:iran_shop_hub/features/cart/presentation/bloc/cart_bloc.dart';
+import 'package:iran_shop_hub/features/notifications/presentation/bloc/notifications_bloc.dart';
+import 'package:iran_shop_hub/features/products/domain/entities/product_detail.dart';
+import 'package:iran_shop_hub/features/products/domain/entities/product_image.dart';
+import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
+import 'package:iran_shop_hub/features/products/presentation/bloc/product_detail_bloc.dart';
+import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_bloc.dart';
+import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_event.dart';
+import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_state.dart';
+import 'package:iran_shop_hub/features/products/presentation/pages/products_home_page.dart';
+import 'package:iran_shop_hub/features/products/presentation/widgets/product_detail_view.dart';
+import 'package:iran_shop_hub/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _ListBloc extends MockBloc<ProductListEvent, ProductListState>
+    implements ProductListBloc;
+
+class _DetailBloc extends MockBloc<ProductDetailEvent, ProductDetailState>
+    implements ProductDetailBloc;
+
+class _Cart extends MockBloc<CartEvent, CartState> implements CartBloc;
+
+class _Notifications extends MockBloc<NotificationsEvent, NotificationsState>
+    implements NotificationsBloc;
+
+void main() {
+  for (final size in [
+    const Size(320, 640),
+    const Size(390, 844),
+    const Size(768, 1024),
+    const Size(844, 390),
+    const Size(1280, 800),
+  ]) {
+    testWidgets(
+      'search listing and product gallery at ${size.width} x ${size.height}',
+      (tester) async {
+        await tester.binding.setSurfaceSize(size);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final product = ProductSummary(
+          id: 42,
+          name: 'گوشی موبایل اپل مدل آیفون ۱۷',
+          price: 149999000,
+          stock: 3,
+          imageCount: 300,
+          categoryId: 'mobile',
+          categoryName: 'موبایل',
+          createdAt: DateTime(2026),
+          isFavorite: false,
+        );
+        final images = List.generate(
+          300,
+          (i) => ProductImage(
+            productId: 42,
+            index: i,
+            angleLabel: 'نمای روبرو',
+            caption: '',
+            primaryColorHex: 0xff123456,
+            accentColorHex: 0xff986543,
+          ),
+        );
+        final list = _ListBloc();
+        final detail = _DetailBloc();
+        final cart = _Cart();
+        final notifications = _Notifications();
+        when(() => list.state).thenReturn(
+          ProductListState(
+            status: ProductListStatus.loaded,
+            products: [product],
+          ),
+        );
+        when(() => detail.state).thenReturn(
+          ProductDetailState(
+            status: ProductDetailStatus.loaded,
+            detail: ProductDetail(
+              summary: product,
+              images: images,
+              specs: const [],
+              description: 'توضیحات محصول',
+            ),
+          ),
+        );
+        when(() => cart.state).thenReturn(const CartState());
+        when(() => notifications.state).thenReturn(const NotificationsState());
+        Future<void> show(Widget screen) async {
+          await tester.pumpWidget(
+            MultiBlocProvider(
+              providers: [
+                BlocProvider<ProductListBloc>.value(value: list),
+                BlocProvider<ProductDetailBloc>.value(value: detail),
+                BlocProvider<CartBloc>.value(value: cart),
+                BlocProvider<NotificationsBloc>.value(value: notifications),
+              ],
+              child: MaterialApp(
+                theme: AppTheme.light(),
+                locale: const Locale('fa'),
+                supportedLocales: AppLocalizations.supportedLocales,
+                localizationsDelegates: const [
+                  AppLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                home: screen,
+              ),
+            ),
+          );
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+        }
+
+        await show(const ProductsHomePage());
+        expect(find.byType(TextField), findsOneWidget);
+        await tester.enterText(find.byType(TextField), 'اپل');
+        verify(() => list.add(const ProductListSearchChanged('اپل'))).called(1);
+        await show(const ProductDetailView(productId: 42));
+        final gallery = tester.getRect(find.byType(PageView));
+        expect(gallery.height, lessThanOrEqualTo(256));
+        expect(
+          tester
+              .widget<PageView>(find.byType(PageView))
+              .controller!
+              .viewportFraction,
+          lessThan(1),
+        );
+        if (size.width >= 720) expect(gallery.width, lessThan(size.width / 2));
+        expect(find.bySemanticsLabel('۱۴۹٬۹۹۹٬۰۰۰ تومان'), findsWidgets);
+      },
+    );
+  }
+}

@@ -52,6 +52,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   shared_preferences: ^2.5.6
   intl: ^0.20.3
+  tabler_icons_next: ^4.5.0
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +68,8 @@ dev_dependencies:
 
 flutter:
   generate: true
+  assets:
+    - assets/icons/toman.svg
   uses-material-design: true
   fonts:
     - family: IRANYekan

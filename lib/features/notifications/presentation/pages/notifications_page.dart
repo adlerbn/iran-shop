@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
@@ -54,7 +56,7 @@ class NotificationsPage extends StatelessWidget {
                               productId: 25,
                             ),
                           ),
-                      icon: const Icon(Icons.shopping_bag_outlined, size: 16),
+                      icon: const AppIcon(tabler.ShoppingBag.new, size: 16),
                       label: Text(context.strings.productNotification),
                     ),
                     FilledButton.tonalIcon(
@@ -64,7 +66,7 @@ class NotificationsPage extends StatelessWidget {
                               topicId: 'flash-sale',
                             ),
                           ),
-                      icon: const Icon(Icons.campaign_outlined, size: 16),
+                      icon: const AppIcon(tabler.Speakerphone.new, size: 16),
                       label: Text(context.strings.generalNotification),
                     ),
                     FilledButton.tonalIcon(
@@ -73,7 +75,7 @@ class NotificationsPage extends StatelessWidget {
                               type: NotificationType.account,
                             ),
                           ),
-                      icon: const Icon(Icons.manage_accounts_outlined, size: 16),
+                      icon: const AppIcon(tabler.UserCog.new, size: 16),
                       label: Text(context.strings.accountNotification),
                     ),
                   ],
@@ -89,7 +91,7 @@ class NotificationsPage extends StatelessWidget {
                 }
                 if (state.items.isEmpty) {
                   return AppEmptyState(
-                    icon: Icons.notifications_none_rounded,
+                    icon: tabler.Bell.new,
                     title: context.strings.noNotifications,
                     subtitle:
                         context.strings.useTheButtonsAboveToSimulateA,
@@ -105,15 +107,15 @@ class NotificationsPage extends StatelessWidget {
                     final item = state.items[index];
                     final (icon, typeLabel) = switch (item.type) {
                       NotificationType.product => (
-                          Icons.local_offer_outlined,
+                          tabler.Tag.new,
                           context.strings.productNotification,
                         ),
                       NotificationType.general => (
-                          Icons.campaign_outlined,
+                          tabler.Speakerphone.new,
                           context.strings.generalNotification,
                         ),
                       NotificationType.account => (
-                          Icons.person_outline_rounded,
+                          tabler.User.new,
                           context.strings.account,
                         ),
                     };
@@ -126,7 +128,7 @@ class NotificationsPage extends StatelessWidget {
                       child: ListTile(
                         leading: CircleAvatar(
                           backgroundColor: context.colors.primaryContainer,
-                          child: Icon(icon, color: context.colors.primary),
+                          child: AppIcon(icon, color: context.colors.primary),
                         ),
                         title: Row(
                           children: [
@@ -163,7 +165,7 @@ class NotificationsPage extends StatelessWidget {
                             ),
                           ],
                         ),
-                        trailing: const Icon(Icons.chevron_right_rounded),
+                        trailing: const AppIcon(tabler.ChevronRight.new),
                         onTap: () => context
                             .read<NotificationsBloc>()
                             .add(NotificationTapped(item)),

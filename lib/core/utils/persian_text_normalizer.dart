@@ -26,8 +26,11 @@ final Map<String, NumberFormat> _priceFormats = {
     language: NumberFormat.decimalPattern(language),
 };
 
+String formatPriceAmount(int price, Locale locale) =>
+    _priceFormats[locale.languageCode]!.format(price);
+
 String formatPriceToman(int price) => appLanguage.strings.priceInTomans(
-  _priceFormats[appLanguage.value.languageCode]!.format(price),
+  formatPriceAmount(price, appLanguage.value),
 );
 
 String formatDateShort(DateTime date) {

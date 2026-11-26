@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/core/router/open_link_destination.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:go_router/go_router.dart';
@@ -145,8 +147,8 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                               (e) => ListTile(
                                 dense: true,
                                 contentPadding: EdgeInsets.zero,
-                                leading: const Icon(
-                                  Icons.warning_amber_rounded,
+                                leading: const AppIcon(
+                                  tabler.AlertTriangle.new,
                                   color: Colors.orange,
                                 ),
                                 title: Text(e.message),
@@ -190,8 +192,8 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
                               (e) => ListTile(
                                 dense: true,
                                 contentPadding: EdgeInsets.zero,
-                                leading: const Icon(
-                                  Icons.bolt_rounded,
+                                leading: const AppIcon(
+                                  tabler.Bolt.new,
                                   size: 18,
                                 ),
                                 title: Text(

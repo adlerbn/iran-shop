@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -37,33 +39,33 @@ class AppShell extends StatelessWidget {
               labelType: NavigationRailLabelType.all,
               destinations: [
                 NavigationRailDestination(
-                  icon: const Icon(Icons.storefront_outlined),
-                  selectedIcon: const Icon(Icons.storefront_rounded),
+                  icon: const AppIcon(tabler.BuildingStore.new),
+                  selectedIcon: const AppIcon(tabler.BuildingStore.new),
                   label: Text(context.strings.shop),
                 ),
                 NavigationRailDestination(
                   icon: favCount > 0
                       ? Badge(
                           label: Text(context.digits(favCount)),
-                          child: const Icon(Icons.favorite_border_rounded),
+                          child: const AppIcon(tabler.Heart.new),
                         )
-                      : const Icon(Icons.favorite_border_rounded),
-                  selectedIcon: const Icon(Icons.favorite_rounded),
+                      : const AppIcon(tabler.Heart.new),
+                  selectedIcon: const AppIcon(tabler.HeartFilled.new),
                   label: Text(context.strings.favorites),
                 ),
                 NavigationRailDestination(
                   icon: cartCount > 0
                       ? Badge(
                           label: Text(context.digits(cartCount)),
-                          child: const Icon(Icons.shopping_cart_outlined),
+                          child: const AppIcon(tabler.ShoppingCart.new),
                         )
-                      : const Icon(Icons.shopping_cart_outlined),
-                  selectedIcon: const Icon(Icons.shopping_cart_rounded),
+                      : const AppIcon(tabler.ShoppingCart.new),
+                  selectedIcon: const AppIcon(tabler.ShoppingCartFilled.new),
                   label: Text(context.strings.cart),
                 ),
                 NavigationRailDestination(
-                  icon: const Icon(Icons.person_outline_rounded),
-                  selectedIcon: const Icon(Icons.person_rounded),
+                  icon: const AppIcon(tabler.User.new),
+                  selectedIcon: const AppIcon(tabler.UserFilled.new),
                   label: Text(context.strings.account),
                 ),
               ],
@@ -82,33 +84,33 @@ class AppShell extends StatelessWidget {
         onDestinationSelected: onDestinationSelected,
         destinations: [
           NavigationDestination(
-            icon: const Icon(Icons.storefront_outlined),
-            selectedIcon: const Icon(Icons.storefront_rounded),
+            icon: const AppIcon(tabler.BuildingStore.new),
+            selectedIcon: const AppIcon(tabler.BuildingStore.new),
             label: context.strings.shop,
           ),
           NavigationDestination(
             icon: favCount > 0
                 ? Badge(
                     label: Text(context.digits(favCount)),
-                    child: const Icon(Icons.favorite_border_rounded),
+                    child: const AppIcon(tabler.Heart.new),
                   )
-                : const Icon(Icons.favorite_border_rounded),
-            selectedIcon: const Icon(Icons.favorite_rounded),
+                : const AppIcon(tabler.Heart.new),
+            selectedIcon: const AppIcon(tabler.HeartFilled.new),
             label: context.strings.favorites,
           ),
           NavigationDestination(
             icon: cartCount > 0
                 ? Badge(
                     label: Text(context.digits(cartCount)),
-                    child: const Icon(Icons.shopping_cart_outlined),
+                    child: const AppIcon(tabler.ShoppingCart.new),
                   )
-                : const Icon(Icons.shopping_cart_outlined),
-            selectedIcon: const Icon(Icons.shopping_cart_rounded),
+                : const AppIcon(tabler.ShoppingCart.new),
+            selectedIcon: const AppIcon(tabler.ShoppingCartFilled.new),
             label: context.strings.cart,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.person_outline_rounded),
-            selectedIcon: const Icon(Icons.person_rounded),
+            icon: const AppIcon(tabler.User.new),
+            selectedIcon: const AppIcon(tabler.UserFilled.new),
             label: context.strings.myAccount,
           ),
         ],

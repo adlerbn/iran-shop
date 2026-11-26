@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,7 +12,7 @@ class AppEmptyState extends StatelessWidget {
     super.key,
   });
 
-  final IconData icon;
+  final AppIconBuilder icon;
   final String title;
   final String subtitle;
   final String? actionLabel;
@@ -31,7 +32,7 @@ class AppEmptyState extends StatelessWidget {
                 color: context.colors.primaryContainer.withValues(alpha: 0.45),
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 44, color: context.colors.primary),
+              child: AppIcon(icon, size: 44, color: context.colors.primary),
             ),
             const SizedBox(height: AppSpacing.md),
             Text(

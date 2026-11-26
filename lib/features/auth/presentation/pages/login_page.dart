@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -77,7 +79,7 @@ class _LoginPageState extends State<LoginPage> {
                   children: demoAccounts
                       .map(
                         (cred) => ActionChip(
-                          avatar: const Icon(Icons.person_outline, size: 16),
+                          avatar: const AppIcon(tabler.User.new, size: 16),
                           label: Text(cred.label),
                           onPressed: () {
                             _emailController.text = cred.email;
@@ -93,7 +95,7 @@ class _LoginPageState extends State<LoginPage> {
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     labelText: context.strings.email,
-                    prefixIcon: const Icon(Icons.email_outlined),
+                    prefixIcon: const AppIcon(tabler.Mail.new),
                   ),
                   validator: (v) {
                     if (v == null || !v.contains('@')) {
@@ -108,7 +110,7 @@ class _LoginPageState extends State<LoginPage> {
                   obscureText: true,
                   decoration: InputDecoration(
                     labelText: context.strings.password,
-                    prefixIcon: const Icon(Icons.lock_outline_rounded),
+                    prefixIcon: const AppIcon(tabler.Lock.new),
                   ),
                   validator: (v) {
                     if (v == null || v.trim().length < 6) {
@@ -144,7 +146,7 @@ class _LoginPageState extends State<LoginPage> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Icon(Icons.login_rounded),
+                              : const AppIcon(tabler.Login.new),
                           label: Text(context.strings.signIn),
                         ),
                       ],

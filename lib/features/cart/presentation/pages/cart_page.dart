@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +29,7 @@ class CartPage extends StatelessWidget {
               return TextButton.icon(
                 onPressed: () =>
                     context.read<CartBloc>().add(const CartCleared()),
-                icon: const Icon(Icons.delete_sweep_outlined),
+                icon: const AppIcon(tabler.TrashX.new),
                 label: Text(context.strings.clearCart),
               );
             },
@@ -41,7 +43,7 @@ class CartPage extends StatelessWidget {
           }
           if (state.items.isEmpty) {
             return AppEmptyState(
-              icon: Icons.shopping_cart_outlined,
+              icon: tabler.ShoppingCart.new,
               title: context.strings.yourCartIsEmpty,
               subtitle:
                   context.strings.addProductsToYourCartYourItems,
@@ -122,10 +124,10 @@ class CartPage extends StatelessWidget {
                                                   );
                                             }
                                           },
-                                          icon: Icon(
+                                          icon: AppIcon(
                                             item.quantity <= 1
-                                                ? Icons.delete_outline_rounded
-                                                : Icons.remove_rounded,
+                                                ? tabler.Trash.new
+                                                : tabler.Minus.new,
                                             size: 18,
                                           ),
                                         ),
@@ -153,8 +155,8 @@ class CartPage extends StatelessWidget {
                                                     ),
                                                   )
                                               : null,
-                                          icon: const Icon(
-                                            Icons.add_rounded,
+                                          icon: const AppIcon(
+                                            tabler.Plus.new,
                                             size: 18,
                                           ),
                                         ),
@@ -213,6 +215,7 @@ class CartPage extends StatelessWidget {
                           ),
                           AppPriceText(
                             price: state.totalPrice,
+                            unitSize: 16,
                             style: context.textStyles.titleLarge?.copyWith(
                               fontWeight: FontWeight.w900,
                               color: context.colors.primary,
@@ -234,7 +237,7 @@ class CartPage extends StatelessWidget {
                             );
                             context.read<CartBloc>().add(const CartCleared());
                           },
-                          icon: const Icon(Icons.check_circle_outline_rounded),
+                          icon: const AppIcon(tabler.CircleCheck.new),
                           label: Text(context.strings.placeDemoOrder),
                         ),
                       ),

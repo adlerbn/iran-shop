@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
@@ -42,8 +44,8 @@ class PromoTopicPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    Icons.campaign_rounded,
+                  const AppIcon(
+                    tabler.Speakerphone.new,
                     color: Colors.white,
                     size: 40,
                   ),
@@ -70,7 +72,7 @@ class PromoTopicPage extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             FilledButton.icon(
               onPressed: () => context.go('/products'),
-              icon: const Icon(Icons.storefront_rounded),
+              icon: const AppIcon(tabler.BuildingStore.new),
               label: Text(context.strings.browseStoreProducts),
             ),
           ],

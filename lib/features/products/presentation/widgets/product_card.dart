@@ -1,3 +1,5 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
+import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
@@ -63,10 +65,10 @@ class ProductCard extends StatelessWidget {
                             onTap: onToggleFavorite,
                             child: Padding(
                               padding: const EdgeInsets.all(6),
-                              child: Icon(
+                              child: AppIcon(
                                 product.isFavorite
-                                    ? Icons.favorite_rounded
-                                    : Icons.favorite_border_rounded,
+                                    ? tabler.HeartFilled.new
+                                    : tabler.Heart.new,
                                 size: 18,
                                 color: product.isFavorite
                                     ? Colors.redAccent
@@ -91,8 +93,8 @@ class ProductCard extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
-                                Icons.collections_outlined,
+                              const AppIcon(
+                                tabler.LibraryPhoto.new,
                                 size: 11,
                                 color: Colors.white,
                               ),
@@ -151,13 +153,13 @@ class ProductCard extends StatelessWidget {
                           icon: qtyInCart > 0
                               ? Badge(
                                   label: Text(context.digits(qtyInCart)),
-                                  child: const Icon(
-                                    Icons.shopping_cart_checkout_rounded,
+                                  child: const AppIcon(
+                                    tabler.ShoppingCartCheck.new,
                                     size: 18,
                                   ),
                                 )
-                              : const Icon(
-                                  Icons.add_shopping_cart_rounded,
+                              : const AppIcon(
+                                  tabler.ShoppingCartPlus.new,
                                   size: 18,
                                 ),
                         );

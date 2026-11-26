@@ -1,3 +1,4 @@
+import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:iran_shop_hub/l10n/app_localizations.dart';
@@ -88,7 +89,7 @@ void main() {
       expect(find.text('تنها ۳ عدد'), findsOneWidget);
       expect(find.text('۱۸۵'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.favorite_border_rounded));
+      await tester.tap(find.byType(tabler.Heart));
       expect(favTapped, isTrue);
     },
   );
@@ -118,7 +119,7 @@ void main() {
 
       expect(find.text('ساعت هوشمند AMOLED پارس‌تک'), findsOneWidget);
       expect(find.text('۲ عدد'), findsOneWidget);
-      expect(find.text('۹٬۰۰۰٬۰۰۰ تومان'), findsWidgets);
+      expect(find.bySemanticsLabel('۹٬۰۰۰٬۰۰۰ تومان'), findsWidgets);
     },
   );
 }
