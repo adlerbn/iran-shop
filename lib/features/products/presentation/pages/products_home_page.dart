@@ -109,8 +109,8 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                           tooltip: context.strings.notifications,
                           onPressed: () => context.push('/notifications'),
                           icon: unread > 0
-                              ? Badge.count(
-                                  count: unread,
+                              ? Badge(
+                                  label: Text(context.digits(unread)),
                                   child: const Icon(
                                     Icons.notifications_outlined,
                                   ),
@@ -181,10 +181,8 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                 FilledButton.icon(
                                   onPressed: () => _openFilterSheet(state),
                                   icon: state.filter.activeFilterBadgeCount > 0
-                                      ? Badge.count(
-                                          count: state
-                                              .filter
-                                              .activeFilterBadgeCount,
+                                      ? Badge(
+                                          label: Text(context.digits(state.filter.activeFilterBadgeCount)),
                                           child: const Icon(Icons.tune_rounded),
                                         )
                                       : const Icon(Icons.tune_rounded),

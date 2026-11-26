@@ -11,9 +11,12 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     final language = AppLanguage()..restore(preferences);
     expect(language.strings.shop, 'فروشگاه');
+    expect(language.strings.items(25), '۲۵ عدد');
     await language.select(const Locale('en', 'US'));
     final restored = AppLanguage()..restore(preferences);
     expect(restored.strings.shop, 'Shop');
+    expect(restored.strings.items(25), '25 items');
+    expect(displayDigits('M۲۰۵', restored.value), 'M205');
     expect(restored.strings.priceInTomans('1,000'), '1,000 tomans');
     await restored.select(const Locale('fa', 'IR'));
     language.restore(preferences);

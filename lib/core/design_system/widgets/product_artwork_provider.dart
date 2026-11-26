@@ -1,61 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
+import 'package:iran_shop_hub/l10n/app_language.dart';
+import 'package:iran_shop_hub/core/design_system/widgets/product_artwork_key.dart';
 
-/// Deterministic, OOM-safe ImageProvider that renders studio-grade product
-/// visuals directly at the requested pixel dimensions ([targetWidth] x [targetHeight]).
-///
-/// This guarantees:
-/// 1. Distinct visual variations for every productId & image index (0..299).
-/// 2. Zero network dependency / broken image states during offline evaluation.
-/// 3. Exact GPU texture memory sizing (thumbnails stay ~100KB, zoom stays crisp).
-@immutable
-class ProductArtworkKey {
-  const ProductArtworkKey({
-    required this.productId,
-    required this.imageIndex,
-    required this.categoryId,
-    required this.targetWidth,
-    required this.targetHeight,
-    this.primaryColorHex,
-    this.accentColorHex,
-  });
-
-  final int productId;
-  final int imageIndex;
-  final String categoryId;
-  final int targetWidth;
-  final int targetHeight;
-  final int? primaryColorHex;
-  final int? accentColorHex;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is ProductArtworkKey &&
-        other.productId == productId &&
-        other.imageIndex == imageIndex &&
-        other.categoryId == categoryId &&
-        other.targetWidth == targetWidth &&
-        other.targetHeight == targetHeight &&
-        other.primaryColorHex == primaryColorHex &&
-        other.accentColorHex == accentColorHex;
-  }
-
-  @override
-  int get hashCode => Object.hash(
-        productId,
-        imageIndex,
-        categoryId,
-        targetWidth,
-        targetHeight,
-        primaryColorHex,
-        accentColorHex,
-      );
-}
+export 'product_artwork_key.dart';
 
 class ProductArtworkProvider extends ImageProvider<ProductArtworkKey> {
   const ProductArtworkProvider({
@@ -80,6 +31,7 @@ class ProductArtworkProvider extends ImageProvider<ProductArtworkKey> {
   Future<ProductArtworkKey> obtainKey(ImageConfiguration configuration) {
     return SynchronousFuture<ProductArtworkKey>(
       ProductArtworkKey(
+        locale: configuration.locale ?? appLanguage.value,
         productId: productId,
         imageIndex: imageIndex,
         categoryId: categoryId,
@@ -214,12 +166,13 @@ class ProductArtworkProvider extends ImageProvider<ProductArtworkKey> {
       final pb = ui.ParagraphBuilder(
         ui.ParagraphStyle(
           textAlign: ui.TextAlign.center,
+          fontFamily: 'IRANYekan',
           fontSize: math.max(11, w * 0.045),
           fontWeight: ui.FontWeight.w600,
         ),
       )
         ..pushStyle(ui.TextStyle(color: primary.withValues(alpha: 0.85)))
-        ..addText('#${key.productId} • ${key.imageIndex + 1}');
+        ..addText(displayDigits('#${key.productId} • ${key.imageIndex + 1}', key.locale));
       final paragraph = pb.build()
         ..layout(ui.ParagraphConstraints(width: w.toDouble()));
       canvas.drawParagraph(paragraph, ui.Offset(0, h * 0.84));

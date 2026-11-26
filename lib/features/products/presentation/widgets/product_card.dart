@@ -98,7 +98,7 @@ class ProductCard extends StatelessWidget {
                               ),
                               const SizedBox(width: 3),
                               Text(
-                                '${product.imageCount}',
+                                context.digits('${product.imageCount}'),
                                 style: context.textStyles.labelSmall?.copyWith(
                                   color: Colors.white,
                                   fontSize: 10,
@@ -123,7 +123,7 @@ class ProductCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  product.name,
+                  context.digits(product.name),
                   style: context.textStyles.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                     height: 1.25,
@@ -149,8 +149,8 @@ class ProductCard extends StatelessWidget {
                                   .read<CartBloc>()
                                   .add(CartItemAdded(product)),
                           icon: qtyInCart > 0
-                              ? Badge.count(
-                                  count: qtyInCart,
+                              ? Badge(
+                                  label: Text(context.digits(qtyInCart)),
                                   child: const Icon(
                                     Icons.shopping_cart_checkout_rounded,
                                     size: 18,

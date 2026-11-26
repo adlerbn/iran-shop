@@ -56,7 +56,7 @@ class ProductDetailView extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              product.name,
+              context.digits(product.name),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -107,7 +107,7 @@ class ProductDetailView extends StatelessWidget {
                       MaterialPageRoute<void>(
                         builder: (_) => ProductGalleryGridPage(
                           productId: product.id,
-                          productName: product.name,
+                          productName: context.digits(product.name),
                           categoryId: product.categoryId,
                           images: detail.images,
                         ),
@@ -141,7 +141,7 @@ class ProductDetailView extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
-                        product.name,
+                        context.digits(product.name),
                         style: context.textStyles.headlineSmall?.copyWith(
                           fontWeight: FontWeight.w800,
                         ),
@@ -168,7 +168,7 @@ class ProductDetailView extends StatelessWidget {
                               ),
                               const SizedBox(height: AppSpacing.xs),
                               Text(
-                                detail.description,
+                                context.digits(detail.description),
                                 style: context.textStyles.bodyMedium?.copyWith(
                                   height: 1.6,
                                 ),
@@ -212,7 +212,7 @@ class ProductDetailView extends StatelessWidget {
                                       Expanded(
                                         flex: 3,
                                         child: Text(
-                                          spec.value,
+                                          context.digits(spec.value),
                                           style: context.textStyles.bodyMedium
                                               ?.copyWith(
                                             fontWeight: FontWeight.w600,
@@ -287,7 +287,7 @@ class ProductDetailView extends StatelessWidget {
                                 horizontal: AppSpacing.sm,
                               ),
                               child: Text(
-                                '$qtyInCart',
+                                context.digits('$qtyInCart'),
                                 style: context.textStyles.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w800,
                                 ),

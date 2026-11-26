@@ -18,21 +18,33 @@ class AppLocalizationsFa extends AppLocalizations {
   String get outOfStock => 'ناموجود';
 
   @override
-  String onlyLeft(Object stock) {
-    return 'تنها $stock عدد';
+  String onlyLeft(int stock) {
+    final intl.NumberFormat stockNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String stockString = stockNumberFormat.format(stock);
+
+    return 'تنها $stockString عدد';
   }
 
   @override
-  String lowStockLeft(Object stock) {
-    return 'موجودی محدود ($stock عدد)';
+  String lowStockLeft(int stock) {
+    final intl.NumberFormat stockNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String stockString = stockNumberFormat.format(stock);
+
+    return 'موجودی محدود ($stockString عدد)';
   }
 
   @override
   String get inStock => 'موجود';
 
   @override
-  String inStockAvailable(Object stock) {
-    return 'موجود در انبار ($stock عدد)';
+  String inStockAvailable(int stock) {
+    final intl.NumberFormat stockNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String stockString = stockNumberFormat.format(stock);
+
+    return 'موجود در انبار ($stockString عدد)';
   }
 
   @override
@@ -106,24 +118,36 @@ class AppLocalizationsFa extends AppLocalizations {
   String get favoriteProducts => 'لیست علاقه‌مندی‌ها';
 
   @override
-  String products(Object count) {
-    return '$count کالا';
+  String products(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString کالا';
   }
 
   @override
   String get myCart => 'سبد خرید من';
 
   @override
-  String items(Object count) {
-    return '$count عدد';
+  String items(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString عدد';
   }
 
   @override
   String get receivedNotifications => 'اعلان‌های دریافتی';
 
   @override
-  String unread(Object count) {
-    return '$count خوانده‌نشده';
+  String unread(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString خوانده‌نشده';
   }
 
   @override
@@ -153,8 +177,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get signIn => 'ورود';
 
   @override
-  String addedToCartItems(Object count) {
-    return 'به سبد خرید اضافه شد ($count عدد)';
+  String addedToCartItems(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'به سبد خرید اضافه شد ($countString عدد)';
   }
 
   @override
@@ -164,16 +192,24 @@ class AppLocalizationsFa extends AppLocalizations {
   String get thisProductIsOutOfStock => 'این محصول در حال حاضر ناموجود است.';
 
   @override
-  String youHaveSelectedAllAvailableUnits(Object count) {
-    return 'حداکثر موجودی قابل سفارش ($count عدد) انتخاب شده است.';
+  String youHaveSelectedAllAvailableUnits(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'حداکثر موجودی قابل سفارش ($countString عدد) انتخاب شده است.';
   }
 
   @override
   String get productNotFound => 'محصول یافت نشد.';
 
   @override
-  String orderQuantityCannotExceedTheUnitsAvailable(Object count) {
-    return 'تعداد سفارش نمی‌تواند بیشتر از موجودی ($count عدد) باشد.';
+  String orderQuantityCannotExceedTheUnitsAvailable(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'تعداد سفارش نمی‌تواند بیشتر از موجودی ($countString عدد) باشد.';
   }
 
   @override
@@ -190,24 +226,36 @@ class AppLocalizationsFa extends AppLocalizations {
   String get browseTheShop => 'مرور فروشگاه';
 
   @override
-  String unitPriceAndStock(Object stock, Object price) {
-    return 'موجودی انبار: $stock عدد • قیمت واحد: $price';
+  String unitPriceAndStock(int stock, Object price) {
+    final intl.NumberFormat stockNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String stockString = stockNumberFormat.format(stock);
+
+    return 'موجودی انبار: $stockString عدد • قیمت واحد: $price';
   }
 
   @override
   String get totalQuantity => 'تعداد کل اقلام';
 
   @override
-  String itemsSummary(Object count) {
-    return '$count عدد';
+  String itemsSummary(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString عدد';
   }
 
   @override
   String get orderTotal => 'مبلغ نهایی قابل پرداخت';
 
   @override
-  String demoOrderPlacedForItemsTotaling(Object count, Object amount) {
-    return 'سفارش آزمایشی ($count کالا به مبلغ $amount) ثبت شد.';
+  String demoOrderPlacedForItemsTotaling(int count, Object amount) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'سفارش آزمایشی ($countString کالا به مبلغ $amount) ثبت شد.';
   }
 
   @override
@@ -234,8 +282,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get newNotification => 'اعلان جدید';
 
   @override
-  String specialOfferOnProduct(Object id) {
-    return 'پیشنهاد ویژه محصول #$id';
+  String specialOfferOnProduct(int id) {
+    final intl.NumberFormat idNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String idString = idNumberFormat.format(id);
+
+    return 'پیشنهاد ویژه محصول #$idString';
   }
 
   @override
@@ -263,7 +316,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get testADeepLink => 'تست ورود از طریق لینک (Deep Link)';
 
   @override
-  String get product => 'محصول #42';
+  String get product => 'محصول #۴۲';
 
   @override
   String get festival => 'جشنواره';
@@ -370,8 +423,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get addToFavorites => 'افزودن به علاقه‌مندی‌ها';
 
   @override
-  String images(Object count) {
-    return '$count تصویر';
+  String images(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString تصویر';
   }
 
   @override
@@ -392,16 +449,24 @@ class AppLocalizationsFa extends AppLocalizations {
   String get addToCart => 'افزودن به سبد خرید';
 
   @override
-  String galleryImages(Object count) {
-    return 'گالری تصاویر ($count تصویر)';
+  String galleryImages(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'گالری تصاویر ($countString تصویر)';
   }
 
   @override
   String get iranShop => 'فروشگاه ایران‌شاپ';
 
   @override
-  String productsPerPage(Object count) {
-    return '$count محصول • صفحه‌بندی ۲۰تایی';
+  String productsPerPage(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString محصول • صفحه‌بندی ۲۰تایی';
   }
 
   @override
@@ -438,8 +503,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get removeFilters => 'حذف فیلترها';
 
   @override
-  String matchingProductCount(Object shown, Object total) {
-    return 'نمایش $shown از $total محصول یافت‌شده';
+  String matchingProductCount(int shown, int total) {
+    final intl.NumberFormat shownNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String shownString = shownNumberFormat.format(shown);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'نمایش $shownString از $totalString محصول یافت‌شده';
   }
 
   @override
@@ -456,8 +528,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get clearFilters => 'پاک کردن فیلترها';
 
   @override
-  String endOfListProducts(Object count) {
-    return 'پایان فهرست محصولات ($count مورد)';
+  String endOfListProducts(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'پایان فهرست محصولات ($countString مورد)';
   }
 
   @override
@@ -492,12 +568,23 @@ class AppLocalizationsFa extends AppLocalizations {
   String get zoom => 'بزرگنمایی';
 
   @override
-  String all(Object count) {
-    return 'همه ($count)';
+  String all(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'همه ($countString)';
   }
 
   @override
-  String imagePosition(Object index, Object count) {
-    return 'تصویر $index از $count';
+  String imagePosition(int index, int count) {
+    final intl.NumberFormat indexNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String indexString = indexNumberFormat.format(index);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'تصویر $indexString از $countString';
   }
 }

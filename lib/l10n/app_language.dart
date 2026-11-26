@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:iran_shop_hub/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+export 'display_digits.dart';
+export 'localized_context.dart';
+
 final appLanguage = AppLanguage();
 
 class AppLanguage extends ValueNotifier<Locale> {
@@ -21,8 +24,4 @@ class AppLanguage extends ValueNotifier<Locale> {
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString(_key, locale.languageCode);
   }
-}
-
-extension LocalizedContext on BuildContext {
-  AppLocalizations get strings => AppLocalizations.of(this) ?? appLanguage.strings;
 }

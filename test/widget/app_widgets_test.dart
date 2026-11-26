@@ -1,3 +1,6 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:iran_shop_hub/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
@@ -59,6 +62,9 @@ void main() {
             crashReporting: crashReporting,
           )..add(const CartStarted()),
           child: MaterialApp(
+            locale: const Locale('fa'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
             theme: AppTheme.light(),
             home: Scaffold(
               body: SizedBox(
@@ -79,8 +85,8 @@ void main() {
 
       expect(find.text('ساعت هوشمند AMOLED پارس‌تک'), findsOneWidget);
       expect(find.text('کالای دیجیتال'), findsOneWidget);
-      expect(find.text('تنها 3 عدد'), findsOneWidget);
-      expect(find.text('185'), findsOneWidget);
+      expect(find.text('تنها ۳ عدد'), findsOneWidget);
+      expect(find.text('۱۸۵'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.favorite_border_rounded));
       expect(favTapped, isTrue);
@@ -99,6 +105,9 @@ void main() {
             crashReporting: crashReporting,
           )..add(const CartStarted()),
           child: MaterialApp(
+            locale: const Locale('fa'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
             theme: AppTheme.light(),
             home: const CartPage(),
           ),
@@ -108,8 +117,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
 
       expect(find.text('ساعت هوشمند AMOLED پارس‌تک'), findsOneWidget);
-      expect(find.text('2 عدد'), findsOneWidget);
-      expect(find.text('9,000,000 تومان'), findsWidgets);
+      expect(find.text('۲ عدد'), findsOneWidget);
+      expect(find.text('۹٬۰۰۰٬۰۰۰ تومان'), findsWidgets);
     },
   );
 }

@@ -87,7 +87,7 @@ class CartPage extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      product.name,
+                                      context.digits(product.name),
                                       style: context.textStyles.titleSmall
                                           ?.copyWith(
                                         fontWeight: FontWeight.w700,
@@ -134,7 +134,7 @@ class CartPage extends StatelessWidget {
                                             horizontal: AppSpacing.sm,
                                           ),
                                           child: Text(
-                                            '${item.quantity}',
+                                            context.digits('${item.quantity}'),
                                             style: context.textStyles.titleMedium
                                                 ?.copyWith(
                                               fontWeight: FontWeight.w800,

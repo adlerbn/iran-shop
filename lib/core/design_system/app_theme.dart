@@ -36,6 +36,7 @@ class AppTheme {
   static ThemeData _buildTheme(ColorScheme scheme, AppSemanticColors semantic) {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'IRANYekan',
       colorScheme: scheme,
       extensions: [semantic],
       scaffoldBackgroundColor: scheme.surface,

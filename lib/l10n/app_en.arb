@@ -6,7 +6,8 @@
   "@onlyLeft": {
     "placeholders": {
       "stock": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -14,7 +15,8 @@
   "@lowStockLeft": {
     "placeholders": {
       "stock": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -23,7 +25,8 @@
   "@inStockAvailable": {
     "placeholders": {
       "stock": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -60,7 +63,8 @@
   "@products": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -69,7 +73,8 @@
   "@items": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -78,7 +83,8 @@
   "@unread": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -94,7 +100,8 @@
   "@addedToCartItems": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -104,7 +111,8 @@
   "@youHaveSelectedAllAvailableUnits": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -113,7 +121,8 @@
   "@orderQuantityCannotExceedTheUnitsAvailable": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -125,7 +134,8 @@
   "@unitPriceAndStock": {
     "placeholders": {
       "stock": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "price": {
         "type": "Object"
@@ -137,7 +147,8 @@
   "@itemsSummary": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -146,7 +157,8 @@
   "@demoOrderPlacedForItemsTotaling": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "amount": {
         "type": "Object"
@@ -164,7 +176,8 @@
   "@specialOfferOnProduct": {
     "placeholders": {
       "id": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -238,7 +251,8 @@
   "@images": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -258,7 +272,8 @@
   "@galleryImages": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -267,7 +282,8 @@
   "@productsPerPage": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -295,10 +311,12 @@
   "@matchingProductCount": {
     "placeholders": {
       "shown": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "total": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -310,7 +328,8 @@
   "@endOfListProducts": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -341,7 +360,8 @@
   "@all": {
     "placeholders": {
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -349,10 +369,12 @@
   "@imagePosition": {
     "placeholders": {
       "index": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       },
       "count": {
-        "type": "Object"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   }

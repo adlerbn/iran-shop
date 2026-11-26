@@ -14,7 +14,7 @@ void main() {
     });
 
     test('formats Toman prices with thousand separators', () {
-      expect(formatPriceToman(1250000), '1,250,000 تومان');
+      expect(formatPriceToman(1250000), '۱٬۲۵۰٬۰۰۰ تومان');
     });
   });
 

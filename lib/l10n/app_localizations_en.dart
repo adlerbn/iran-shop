@@ -18,21 +18,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get outOfStock => 'Out of stock';
 
   @override
-  String onlyLeft(Object stock) {
-    return 'Only $stock left';
+  String onlyLeft(int stock) {
+    final intl.NumberFormat stockNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String stockString = stockNumberFormat.format(stock);
+
+    return 'Only $stockString left';
   }
 
   @override
-  String lowStockLeft(Object stock) {
-    return 'Low stock ($stock left)';
+  String lowStockLeft(int stock) {
+    final intl.NumberFormat stockNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String stockString = stockNumberFormat.format(stock);
+
+    return 'Low stock ($stockString left)';
   }
 
   @override
   String get inStock => 'In stock';
 
   @override
-  String inStockAvailable(Object stock) {
-    return 'In stock ($stock available)';
+  String inStockAvailable(int stock) {
+    final intl.NumberFormat stockNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String stockString = stockNumberFormat.format(stock);
+
+    return 'In stock ($stockString available)';
   }
 
   @override
@@ -106,24 +118,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoriteProducts => 'Favorite products';
 
   @override
-  String products(Object count) {
-    return '$count products';
+  String products(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString products';
   }
 
   @override
   String get myCart => 'My cart';
 
   @override
-  String items(Object count) {
-    return '$count items';
+  String items(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString items';
   }
 
   @override
   String get receivedNotifications => 'Received notifications';
 
   @override
-  String unread(Object count) {
-    return '$count unread';
+  String unread(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString unread';
   }
 
   @override
@@ -153,8 +177,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signIn => 'Sign in';
 
   @override
-  String addedToCartItems(Object count) {
-    return 'Added to cart ($count items)';
+  String addedToCartItems(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Added to cart ($countString items)';
   }
 
   @override
@@ -164,16 +192,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thisProductIsOutOfStock => 'This product is out of stock.';
 
   @override
-  String youHaveSelectedAllAvailableUnits(Object count) {
-    return 'You have selected all $count available units.';
+  String youHaveSelectedAllAvailableUnits(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'You have selected all $countString available units.';
   }
 
   @override
   String get productNotFound => 'Product not found.';
 
   @override
-  String orderQuantityCannotExceedTheUnitsAvailable(Object count) {
-    return 'Order quantity cannot exceed the $count units available.';
+  String orderQuantityCannotExceedTheUnitsAvailable(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Order quantity cannot exceed the $countString units available.';
   }
 
   @override
@@ -190,24 +226,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get browseTheShop => 'Browse the shop';
 
   @override
-  String unitPriceAndStock(Object stock, Object price) {
-    return 'Stock: $stock • Unit price: $price';
+  String unitPriceAndStock(int stock, Object price) {
+    final intl.NumberFormat stockNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String stockString = stockNumberFormat.format(stock);
+
+    return 'Stock: $stockString • Unit price: $price';
   }
 
   @override
   String get totalQuantity => 'Total quantity';
 
   @override
-  String itemsSummary(Object count) {
-    return '$count items';
+  String itemsSummary(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString items';
   }
 
   @override
   String get orderTotal => 'Order total';
 
   @override
-  String demoOrderPlacedForItemsTotaling(Object count, Object amount) {
-    return 'Demo order placed for $count items totaling $amount.';
+  String demoOrderPlacedForItemsTotaling(int count, Object amount) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Demo order placed for $countString items totaling $amount.';
   }
 
   @override
@@ -234,8 +282,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newNotification => 'New notification';
 
   @override
-  String specialOfferOnProduct(Object id) {
-    return 'Special offer on product #$id';
+  String specialOfferOnProduct(int id) {
+    final intl.NumberFormat idNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String idString = idNumberFormat.format(id);
+
+    return 'Special offer on product #$idString';
   }
 
   @override
@@ -369,8 +422,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addToFavorites => 'Add to favorites';
 
   @override
-  String images(Object count) {
-    return '$count images';
+  String images(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString images';
   }
 
   @override
@@ -391,16 +448,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addToCart => 'Add to cart';
 
   @override
-  String galleryImages(Object count) {
-    return 'Gallery ($count images)';
+  String galleryImages(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Gallery ($countString images)';
   }
 
   @override
   String get iranShop => 'Iran Shop';
 
   @override
-  String productsPerPage(Object count) {
-    return '$count products • 20 per page';
+  String productsPerPage(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString products • 20 per page';
   }
 
   @override
@@ -436,8 +501,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removeFilters => 'Remove filters';
 
   @override
-  String matchingProductCount(Object shown, Object total) {
-    return 'Showing $shown of $total matching products';
+  String matchingProductCount(int shown, int total) {
+    final intl.NumberFormat shownNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String shownString = shownNumberFormat.format(shown);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Showing $shownString of $totalString matching products';
   }
 
   @override
@@ -454,8 +526,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearFilters => 'Clear filters';
 
   @override
-  String endOfListProducts(Object count) {
-    return 'End of list ($count products)';
+  String endOfListProducts(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'End of list ($countString products)';
   }
 
   @override
@@ -490,12 +566,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zoom => 'Zoom';
 
   @override
-  String all(Object count) {
-    return 'All ($count)';
+  String all(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'All ($countString)';
   }
 
   @override
-  String imagePosition(Object index, Object count) {
-    return 'Image $index of $count';
+  String imagePosition(int index, int count) {
+    final intl.NumberFormat indexNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String indexString = indexNumberFormat.format(index);
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Image $indexString of $countString';
   }
 }

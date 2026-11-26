@@ -115,13 +115,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Only {stock} left'**
-  String onlyLeft(Object stock);
+  String onlyLeft(int stock);
 
   /// No description provided for @lowStockLeft.
   ///
   /// In en, this message translates to:
   /// **'Low stock ({stock} left)'**
-  String lowStockLeft(Object stock);
+  String lowStockLeft(int stock);
 
   /// No description provided for @inStock.
   ///
@@ -133,7 +133,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'In stock ({stock} available)'**
-  String inStockAvailable(Object stock);
+  String inStockAvailable(int stock);
 
   /// No description provided for @somethingWentWrong.
   ///
@@ -271,7 +271,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} products'**
-  String products(Object count);
+  String products(int count);
 
   /// No description provided for @myCart.
   ///
@@ -283,7 +283,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} items'**
-  String items(Object count);
+  String items(int count);
 
   /// No description provided for @receivedNotifications.
   ///
@@ -295,7 +295,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} unread'**
-  String unread(Object count);
+  String unread(int count);
 
   /// No description provided for @view.
   ///
@@ -349,7 +349,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Added to cart ({count} items)'**
-  String addedToCartItems(Object count);
+  String addedToCartItems(int count);
 
   /// No description provided for @cartQuantityUpdated.
   ///
@@ -367,7 +367,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'You have selected all {count} available units.'**
-  String youHaveSelectedAllAvailableUnits(Object count);
+  String youHaveSelectedAllAvailableUnits(int count);
 
   /// No description provided for @productNotFound.
   ///
@@ -379,7 +379,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Order quantity cannot exceed the {count} units available.'**
-  String orderQuantityCannotExceedTheUnitsAvailable(Object count);
+  String orderQuantityCannotExceedTheUnitsAvailable(int count);
 
   /// No description provided for @clearCart.
   ///
@@ -409,7 +409,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Stock: {stock} • Unit price: {price}'**
-  String unitPriceAndStock(Object stock, Object price);
+  String unitPriceAndStock(int stock, Object price);
 
   /// No description provided for @totalQuantity.
   ///
@@ -421,7 +421,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} items'**
-  String itemsSummary(Object count);
+  String itemsSummary(int count);
 
   /// No description provided for @orderTotal.
   ///
@@ -433,7 +433,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Demo order placed for {count} items totaling {amount}.'**
-  String demoOrderPlacedForItemsTotaling(Object count, Object amount);
+  String demoOrderPlacedForItemsTotaling(int count, Object amount);
 
   /// No description provided for @placeDemoOrder.
   ///
@@ -481,7 +481,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Special offer on product #{id}'**
-  String specialOfferOnProduct(Object id);
+  String specialOfferOnProduct(int id);
 
   /// No description provided for @backInStockTapToSeeProduct.
   ///
@@ -715,7 +715,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} images'**
-  String images(Object count);
+  String images(int count);
 
   /// No description provided for @addedOn.
   ///
@@ -751,7 +751,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Gallery ({count} images)'**
-  String galleryImages(Object count);
+  String galleryImages(int count);
 
   /// No description provided for @iranShop.
   ///
@@ -763,7 +763,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} products • 20 per page'**
-  String productsPerPage(Object count);
+  String productsPerPage(int count);
 
   /// No description provided for @notifications.
   ///
@@ -829,7 +829,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Showing {shown} of {total} matching products'**
-  String matchingProductCount(Object shown, Object total);
+  String matchingProductCount(int shown, int total);
 
   /// No description provided for @unknownError.
   ///
@@ -859,7 +859,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'End of list ({count} products)'**
-  String endOfListProducts(Object count);
+  String endOfListProducts(int count);
 
   /// No description provided for @filterAndSort.
   ///
@@ -919,13 +919,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'All ({count})'**
-  String all(Object count);
+  String all(int count);
 
   /// No description provided for @imagePosition.
   ///
   /// In en, this message translates to:
   /// **'Image {index} of {count}'**
-  String imagePosition(Object index, Object count);
+  String imagePosition(int index, int count);
 }
 
 class _AppLocalizationsDelegate

@@ -77,7 +77,7 @@ class ProductGalleryGridPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
                     child: Text(
-                      '#${index + 1}',
+                      context.digits('#${index + 1}'),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 10,

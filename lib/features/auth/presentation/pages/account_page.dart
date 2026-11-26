@@ -128,7 +128,7 @@ class AccountPage extends StatelessWidget {
                         ),
                         const Divider(height: AppSpacing.lg),
                         ProfileRow(label: context.strings.email, value: user.email),
-                        ProfileRow(label: context.strings.phoneNumber, value: user.phone),
+                        ProfileRow(label: context.strings.phoneNumber, value: context.digits(user.phone)),
                         ProfileRow(
                           label: context.strings.memberSince,
                           value: formatDateShort(user.memberSince),

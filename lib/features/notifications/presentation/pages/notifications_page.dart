@@ -132,7 +132,7 @@ class NotificationsPage extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                item.title,
+                                context.digits(item.title),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -153,7 +153,7 @@ class NotificationsPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const SizedBox(height: 4),
-                            Text(item.body),
+                            Text(context.digits(item.body)),
                             const SizedBox(height: 6),
                             Text(
                               '$typeLabel • ${formatDateShort(item.receivedAt)}',

@@ -244,7 +244,7 @@ void main() {
       expect: () => [
         const CartState(
           feedbackMessage:
-              'حداکثر موجودی قابل سفارش (4 عدد) انتخاب شده است.',
+              'حداکثر موجودی قابل سفارش (۴ عدد) انتخاب شده است.',
           feedbackIsError: true,
           feedbackId: 1,
         ),
