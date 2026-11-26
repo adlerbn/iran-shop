@@ -146,7 +146,7 @@ class _LoginPageState extends State<LoginPage> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const AppIcon(tabler.Login.new),
+                              : const AppIcon(tabler.Login.new, directional: true),
                           label: Text(context.strings.signIn),
                         ),
                       ],

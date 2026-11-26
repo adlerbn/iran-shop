@@ -78,7 +78,7 @@ class AccountPage extends StatelessWidget {
                           width: double.infinity,
                           child: FilledButton.icon(
                             onPressed: () => context.push('/login'),
-                            icon: const AppIcon(tabler.Login.new),
+                            icon: const AppIcon(tabler.Login.new, directional: true),
                             label: Text(context.strings.accountSignIn),
                           ),
                         ),
@@ -143,7 +143,7 @@ class AccountPage extends StatelessWidget {
                           onPressed: () => context
                               .read<AuthBloc>()
                               .add(const AuthLogoutRequested()),
-                          icon: const AppIcon(tabler.Logout.new),
+                          icon: const AppIcon(tabler.Logout.new, directional: true),
                           label: Text(context.strings.signOut),
                         ),
                       ],
@@ -191,7 +191,7 @@ class AccountPage extends StatelessWidget {
                       title: Text(
                         context.strings.firebaseEventsErrorsAndDeepLinks,
                       ),
-                      trailing: const AppIcon(tabler.ChevronRight.new),
+                      trailing: const AppIcon(tabler.ChevronRight.new, directional: true),
                       onTap: () => context.push('/diagnostics'),
                     ),
                   ],

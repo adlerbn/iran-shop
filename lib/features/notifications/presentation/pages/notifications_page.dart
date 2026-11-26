@@ -165,7 +165,7 @@ class NotificationsPage extends StatelessWidget {
                             ),
                           ],
                         ),
-                        trailing: const AppIcon(tabler.ChevronRight.new),
+                        trailing: const AppIcon(tabler.ChevronRight.new, directional: true),
                         onTap: () => context
                             .read<NotificationsBloc>()
                             .add(NotificationTapped(item)),
