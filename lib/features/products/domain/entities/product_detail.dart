@@ -1,16 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_image.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
+import 'package:iran_shop_hub/features/products/domain/entities/product_spec.dart';
 
-class ProductSpec extends Equatable {
-  const ProductSpec({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  List<Object?> get props => [label, value];
-}
+export 'product_spec.dart';
 
 class ProductDetail extends Equatable {
   const ProductDetail({

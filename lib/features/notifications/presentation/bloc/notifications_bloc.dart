@@ -10,6 +10,12 @@ import 'package:iran_shop_hub/features/notifications/domain/repositories/notific
 
 part 'notifications_event.dart';
 part 'notifications_state.dart';
+part 'events/notifications_started.dart';
+part 'events/notifications_updated.dart';
+part 'events/notification_tapped.dart';
+part 'events/notification_simulated.dart';
+part 'events/notifications_marked_all_read.dart';
+
 
 @injectable
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {

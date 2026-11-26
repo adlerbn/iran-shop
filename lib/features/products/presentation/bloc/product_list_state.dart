@@ -3,7 +3,7 @@ import 'package:iran_shop_hub/features/products/domain/entities/category_item.da
 import 'package:iran_shop_hub/features/products/domain/entities/product_filter.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
 
-enum ProductListStatus { initial, loading, loaded, failure }
+part 'product_list_status.dart';
 
 class ProductListState extends Equatable {
   const ProductListState({

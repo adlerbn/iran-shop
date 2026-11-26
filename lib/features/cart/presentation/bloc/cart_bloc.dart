@@ -12,6 +12,13 @@ import 'package:iran_shop_hub/features/products/domain/entities/product_summary.
 
 part 'cart_event.dart';
 part 'cart_state.dart';
+part 'events/cart_started.dart';
+part 'events/cart_items_updated.dart';
+part 'events/cart_item_added.dart';
+part 'events/cart_item_quantity_updated.dart';
+part 'events/cart_item_removed.dart';
+part 'events/cart_cleared.dart';
+
 
 @injectable
 class CartBloc extends Bloc<CartEvent, CartState> {

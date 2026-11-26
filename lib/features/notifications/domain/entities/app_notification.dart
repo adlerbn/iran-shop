@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
+import 'package:iran_shop_hub/features/notifications/domain/entities/notification_type.dart';
 
-enum NotificationType { product, general, account }
+export 'notification_type.dart';
 
 class AppNotification extends Equatable {
   const AppNotification({

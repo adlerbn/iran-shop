@@ -12,6 +12,13 @@ import 'package:iran_shop_hub/features/products/domain/repositories/product_repo
 
 part 'product_detail_event.dart';
 part 'product_detail_state.dart';
+part 'events/product_detail_requested.dart';
+part 'events/product_detail_image_selected.dart';
+part 'events/product_detail_favorite_toggled.dart';
+part 'events/product_detail_favorites_synced.dart';
+part 'product_detail_status.dart';
+
+
 
 @injectable
 class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {

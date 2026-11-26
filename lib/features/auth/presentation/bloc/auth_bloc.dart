@@ -8,6 +8,12 @@ import 'package:iran_shop_hub/features/auth/domain/repositories/auth_repository.
 
 part 'auth_event.dart';
 part 'auth_state.dart';
+part 'events/auth_session_checked.dart';
+part 'events/auth_login_requested.dart';
+part 'events/auth_logout_requested.dart';
+part 'auth_status.dart';
+
+
 
 @injectable
 class AuthBloc extends Bloc<AuthEvent, AuthState> {

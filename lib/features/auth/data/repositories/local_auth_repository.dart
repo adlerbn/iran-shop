@@ -1,19 +1,12 @@
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:convert';
-
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:iran_shop_hub/features/auth/domain/entities/user_profile.dart';
 import 'package:iran_shop_hub/features/auth/domain/repositories/auth_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:iran_shop_hub/features/auth/domain/entities/auth_exception.dart';
 
-class AuthException implements Exception {
-  AuthException(this.message);
-
-  final String message;
-
-  @override
-  String toString() => message;
-}
+export '../../domain/entities/auth_exception.dart';
 
 class LocalAuthRepository implements AuthRepository {
   LocalAuthRepository({

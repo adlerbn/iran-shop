@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
+import 'package:iran_shop_hub/features/products/domain/entities/stock_status.dart';
 
-enum StockStatus { inStock, lowStock, outOfStock }
+export 'stock_status.dart';
 
 class ProductSummary extends Equatable {
   const ProductSummary({

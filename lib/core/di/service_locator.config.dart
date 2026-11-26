@@ -16,6 +16,10 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart' as _i643;
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart'
     as _i594;
+import 'package:iran_shop_hub/core/analytics/firebase_analytics_service.dart'
+    as _i527;
+import 'package:iran_shop_hub/core/analytics/firebase_crash_reporting_service.dart'
+    as _i729;
 import 'package:iran_shop_hub/core/database/app_database.dart' as _i739;
 import 'package:iran_shop_hub/core/database/catalog_seeder.dart' as _i652;
 import 'package:iran_shop_hub/core/deep_link/deep_link_service.dart' as _i492;
@@ -68,11 +72,11 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i558.FlutterSecureStorage>(() => platformModule.secureStorage);
     gh.singleton<_i492.DeepLinkService>(() => platformModule.deepLinks);
-    gh.singleton<_i594.CrashReportingService>(
-      () => _i594.FirebaseCrashReportingService(firebaseAvailable: gh<bool>()),
-    );
     gh.singleton<_i643.AnalyticsService>(
-      () => _i643.FirebaseAnalyticsService(firebaseAvailable: gh<bool>()),
+      () => _i527.FirebaseAnalyticsService(firebaseAvailable: gh<bool>()),
+    );
+    gh.singleton<_i594.CrashReportingService>(
+      () => _i729.FirebaseCrashReportingService(firebaseAvailable: gh<bool>()),
     );
     gh.lazySingleton<_i245.AuthRepository>(
       () => platformModule.authRepository(

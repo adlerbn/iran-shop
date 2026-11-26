@@ -1,18 +1,8 @@
 import 'package:iran_shop_hub/features/cart/domain/entities/cart_item.dart';
+import 'package:iran_shop_hub/features/cart/domain/entities/cart_mutation_result.dart';
 
-enum CartMutationStatus { success, outOfStock, maxStockReached, productNotFound }
-
-class CartMutationResult {
-  const CartMutationResult({
-    required this.status,
-    required this.newQuantity,
-    required this.availableStock,
-  });
-
-  final CartMutationStatus status;
-  final int newQuantity;
-  final int availableStock;
-}
+export '../entities/cart_mutation_result.dart';
+export '../entities/cart_mutation_status.dart';
 
 abstract interface class CartRepository {
   Stream<List<CartItem>> watchCartItems();

@@ -1,11 +1,7 @@
 import 'package:equatable/equatable.dart';
+import 'package:iran_shop_hub/features/products/domain/entities/product_sort_by.dart';
 
-enum ProductSortBy {
-  newest,
-  oldest,
-  priceAsc,
-  priceDesc,
-}
+export 'product_sort_by.dart';
 
 class ProductFilter extends Equatable {
   const ProductFilter({
