@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/widgets/tab_header.dart';
 import 'package:iran_shop_hub/features/cart/presentation/widgets/cart_quantity_control.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
@@ -16,12 +17,13 @@ class CartPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final subtitle = context.select<CartBloc, int>(
+      (bloc) => bloc.state.items.length,
+    );
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          context.strings.cart,
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
+      appBar: TabHeader(
+        subtitle: context.strings.products(subtitle),
+        title: context.strings.cart,
         actions: [
           BlocSelector<CartBloc, CartState, bool>(
             selector: (s) => s.items.isNotEmpty,

@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/widgets/tab_header.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/features/auth/presentation/widgets/profile_row.dart';
@@ -17,20 +18,23 @@ class AccountPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final subtitle = context.select<AuthBloc, String?>(
+      (bloc) => bloc.state.user?.fullName,
+    );
     return Scaffold(
-      appBar: AppBar(
-        actions: [PopupMenuButton<Locale>(
-          icon: const AppIcon(tabler.Language.new),
-          onSelected: appLanguage.select,
-          itemBuilder: (_) => const [
-            PopupMenuItem(value: Locale('fa', 'IR'), child: Text('فارسی')),
-            PopupMenuItem(value: Locale('en', 'US'), child: Text('English')),
-          ],
-        )],
-        title: Text(
-          context.strings.account,
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
+      appBar: TabHeader(
+        subtitle: subtitle ?? context.strings.accountSignIn,
+        actions: [
+          PopupMenuButton<Locale>(
+            icon: const AppIcon(tabler.Language.new),
+            onSelected: appLanguage.select,
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: Locale('fa', 'IR'), child: Text('فارسی')),
+              PopupMenuItem(value: Locale('en', 'US'), child: Text('English')),
+            ],
+          ),
+        ],
+        title: context.strings.account,
       ),
       body: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
@@ -78,7 +82,10 @@ class AccountPage extends StatelessWidget {
                           width: double.infinity,
                           child: FilledButton.icon(
                             onPressed: () => context.push('/login'),
-                            icon: const AppIcon(tabler.Login.new, directional: true),
+                            icon: const AppIcon(
+                              tabler.Login.new,
+                              directional: true,
+                            ),
                             label: Text(context.strings.accountSignIn),
                           ),
                         ),
@@ -100,10 +107,11 @@ class AccountPage extends StatelessWidget {
                               backgroundColor: context.colors.primaryContainer,
                               child: Text(
                                 user.fullName.characters.first,
-                                style: context.textStyles.headlineSmall?.copyWith(
-                                  color: context.colors.primary,
-                                  fontWeight: FontWeight.w800,
-                                ),
+                                style: context.textStyles.headlineSmall
+                                    ?.copyWith(
+                                      color: context.colors.primary,
+                                      fontWeight: FontWeight.w800,
+                                    ),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.md),
@@ -113,10 +121,8 @@ class AccountPage extends StatelessWidget {
                                 children: [
                                   Text(
                                     user.fullName,
-                                    style:
-                                        context.textStyles.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.w800,
-                                    ),
+                                    style: context.textStyles.titleLarge
+                                        ?.copyWith(fontWeight: FontWeight.w800),
                                   ),
                                   const SizedBox(height: 2),
                                   Chip(
@@ -129,8 +135,14 @@ class AccountPage extends StatelessWidget {
                           ],
                         ),
                         const Divider(height: AppSpacing.lg),
-                        ProfileRow(label: context.strings.email, value: user.email),
-                        ProfileRow(label: context.strings.phoneNumber, value: context.digits(user.phone)),
+                        ProfileRow(
+                          label: context.strings.email,
+                          value: user.email,
+                        ),
+                        ProfileRow(
+                          label: context.strings.phoneNumber,
+                          value: context.digits(user.phone),
+                        ),
                         ProfileRow(
                           label: context.strings.memberSince,
                           value: formatDateShort(user.memberSince),
@@ -140,10 +152,13 @@ class AccountPage extends StatelessWidget {
                           style: OutlinedButton.styleFrom(
                             foregroundColor: context.colors.error,
                           ),
-                          onPressed: () => context
-                              .read<AuthBloc>()
-                              .add(const AuthLogoutRequested()),
-                          icon: const AppIcon(tabler.Logout.new, directional: true),
+                          onPressed: () => context.read<AuthBloc>().add(
+                            const AuthLogoutRequested(),
+                          ),
+                          icon: const AppIcon(
+                            tabler.Logout.new,
+                            directional: true,
+                          ),
                           label: Text(context.strings.signOut),
                         ),
                       ],
@@ -180,7 +195,9 @@ class AccountPage extends StatelessWidget {
                         leading: const AppIcon(tabler.Bell.new),
                         title: Text(context.strings.receivedNotifications),
                         trailing: Text(
-                          unread > 0 ? context.strings.unread(unread) : context.strings.view,
+                          unread > 0
+                              ? context.strings.unread(unread)
+                              : context.strings.view,
                         ),
                         onTap: () => context.push('/notifications'),
                       ),
@@ -191,7 +208,10 @@ class AccountPage extends StatelessWidget {
                       title: Text(
                         context.strings.firebaseEventsErrorsAndDeepLinks,
                       ),
-                      trailing: const AppIcon(tabler.ChevronRight.new, directional: true),
+                      trailing: const AppIcon(
+                        tabler.ChevronRight.new,
+                        directional: true,
+                      ),
                       onTap: () => context.push('/diagnostics'),
                     ),
                   ],

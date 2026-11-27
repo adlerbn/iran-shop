@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/widgets/tab_header.dart';
 import 'package:iran_shop_hub/features/products/presentation/widgets/product_grid_layout.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
@@ -84,28 +85,14 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                   controller: _scrollController,
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
-                    SliverAppBar(
-                      toolbarHeight: 72,
-                      floating: true,
-                      snap: true,
-                      title: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            context.strings.iranShop,
-                            style: const TextStyle(fontWeight: FontWeight.w800),
-                          ),
-                          if (state.totalCatalogCount > 0)
-                            Text(
-                              context.strings.productsPerPage(
-                                state.totalCatalogCount,
-                              ),
-                              style: context.textStyles.labelSmall?.copyWith(
-                                color: context.colors.onSurfaceVariant,
-                              ),
-                            ),
-                        ],
-                      ),
+                    TabHeader(
+                      sliver: true,
+                      title: context.strings.iranShop,
+                      subtitle: state.totalCatalogCount > 0
+                          ? context.strings.productsPerPage(
+                              state.totalCatalogCount,
+                            )
+                          : null,
                       actions: [
                         BlocSelector<
                           NotificationsBloc,

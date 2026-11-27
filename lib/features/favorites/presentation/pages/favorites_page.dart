@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/widgets/tab_header.dart';
 import 'package:iran_shop_hub/features/products/presentation/widgets/product_grid_layout.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/l10n/app_language.dart';
@@ -14,12 +15,13 @@ class FavoritesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final subtitle = context.select<FavoritesCubit, int>(
+      (bloc) => bloc.state.items.length,
+    );
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          context.strings.favorites,
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
+      appBar: TabHeader(
+        subtitle: context.strings.products(subtitle),
+        title: context.strings.favorites,
       ),
       body: BlocBuilder<FavoritesCubit, FavoritesState>(
         builder: (context, state) {
