@@ -99,6 +99,36 @@ abstract class AppLocalizations {
     Locale('fa'),
   ];
 
+  /// No description provided for @stockLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum'**
+  String get stockLimit;
+
+  /// No description provided for @increaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get increaseQuantity;
+
+  /// No description provided for @decreaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get decreaseQuantity;
+
+  /// No description provided for @removeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item'**
+  String get removeItem;
+
+  /// No description provided for @viewCart.
+  ///
+  /// In en, this message translates to:
+  /// **'View cart'**
+  String get viewCart;
+
   /// No description provided for @iranShopHub.
   ///
   /// In en, this message translates to:

@@ -15,7 +15,7 @@ import 'package:iran_shop_hub/core/router/app_router.dart';
 import 'package:iran_shop_hub/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:iran_shop_hub/features/cart/presentation/bloc/cart_bloc.dart';
 import 'package:iran_shop_hub/features/favorites/presentation/bloc/favorites_cubit.dart';
-import 'package:iran_shop_hub/features/notifications/data/services/push_notification_service.dart';
+import 'package:iran_shop_hub/features/notifications/domain/services/notification_service.dart';
 import 'package:iran_shop_hub/features/notifications/presentation/bloc/notifications_bloc.dart';
 import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_bloc.dart';
 import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_event.dart';
@@ -32,6 +32,7 @@ class IranShopHubApp extends StatefulWidget {
 
 class _IranShopHubAppState extends State<IranShopHubApp> {
   late final GoRouter _router;
+  late final DeepLinkService _deepLinks;
   StreamSubscription<String>? _notifNavSub;
 
   @override
@@ -39,17 +40,19 @@ class _IranShopHubAppState extends State<IranShopHubApp> {
     super.initState();
     _router = createAppRouter(initialLocation: widget.initialRoute ?? '/products');
 
-    getIt<DeepLinkService>().listen((route) {
+    _deepLinks = getIt<DeepLinkService>();
+    _deepLinks.listen((route) {
       _router.go(route);
     });
 
-    _notifNavSub = getIt<PushNotificationService>().navigationRoutes.listen((route) {
+    _notifNavSub = getIt<NotificationService>().navigationRoutes.listen((route) {
       openLinkDestination(_router, route);
     });
   }
 
   @override
   void dispose() {
+    _deepLinks.dispose();
     _notifNavSub?.cancel();
     _router.dispose();
     super.dispose();
@@ -111,7 +114,10 @@ class _IranShopHubAppState extends State<IranShopHubApp> {
                         ? Theme.of(context).colorScheme.error
                         : null,
                     content: Text(state.feedbackMessage!),
-                    duration: const Duration(seconds: 2),
+                    action: !state.feedbackIsError && _router.state.uri.path.startsWith('/products/')
+                      ? SnackBarAction(label: context.strings.viewCart, onPressed: () => _router.go('/cart'))
+                      : null,
+                    duration: const Duration(seconds: 3),
                   ),
                 );
             },

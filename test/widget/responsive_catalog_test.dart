@@ -1,3 +1,7 @@
+import 'package:iran_shop_hub/features/products/domain/entities/product_filter.dart';
+import 'package:iran_shop_hub/features/favorites/presentation/bloc/favorites_cubit.dart';
+import 'package:iran_shop_hub/features/favorites/presentation/pages/favorites_page.dart';
+import 'package:iran_shop_hub/features/products/presentation/widgets/product_card.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -31,6 +35,8 @@ class _Cart extends MockBloc<CartEvent, CartState> implements CartBloc;
 
 class _Notifications extends MockBloc<NotificationsEvent, NotificationsState>
     implements NotificationsBloc;
+
+class _Favorites extends MockCubit<FavoritesState> implements FavoritesCubit;
 
 void main() {
   for (final size in [
@@ -67,6 +73,11 @@ void main() {
             accentColorHex: 0xff986543,
           ),
         );
+        final favorites = _Favorites();
+        final saved = product.copyWith(isFavorite: true);
+        when(() => favorites.state)
+            .thenReturn(FavoritesState(items: [saved], isLoading: false));
+        when(() => favorites.removeFavorite(saved)).thenAnswer((_) async {});
         final list = _ListBloc();
         final detail = _DetailBloc();
         final cart = _Cart();
@@ -94,6 +105,7 @@ void main() {
           await tester.pumpWidget(
             MultiBlocProvider(
               providers: [
+                BlocProvider<FavoritesCubit>.value(value: favorites),
                 BlocProvider<ProductListBloc>.value(value: list),
                 BlocProvider<ProductDetailBloc>.value(value: detail),
                 BlocProvider<CartBloc>.value(value: cart),
@@ -119,9 +131,34 @@ void main() {
 
         await show(const ProductsHomePage());
         expect(find.byType(TextField), findsOneWidget);
+        final card = tester.widget<ProductCard>(find.byType(ProductCard).first);
+        expect(card.horizontal, size.width < 480);
+        expect(find.byTooltip('افزودن به سبد خرید'), findsNothing);
         await tester.enterText(find.byType(TextField), 'اپل');
         verify(() => list.add(const ProductListSearchChanged('اپل'))).called(1);
+        await show(const FavoritesPage());
+        expect(
+          tester.widget<ProductCard>(find.byType(ProductCard)).horizontal,
+          card.horizontal,
+        );
+        await tester.tap(find.byTooltip('حذف از علاقه‌مندی‌ها'));
+        verify(() => favorites.removeFavorite(saved)).called(1);
         await show(const ProductDetailView(productId: 42));
+        expect(
+          find.descendant(
+            of: find.byType(AppBar),
+            matching: find.text(product.name),
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: find.byType(AppBar),
+            matching: find.byTooltip('برو به سبد خرید'),
+          ),
+          findsOneWidget,
+        );
+        expect(find.byTooltip('افزودن به علاقه‌مندی‌ها'), findsOneWidget);
         final gallery = tester.getRect(find.byType(PageView));
         expect(gallery.height, lessThanOrEqualTo(256));
         expect(
@@ -133,6 +170,22 @@ void main() {
         );
         if (size.width >= 720) expect(gallery.width, lessThan(size.width / 2));
         expect(find.bySemanticsLabel('۱۴۹٬۹۹۹٬۰۰۰ تومان'), findsWidgets);
+        when(() => list.state).thenReturn(
+          const ProductListState(
+            status: ProductListStatus.loaded,
+            filter: ProductFilter(query: 'hhh'),
+          ),
+        );
+        tester.view.viewInsets = FakeViewPadding(
+          bottom: size.height * tester.view.devicePixelRatio * 0.48,
+        );
+        addTearDown(tester.view.resetViewInsets);
+        await show(const ProductsHomePage());
+        final clear = find.text('پاک کردن فیلترها');
+        await tester.scrollUntilVisible(clear, 120, scrollable: find.byType(Scrollable).first);
+        await tester.pumpAndSettle();
+        expect(clear.hitTestable(), findsOneWidget);
+        expect(tester.takeException(), isNull);
       },
     );
   }

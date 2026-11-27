@@ -1,4 +1,9 @@
 {
+  "stockLimit": "حداکثر",
+  "increaseQuantity": "افزایش تعداد",
+  "decreaseQuantity": "کاهش تعداد",
+  "removeItem": "حذف کالا",
+  "viewCart": "برو به سبد خرید",
   "@@locale": "fa",
   "iranShopHub": "ایران‌شاپ هاب",
   "outOfStock": "ناموجود",

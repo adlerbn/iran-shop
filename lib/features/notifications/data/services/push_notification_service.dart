@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/features/notifications/domain/services/notification_service.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -10,8 +11,8 @@ import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/features/notifications/domain/entities/app_notification.dart';
 import 'package:iran_shop_hub/features/notifications/domain/repositories/notifications_repository.dart';
 
-@singleton
-class PushNotificationService {
+@Singleton(as: NotificationService)
+class PushNotificationService implements NotificationService {
   PushNotificationService({
     required this._repository,
     required this._analytics,
@@ -29,11 +30,13 @@ class PushNotificationService {
   StreamSubscription<RemoteMessage>? _fcmSub;
   StreamSubscription<RemoteMessage>? _fcmOpenSub;
 
+  @override
   Stream<String> get navigationRoutes => _routeController.stream;
 
   static const _channelId = 'iran_shop_hub_channel';
   static String get _channelName => appLanguage.strings.shopNotifications;
 
+  @override
   Future<String?> initialize() async {
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     const darwinInit = DarwinInitializationSettings();
@@ -125,6 +128,7 @@ class PushNotificationService {
     );
   }
 
+  @override
   Future<void> receiveNotification(
     AppNotification notification, {
     bool showSystemBanner = true,
@@ -164,6 +168,7 @@ class PushNotificationService {
     }
   }
 
+  @override
   Future<void> openNotification(AppNotification notification) async {
     await _repository.markAsRead(notification.id);
     await _analytics.logNotificationOpened(

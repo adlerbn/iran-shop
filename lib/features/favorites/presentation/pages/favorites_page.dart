@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/features/products/presentation/widgets/product_grid_layout.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,9 +14,6 @@ class FavoritesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final crossAxisCount = width >= 900 ? 4 : (width >= 600 ? 3 : 2);
-
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -32,29 +30,29 @@ class FavoritesPage extends StatelessWidget {
             return AppEmptyState(
               icon: tabler.Heart.new,
               title: context.strings.yourFavoritesListIsEmpty,
-              subtitle:
-                  context.strings.tapTheHeartOnAProductTo,
+              subtitle: context.strings.tapTheHeartOnAProductTo,
               actionLabel: context.strings.browseProducts,
               onAction: () => context.go('/products'),
             );
           }
 
-          return GridView.builder(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            itemCount: state.items.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: crossAxisCount,
-              mainAxisSpacing: AppSpacing.sm,
-              crossAxisSpacing: AppSpacing.sm,
-              mainAxisExtent: 278,
-            ),
-            itemBuilder: (context, index) {
-              final product = state.items[index];
-              return ProductCard(
-                product: product,
-                onTap: () => context.push('/products/${product.id}'),
-                onToggleFavorite: () =>
-                    context.read<FavoritesCubit>().removeFavorite(product),
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              final layout = ProductGridLayout(constraints.maxWidth);
+              return GridView.builder(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                itemCount: state.items.length,
+                gridDelegate: layout.delegate,
+                itemBuilder: (context, index) {
+                  final product = state.items[index];
+                  return ProductCard(
+                    horizontal: layout.horizontal,
+                    product: product,
+                    onTap: () => context.push('/products/${product.id}'),
+                    onToggleFavorite: () =>
+                        context.read<FavoritesCubit>().removeFavorite(product),
+                  );
+                },
               );
             },
           );

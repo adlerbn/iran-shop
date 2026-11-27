@@ -6,7 +6,7 @@ import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
 import 'package:iran_shop_hub/core/database/catalog_seeder.dart';
 import 'package:iran_shop_hub/core/deep_link/deep_link_service.dart';
 import 'package:iran_shop_hub/core/di/service_locator.dart';
-import 'package:iran_shop_hub/features/notifications/data/services/push_notification_service.dart';
+import 'package:iran_shop_hub/features/notifications/domain/services/notification_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
@@ -35,7 +35,7 @@ Future<void> main() async {
   // Seed 10,500 products in a background isolate if database is empty.
   await getIt<CatalogSeeder>().seedIfNeeded();
 
-  final notificationRoute = await getIt<PushNotificationService>().initialize();
+  final notificationRoute = await getIt<NotificationService>().initialize();
 
   final initialRoute = notificationRoute ?? await getIt<DeepLinkService>().getInitialRoute();
 

@@ -38,6 +38,8 @@ import 'package:iran_shop_hub/features/favorites/data/repositories/drift_favorit
     as _i31;
 import 'package:iran_shop_hub/features/favorites/domain/repositories/favorites_repository.dart'
     as _i462;
+import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite.dart'
+    as _i417;
 import 'package:iran_shop_hub/features/favorites/presentation/bloc/favorites_cubit.dart'
     as _i258;
 import 'package:iran_shop_hub/features/notifications/data/repositories/drift_notifications_repository.dart'
@@ -46,6 +48,8 @@ import 'package:iran_shop_hub/features/notifications/data/services/push_notifica
     as _i69;
 import 'package:iran_shop_hub/features/notifications/domain/repositories/notifications_repository.dart'
     as _i280;
+import 'package:iran_shop_hub/features/notifications/domain/services/notification_service.dart'
+    as _i484;
 import 'package:iran_shop_hub/features/notifications/presentation/bloc/notifications_bloc.dart'
     as _i383;
 import 'package:iran_shop_hub/features/products/data/repositories/drift_product_repository.dart'
@@ -106,33 +110,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i78.CartRepository>(
       () => _i1066.DriftCartRepository(gh<_i739.AppDatabase>()),
     );
-    gh.factory<_i104.ProductDetailBloc>(
-      () => _i104.ProductDetailBloc(
-        productRepository: gh<_i582.ProductRepository>(),
-        favoritesRepository: gh<_i462.FavoritesRepository>(),
-        analytics: gh<_i643.AnalyticsService>(),
-        crashReporting: gh<_i594.CrashReportingService>(),
+    gh.factory<_i417.ChangeProductFavorite>(
+      () => _i417.ChangeProductFavorite(
+        gh<_i462.FavoritesRepository>(),
+        gh<_i643.AnalyticsService>(),
       ),
     );
-    gh.factory<_i644.ProductListBloc>(
-      () => _i644.ProductListBloc(
-        productRepository: gh<_i582.ProductRepository>(),
-        favoritesRepository: gh<_i462.FavoritesRepository>(),
-        analytics: gh<_i643.AnalyticsService>(),
-        crashReporting: gh<_i594.CrashReportingService>(),
-      ),
-    );
-    gh.factory<_i258.FavoritesCubit>(
-      () => _i258.FavoritesCubit(
-        repository: gh<_i462.FavoritesRepository>(),
-        analytics: gh<_i643.AnalyticsService>(),
-      ),
-    );
-    gh.singleton<_i69.PushNotificationService>(
+    gh.singleton<_i484.NotificationService>(
       () => _i69.PushNotificationService(
         repository: gh<_i280.NotificationsRepository>(),
         analytics: gh<_i643.AnalyticsService>(),
         firebaseAvailable: gh<bool>(),
+      ),
+    );
+    gh.factory<_i383.NotificationsBloc>(
+      () => _i383.NotificationsBloc(
+        repository: gh<_i280.NotificationsRepository>(),
+        pushService: gh<_i484.NotificationService>(),
       ),
     );
     gh.factory<_i56.CartBloc>(
@@ -142,10 +136,26 @@ extension GetItInjectableX on _i174.GetIt {
         crashReporting: gh<_i594.CrashReportingService>(),
       ),
     );
-    gh.factory<_i383.NotificationsBloc>(
-      () => _i383.NotificationsBloc(
-        repository: gh<_i280.NotificationsRepository>(),
-        pushService: gh<_i69.PushNotificationService>(),
+    gh.factory<_i104.ProductDetailBloc>(
+      () => _i104.ProductDetailBloc(
+        productRepository: gh<_i582.ProductRepository>(),
+        changeFavorite: gh<_i417.ChangeProductFavorite>(),
+        analytics: gh<_i643.AnalyticsService>(),
+        crashReporting: gh<_i594.CrashReportingService>(),
+      ),
+    );
+    gh.factory<_i644.ProductListBloc>(
+      () => _i644.ProductListBloc(
+        productRepository: gh<_i582.ProductRepository>(),
+        changeFavorite: gh<_i417.ChangeProductFavorite>(),
+        analytics: gh<_i643.AnalyticsService>(),
+        crashReporting: gh<_i594.CrashReportingService>(),
+      ),
+    );
+    gh.factory<_i258.FavoritesCubit>(
+      () => _i258.FavoritesCubit(
+        repository: gh<_i462.FavoritesRepository>(),
+        changeFavorite: gh<_i417.ChangeProductFavorite>(),
       ),
     );
     return this;

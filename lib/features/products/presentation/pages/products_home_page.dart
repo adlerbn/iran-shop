@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/features/products/presentation/widgets/product_grid_layout.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
@@ -69,7 +70,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final crossAxisCount = (constraints.maxWidth / 172).floor().clamp(1, 8);
+        final layout = ProductGridLayout(constraints.maxWidth);
         return Scaffold(
           body: BlocBuilder<ProductListBloc, ProductListState>(
             builder: (context, state) {
@@ -143,54 +144,39 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: context.colors.primaryContainer,
-                                borderRadius: BorderRadius.circular(
-                                  AppRadius.lg,
-                                ),
+                            TextField(
+                              controller: _searchController,
+                              textInputAction: TextInputAction.search,
+                              decoration: InputDecoration(
+                                hintText: context.strings.searchProductsByName,
+                                prefixIcon: const AppIcon(tabler.Search.new),
+                                suffixIcon: state.filter.query.isNotEmpty
+                                    ? IconButton(
+                                        onPressed: () {
+                                          _searchController.clear();
+                                          context.read<ProductListBloc>().add(
+                                            const ProductListSearchChanged(''),
+                                          );
+                                        },
+                                        icon: const AppIcon(tabler.X.new),
+                                      )
+                                    : null,
                               ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(AppSpacing.sm),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: TextField(
-                                        controller: _searchController,
-                                        textInputAction: TextInputAction.search,
-                                        decoration: InputDecoration(
-                                          hintText: context
-                                              .strings
-                                              .searchProductsByName,
-                                          prefixIcon: const AppIcon(
-                                            tabler.Search.new,
-                                          ),
-                                          suffixIcon:
-                                              state.filter.query.isNotEmpty
-                                              ? IconButton(
-                                                  onPressed: () {
-                                                    _searchController.clear();
-                                                    context
-                                                        .read<ProductListBloc>()
-                                                        .add(
-                                                          const ProductListSearchChanged(
-                                                            '',
-                                                          ),
-                                                        );
-                                                  },
-                                                  icon: const AppIcon(
-                                                    tabler.X.new,
-                                                  ),
-                                                )
-                                              : null,
-                                        ),
-                                        onChanged: (val) => context
-                                            .read<ProductListBloc>()
-                                            .add(ProductListSearchChanged(val)),
-                                      ),
-                                    ),
+                              onChanged: (val) => context
+                                  .read<ProductListBloc>()
+                                  .add(ProductListSearchChanged(val)),
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                            SizedBox(
+                              height: 44,
+                              child: ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                itemCount: state.categories.length + 2,
+                                separatorBuilder: (_, _) =>
                                     const SizedBox(width: AppSpacing.xs),
-                                    FilledButton.icon(
+                                itemBuilder: (context, index) {
+                                  if (index == 0) {
+                                    return FilledButton.icon(
                                       onPressed: () => _openFilterSheet(state),
                                       icon:
                                           state.filter.activeFilterBadgeCount >
@@ -213,49 +199,68 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                                               tabler.AdjustmentsHorizontal.new,
                                             ),
                                       label: Text(context.strings.filter),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            if (state.categories.isNotEmpty) ...[
-                              const SizedBox(height: AppSpacing.sm),
-                              SizedBox(
-                                height: 38,
-                                child: ListView.separated(
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount: state.categories.length,
-                                  separatorBuilder: (_, _) =>
-                                      const SizedBox(width: AppSpacing.xs),
-                                  itemBuilder: (context, index) {
-                                    final cat = state.categories[index];
-                                    final isSelected = state.filter.categoryIds
-                                        .contains(cat.id);
-                                    return FilterChip(
-                                      label: Text(cat.title),
-                                      selected: isSelected,
-                                      onSelected: (selected) {
-                                        final nextSet = Set<String>.from(
-                                          state.filter.categoryIds,
-                                        );
-                                        if (selected) {
-                                          nextSet.add(cat.id);
-                                        } else {
-                                          nextSet.remove(cat.id);
-                                        }
-                                        context.read<ProductListBloc>().add(
-                                          ProductListFilterApplied(
-                                            state.filter.copyWith(
-                                              categoryIds: nextSet,
+                                    );
+                                  }
+                                  if (index == 1) {
+                                    return PopupMenuButton<ProductSortBy>(
+                                      tooltip: context.strings.sortBy,
+                                      initialValue: state.filter.sortBy,
+                                      onSelected: (value) =>
+                                          context.read<ProductListBloc>().add(
+                                            ProductListFilterApplied(
+                                              state.filter.copyWith(
+                                                sortBy: value,
+                                              ),
                                             ),
                                           ),
-                                        );
-                                      },
+                                      itemBuilder: (_) => [
+                                        for (final entry in {
+                                          ProductSortBy.newest:
+                                              context.strings.newestFirst,
+                                          ProductSortBy.oldest:
+                                              context.strings.oldestFirst,
+                                          ProductSortBy.priceAsc:
+                                              context.strings.lowestPrice,
+                                          ProductSortBy.priceDesc:
+                                              context.strings.highestPrice,
+                                        }.entries)
+                                          PopupMenuItem(
+                                            value: entry.key,
+                                            child: Text(entry.value),
+                                          ),
+                                      ],
+                                      child: Chip(
+                                        label: Text(context.strings.sortBy),
+                                      ),
                                     );
-                                  },
-                                ),
+                                  }
+                                  final cat = state.categories[index - 2];
+                                  final isSelected = state.filter.categoryIds
+                                      .contains(cat.id);
+                                  return FilterChip(
+                                    label: Text(cat.title),
+                                    selected: isSelected,
+                                    onSelected: (selected) {
+                                      final nextSet = Set<String>.from(
+                                        state.filter.categoryIds,
+                                      );
+                                      if (selected) {
+                                        nextSet.add(cat.id);
+                                      } else {
+                                        nextSet.remove(cat.id);
+                                      }
+                                      context.read<ProductListBloc>().add(
+                                        ProductListFilterApplied(
+                                          state.filter.copyWith(
+                                            categoryIds: nextSet,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  );
+                                },
                               ),
-                            ],
+                            ),
                             if (state.filter.hasActiveFilters) ...[
                               const SizedBox(height: AppSpacing.xs),
                               Wrap(
@@ -352,13 +357,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                         padding: const EdgeInsets.all(AppSpacing.md),
                         sliver: SliverGrid.builder(
                           itemCount: 6,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: crossAxisCount,
-                                mainAxisSpacing: AppSpacing.sm,
-                                crossAxisSpacing: AppSpacing.sm,
-                                mainAxisExtent: 270,
-                              ),
+                          gridDelegate: layout.delegate,
                           itemBuilder: (_, _) => const AppShimmerBox(
                             height: 270,
                             borderRadius: AppRadius.md,
@@ -367,6 +366,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                       )
                     else if (state.status == ProductListStatus.failure)
                       SliverFillRemaining(
+                        hasScrollBody: false,
                         child: AppErrorState(
                           message:
                               state.errorMessage ??
@@ -378,6 +378,7 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                       )
                     else if (state.products.isEmpty)
                       SliverFillRemaining(
+                        hasScrollBody: false,
                         child: AppEmptyState(
                           icon: tabler.SearchOff.new,
                           title: context.strings.noProductsMatch,
@@ -398,16 +399,11 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                         padding: const EdgeInsets.all(AppSpacing.md),
                         sliver: SliverGrid.builder(
                           itemCount: state.products.length,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: crossAxisCount,
-                                mainAxisSpacing: AppSpacing.sm,
-                                crossAxisSpacing: AppSpacing.sm,
-                                mainAxisExtent: 278,
-                              ),
+                          gridDelegate: layout.delegate,
                           itemBuilder: (context, index) {
                             final product = state.products[index];
                             return ProductCard(
+                              horizontal: layout.horizontal,
                               product: product,
                               onTap: () =>
                                   context.push('/products/${product.id}'),

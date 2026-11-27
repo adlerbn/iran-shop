@@ -6,7 +6,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
-import 'package:iran_shop_hub/features/favorites/domain/repositories/favorites_repository.dart';
+import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_detail.dart';
 import 'package:iran_shop_hub/features/products/domain/repositories/product_repository.dart';
 
@@ -24,7 +24,7 @@ part 'product_detail_status.dart';
 class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
   ProductDetailBloc({
     required this._productRepository,
-    required this._favoritesRepository,
+    required this._changeFavorite,
     required this._analytics,
     required this._crashReporting,
   })  : super(const ProductDetailState()) {
@@ -39,7 +39,7 @@ class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
   }
 
   final ProductRepository _productRepository;
-  final FavoritesRepository _favoritesRepository;
+  final ChangeProductFavorite _changeFavorite;
   final AnalyticsService _analytics;
   final CrashReportingService _crashReporting;
   StreamSubscription<Set<int>>? _favoriteIdsSub;
@@ -104,12 +104,7 @@ class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
     final detail = state.detail;
     if (detail == null) return;
     try {
-      final added = await _favoritesRepository.toggleFavorite(detail.summary.id);
-      await _analytics.logAddToFavorites(
-        productId: detail.summary.id,
-        productName: detail.summary.name,
-        added: added,
-      );
+      await _changeFavorite.toggle(detail.summary);
     } catch (e, st) {
       await _crashReporting.recordError(e, st, reason: 'DetailFavoriteToggle');
     }

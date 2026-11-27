@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,8 +73,7 @@ void main() {
         .thenAnswer((_) => const Stream.empty());
     when(() => cartRepo.watchCartItems())
         .thenAnswer((_) => Stream.value(const []));
-    when(() => analytics.recentEvents)
-        .thenReturn(ValueNotifier(const []));
+    when(() => analytics.recentEvents).thenReturn(ValueNotifier(const []));
     when(
       () => analytics.logViewProduct(
         productId: any(named: 'productId'),
@@ -110,6 +112,85 @@ void main() {
     ).thenAnswer((_) async {});
   });
 
+  test(
+    'favorite changes record the committed result for toggle and removal',
+    () async {
+      final change = ChangeProductFavorite(favoritesRepo, analytics);
+      when(() => favoritesRepo.toggleFavorite(1)).thenAnswer((_) async => true);
+      when(() => favoritesRepo.removeFavorite(1)).thenAnswer((_) async {});
+      when(
+        () => analytics.logAddToFavorites(
+          productId: 1,
+          productName: sampleProduct.name,
+          added: any(named: 'added'),
+        ),
+      ).thenAnswer((_) async {});
+      await change.toggle(sampleProduct);
+      await change.remove(sampleProduct);
+      verifyInOrder([
+        () => favoritesRepo.toggleFavorite(1),
+        () => analytics.logAddToFavorites(
+          productId: 1,
+          productName: sampleProduct.name,
+          added: true,
+        ),
+        () => favoritesRepo.removeFavorite(1),
+        () => analytics.logAddToFavorites(
+          productId: 1,
+          productName: sampleProduct.name,
+          added: false,
+        ),
+      ]);
+    },
+  );
+
+  test(
+    'late page from previous filter cannot replace current results',
+    () async {
+      final bloc = ProductListBloc(
+        productRepository: productRepo,
+        changeFavorite: ChangeProductFavorite(favoritesRepo, analytics),
+        analytics: analytics,
+        crashReporting: crashReporting,
+      );
+      addTearDown(bloc.close);
+      final pending = Completer<ProductPageResult>();
+      final started = Completer<void>();
+      const old = ProductFilter(query: 'old');
+      const next = ProductFilter(query: 'new');
+      when(() => productRepo.fetchProductsPage(filter: old, page: 0))
+          .thenAnswer((_) {
+            started.complete();
+            return pending.future;
+          });
+      when(() => productRepo.fetchProductsPage(filter: next, page: 0))
+          .thenAnswer(
+            (_) async => ProductPageResult(
+              items: [sampleProduct],
+              totalMatchingCount: 1,
+              hasMore: false,
+            ),
+          );
+      bloc.add(const ProductListFilterApplied(old));
+      await started.future;
+      final loaded = bloc.stream.firstWhere(
+        (s) => s.status == ProductListStatus.loaded,
+      );
+      bloc.add(const ProductListFilterApplied(next));
+      await loaded;
+      pending.complete(
+        const ProductPageResult(
+          items: [],
+          totalMatchingCount: 0,
+          hasMore: false,
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.filter, next);
+      expect(bloc.state.products, [sampleProduct]);
+    },
+  );
+
   group('ProductListBloc', () {
     blocTest<ProductListBloc, ProductListState>(
       'loads initial 20-item page and categories on ProductListStarted',
@@ -143,7 +224,7 @@ void main() {
       },
       build: () => ProductListBloc(
         productRepository: productRepo,
-        favoritesRepository: favoritesRepo,
+        changeFavorite: ChangeProductFavorite(favoritesRepo, analytics),
         analytics: analytics,
         crashReporting: crashReporting,
       ),
@@ -198,17 +279,14 @@ void main() {
       },
       build: () => ProductDetailBloc(
         productRepository: productRepo,
-        favoritesRepository: favoritesRepo,
+        changeFavorite: ChangeProductFavorite(favoritesRepo, analytics),
         analytics: analytics,
         crashReporting: crashReporting,
       ),
       act: (bloc) => bloc.add(const ProductDetailRequested(1)),
       expect: () => [
         const ProductDetailState(status: ProductDetailStatus.loading),
-        ProductDetailState(
-          status: ProductDetailStatus.loaded,
-          detail: detail,
-        ),
+        ProductDetailState(status: ProductDetailStatus.loaded, detail: detail),
       ],
       verify: (_) {
         verify(
@@ -243,8 +321,7 @@ void main() {
       act: (bloc) => bloc.add(CartItemAdded(sampleProduct)),
       expect: () => [
         const CartState(
-          feedbackMessage:
-              'حداکثر موجودی قابل سفارش (۴ عدد) انتخاب شده است.',
+          feedbackMessage: 'حداکثر موجودی قابل سفارش (۴ عدد) انتخاب شده است.',
           feedbackIsError: true,
           feedbackId: 1,
         ),
@@ -266,10 +343,8 @@ void main() {
       'authenticates user and logs login analytics',
       setUp: () {
         when(
-          () => authRepo.login(
-            email: 'ali@iranshop.ir',
-            password: 'password123',
-          ),
+          () =>
+              authRepo.login(email: 'ali@iranshop.ir', password: 'password123'),
         ).thenAnswer((_) async => user);
       },
       build: () => AuthBloc(

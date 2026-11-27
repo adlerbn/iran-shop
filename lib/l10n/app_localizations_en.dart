@@ -12,6 +12,21 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get stockLimit => 'Maximum';
+
+  @override
+  String get increaseQuantity => 'Increase quantity';
+
+  @override
+  String get decreaseQuantity => 'Decrease quantity';
+
+  @override
+  String get removeItem => 'Remove item';
+
+  @override
+  String get viewCart => 'View cart';
+
+  @override
   String get iranShopHub => 'Iran Shop Hub';
 
   @override

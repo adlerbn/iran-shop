@@ -12,6 +12,21 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
+  String get stockLimit => 'حداکثر';
+
+  @override
+  String get increaseQuantity => 'افزایش تعداد';
+
+  @override
+  String get decreaseQuantity => 'کاهش تعداد';
+
+  @override
+  String get removeItem => 'حذف کالا';
+
+  @override
+  String get viewCart => 'برو به سبد خرید';
+
+  @override
   String get iranShopHub => 'ایران‌شاپ هاب';
 
   @override

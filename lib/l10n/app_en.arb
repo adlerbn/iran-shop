@@ -1,4 +1,9 @@
 {
+  "stockLimit": "Maximum",
+  "increaseQuantity": "Increase quantity",
+  "decreaseQuantity": "Decrease quantity",
+  "removeItem": "Remove item",
+  "viewCart": "View cart",
   "@@locale": "en",
   "iranShopHub": "Iran Shop Hub",
   "outOfStock": "Out of stock",

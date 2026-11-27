@@ -1,3 +1,5 @@
+import 'package:iran_shop_hub/features/products/presentation/widgets/product_detail_app_bar.dart';
+import 'package:iran_shop_hub/features/cart/presentation/widgets/cart_quantity_control.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
@@ -22,15 +24,15 @@ class ProductDetailView extends StatelessWidget {
       builder: (context, state) {
         if (state.status == ProductDetailStatus.loading ||
             state.status == ProductDetailStatus.initial) {
-          return Scaffold(
-            appBar: AppBar(title: Text(context.strings.productDetails)),
-            body: const Center(child: CircularProgressIndicator()),
+          return const Scaffold(
+            appBar: ProductDetailAppBar(),
+            body: Center(child: CircularProgressIndicator()),
           );
         }
 
         if (state.status == ProductDetailStatus.notFound) {
           return Scaffold(
-            appBar: AppBar(title: Text(context.strings.productDetails)),
+            appBar: const ProductDetailAppBar(),
             body: AppEmptyState(
               icon: tabler.Box.new,
               title: context.strings.productNotFoundSummary,
@@ -42,7 +44,7 @@ class ProductDetailView extends StatelessWidget {
         if (state.status == ProductDetailStatus.failure ||
             state.detail == null) {
           return Scaffold(
-            appBar: AppBar(title: Text(context.strings.productDetails)),
+            appBar: const ProductDetailAppBar(),
             body: AppErrorState(
               message:
                   state.errorMessage ?? context.strings.couldNotLoadThisProduct,
@@ -58,29 +60,7 @@ class ProductDetailView extends StatelessWidget {
         final isOutOfStock = product.stock <= 0;
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(
-              context.digits(product.name),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            actions: [
-              IconButton(
-                tooltip: product.isFavorite
-                    ? context.strings.removeFromFavorites
-                    : context.strings.addToFavorites,
-                onPressed: () => context.read<ProductDetailBloc>().add(
-                  const ProductDetailFavoriteToggled(),
-                ),
-                icon: AppIcon(
-                  product.isFavorite
-                      ? tabler.HeartFilled.new
-                      : tabler.Heart.new,
-                  color: product.isFavorite ? Colors.redAccent : null,
-                ),
-              ),
-            ],
-          ),
+          appBar: const ProductDetailAppBar(),
           body: SingleChildScrollView(
             padding: const EdgeInsets.only(bottom: 96),
             child: LayoutBuilder(
@@ -128,6 +108,22 @@ class ProductDetailView extends StatelessWidget {
                         runSpacing: AppSpacing.xs,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
+                          IconButton(
+                            tooltip: product.isFavorite
+                                ? context.strings.removeFromFavorites
+                                : context.strings.addToFavorites,
+                            onPressed: () => context
+                                .read<ProductDetailBloc>()
+                                .add(const ProductDetailFavoriteToggled()),
+                            icon: AppIcon(
+                              product.isFavorite
+                                  ? tabler.HeartFilled.new
+                                  : tabler.Heart.new,
+                              color: product.isFavorite
+                                  ? Colors.redAccent
+                                  : null,
+                            ),
+                          ),
                           Chip(
                             label: Text(product.categoryName),
                             avatar: const AppIcon(
@@ -274,65 +270,22 @@ class ProductDetailView extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          context.strings.retailPrice,
-                          style: context.textStyles.labelSmall?.copyWith(
-                            color: context.colors.onSurfaceVariant,
-                          ),
-                        ),
-                        AppPriceText(
-                          price: product.price,
-                            unitSize: 16,
-                          style: context.textStyles.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: context.colors.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Flexible(
                     flex: 2,
                     child: BlocSelector<CartBloc, CartState, int>(
                       selector: (s) => s.quantityFor(product.id),
                       builder: (context, qtyInCart) {
                         if (qtyInCart > 0) {
-                          return Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton.filledTonal(
-                                onPressed: () => context.read<CartBloc>().add(
-                                  CartItemAdded(product, delta: -1),
-                                ),
-                                icon: AppIcon(
-                                  qtyInCart == 1
-                                      ? tabler.Trash.new
-                                      : tabler.Minus.new,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: AppSpacing.sm,
-                                ),
-                                child: Text(
-                                  context.digits('$qtyInCart'),
-                                  style: context.textStyles.titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.w800),
-                                ),
-                              ),
-                              IconButton.filled(
-                                onPressed: qtyInCart >= product.stock
-                                    ? null
-                                    : () => context.read<CartBloc>().add(
-                                        CartItemAdded(product),
-                                      ),
-                                icon: const AppIcon(tabler.Plus.new),
-                              ),
-                            ],
+                          return CartQuantityControl(
+                            quantity: qtyInCart,
+                            stock: product.stock,
+                            onIncrease: () => context.read<CartBloc>().add(
+                              CartItemAdded(product),
+                            ),
+                            onDecrease: () => context.read<CartBloc>().add(
+                              qtyInCart == 1
+                                  ? CartItemRemoved(product.id)
+                                  : CartItemAdded(product, delta: -1),
+                            ),
                           );
                         }
 
@@ -350,6 +303,29 @@ class ProductDetailView extends StatelessWidget {
                           ),
                         );
                       },
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          context.strings.retailPrice,
+                          style: context.textStyles.labelSmall?.copyWith(
+                            color: context.colors.onSurfaceVariant,
+                          ),
+                        ),
+                        AppPriceText(
+                          price: product.price,
+                          unitSize: 16,
+                          style: context.textStyles.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: context.colors.primary,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

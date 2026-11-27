@@ -4,7 +4,7 @@ import 'dart:async';
 import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:iran_shop_hub/features/notifications/data/services/push_notification_service.dart';
+import 'package:iran_shop_hub/features/notifications/domain/services/notification_service.dart';
 import 'package:iran_shop_hub/features/notifications/domain/entities/app_notification.dart';
 import 'package:iran_shop_hub/features/notifications/domain/repositories/notifications_repository.dart';
 
@@ -31,7 +31,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   }
 
   final NotificationsRepository _repository;
-  final PushNotificationService _pushService;
+  final NotificationService _pushService;
   StreamSubscription<List<AppNotification>>? _sub;
 
   void _onStarted(

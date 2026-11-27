@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/features/cart/presentation/widgets/cart_quantity_control.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
@@ -45,8 +46,7 @@ class CartPage extends StatelessWidget {
             return AppEmptyState(
               icon: tabler.ShoppingCart.new,
               title: context.strings.yourCartIsEmpty,
-              subtitle:
-                  context.strings.addProductsToYourCartYourItems,
+              subtitle: context.strings.addProductsToYourCartYourItems,
               actionLabel: context.strings.browseTheShop,
               onAction: () => context.go('/products'),
             );
@@ -79,8 +79,9 @@ class CartPage extends StatelessWidget {
                                   productId: product.id,
                                   categoryId: product.categoryId,
                                   targetSize: 180,
-                                  borderRadius:
-                                      BorderRadius.circular(AppRadius.sm),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.sm,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: AppSpacing.sm),
@@ -92,75 +93,51 @@ class CartPage extends StatelessWidget {
                                       context.digits(product.name),
                                       style: context.textStyles.titleSmall
                                           ?.copyWith(
-                                        fontWeight: FontWeight.w700,
-                                      ),
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      context.strings.unitPriceAndStock(product.stock, formatPriceToman(product.price)),
-                                      style:
-                                          context.textStyles.bodySmall?.copyWith(
-                                        color: context.colors.onSurfaceVariant,
+                                      context.strings.unitPriceAndStock(
+                                        product.stock,
+                                        formatPriceToman(product.price),
                                       ),
+                                      style: context.textStyles.bodySmall
+                                          ?.copyWith(
+                                            color:
+                                                context.colors.onSurfaceVariant,
+                                          ),
                                     ),
                                     const SizedBox(height: AppSpacing.xs),
-                                    Row(
+                                    Wrap(
+                                      spacing: AppSpacing.md,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
                                       children: [
-                                        IconButton.filledTonal(
-                                          visualDensity: VisualDensity.compact,
-                                          onPressed: () {
-                                            if (item.quantity <= 1) {
+                                        CartQuantityControl(
+                                          quantity: item.quantity,
+                                          stock: product.stock,
+                                          onIncrease: () =>
                                               context.read<CartBloc>().add(
-                                                    CartItemRemoved(product.id),
-                                                  );
-                                            } else {
+                                                CartItemQuantityUpdated(
+                                                  product.id,
+                                                  item.quantity + 1,
+                                                ),
+                                              ),
+                                          onDecrease: () =>
                                               context.read<CartBloc>().add(
-                                                    CartItemQuantityUpdated(
-                                                      product.id,
-                                                      item.quantity - 1,
-                                                    ),
-                                                  );
-                                            }
-                                          },
-                                          icon: AppIcon(
-                                            item.quantity <= 1
-                                                ? tabler.Trash.new
-                                                : tabler.Minus.new,
-                                            size: 18,
-                                          ),
+                                                item.quantity == 1
+                                                    ? CartItemRemoved(
+                                                        product.id,
+                                                      )
+                                                    : CartItemQuantityUpdated(
+                                                        product.id,
+                                                        item.quantity - 1,
+                                                      ),
+                                              ),
                                         ),
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: AppSpacing.sm,
-                                          ),
-                                          child: Text(
-                                            context.digits('${item.quantity}'),
-                                            style: context.textStyles.titleMedium
-                                                ?.copyWith(
-                                              fontWeight: FontWeight.w800,
-                                            ),
-                                          ),
-                                        ),
-                                        IconButton.filled(
-                                          visualDensity: VisualDensity.compact,
-                                          onPressed: item.canIncrement
-                                              ? () => context
-                                                  .read<CartBloc>()
-                                                  .add(
-                                                    CartItemQuantityUpdated(
-                                                      product.id,
-                                                      item.quantity + 1,
-                                                    ),
-                                                  )
-                                              : null,
-                                          icon: const AppIcon(
-                                            tabler.Plus.new,
-                                            size: 18,
-                                          ),
-                                        ),
-                                        const Spacer(),
                                         AppPriceText(price: item.lineTotal),
                                       ],
                                     ),
@@ -231,7 +208,11 @@ class CartPage extends StatelessWidget {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  context.strings.demoOrderPlacedForItemsTotaling(state.totalItemsCount, formatPriceToman(state.totalPrice)),
+                                  context.strings
+                                      .demoOrderPlacedForItemsTotaling(
+                                        state.totalItemsCount,
+                                        formatPriceToman(state.totalPrice),
+                                      ),
                                 ),
                               ),
                             );
