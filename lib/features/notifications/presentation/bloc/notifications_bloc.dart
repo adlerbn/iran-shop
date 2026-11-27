@@ -1,12 +1,14 @@
+import 'package:iran_shop_hub/features/notifications/domain/usecases/receive_notification_use_case.dart';
+import 'package:iran_shop_hub/features/notifications/domain/usecases/open_notification_use_case.dart';
+import 'package:iran_shop_hub/features/notifications/domain/usecases/mark_all_notifications_read_use_case.dart';
+import 'package:iran_shop_hub/features/notifications/domain/usecases/watch_notifications_use_case.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 
 import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:iran_shop_hub/features/notifications/domain/services/notification_service.dart';
 import 'package:iran_shop_hub/features/notifications/domain/entities/app_notification.dart';
-import 'package:iran_shop_hub/features/notifications/domain/repositories/notifications_repository.dart';
 
 part 'notifications_event.dart';
 part 'notifications_state.dart';
@@ -20,8 +22,10 @@ part 'events/notifications_marked_all_read.dart';
 @injectable
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   NotificationsBloc({
-    required this._repository,
-    required this._pushService,
+    required this._watchNotifications,
+    required this._markAllNotificationsRead,
+    required this._openNotification,
+    required this._receiveNotification,
   })  : super(const NotificationsState()) {
     on<NotificationsStarted>(_onStarted);
     on<_NotificationsUpdated>(_onUpdated);
@@ -30,8 +34,10 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
     on<NotificationsMarkedAllRead>(_onMarkedAllRead);
   }
 
-  final NotificationsRepository _repository;
-  final NotificationService _pushService;
+  final WatchNotificationsUseCase _watchNotifications;
+  final MarkAllNotificationsReadUseCase _markAllNotificationsRead;
+  final OpenNotificationUseCase _openNotification;
+  final ReceiveNotificationUseCase _receiveNotification;
   StreamSubscription<List<AppNotification>>? _sub;
 
   void _onStarted(
@@ -39,7 +45,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
     Emitter<NotificationsState> emit,
   ) {
     _sub?.cancel();
-    _sub = _repository.watchNotifications().listen(
+    _sub = _watchNotifications().listen(
           (items) => add(_NotificationsUpdated(items)),
         );
   }
@@ -55,7 +61,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
     NotificationTapped event,
     Emitter<NotificationsState> emit,
   ) async {
-    await _pushService.openNotification(event.notification);
+    await _openNotification(event.notification);
   }
 
   Future<void> _onSimulated(
@@ -93,14 +99,14 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
         ),
     };
 
-    await _pushService.receiveNotification(notification);
+    await _receiveNotification(notification);
   }
 
   Future<void> _onMarkedAllRead(
     NotificationsMarkedAllRead event,
     Emitter<NotificationsState> emit,
   ) async {
-    await _repository.markAllAsRead();
+    await _markAllNotificationsRead();
   }
 
   @override

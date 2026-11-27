@@ -1,6 +1,22 @@
+import 'package:iran_shop_hub/features/products/domain/usecases/get_product_detail_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/search_products_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/get_categories_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/get_price_bounds_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/get_catalog_count_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/watch_favorite_ids_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/watch_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/add_to_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/update_cart_quantity_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/remove_from_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/clear_cart_use_case.dart';
+import 'package:iran_shop_hub/features/auth/domain/usecases/get_demo_credentials_use_case.dart';
+import 'package:iran_shop_hub/features/auth/domain/usecases/restore_session_use_case.dart';
+import 'package:iran_shop_hub/features/auth/domain/usecases/login_use_case.dart';
+import 'package:iran_shop_hub/features/auth/domain/usecases/logout_use_case.dart';
+
 import 'dart:async';
 
-import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite.dart';
+import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite_use_case.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -115,7 +131,7 @@ void main() {
   test(
     'favorite changes record the committed result for toggle and removal',
     () async {
-      final change = ChangeProductFavorite(favoritesRepo, analytics);
+      final change = ChangeProductFavoriteUseCase(favoritesRepo, analytics);
       when(() => favoritesRepo.toggleFavorite(1)).thenAnswer((_) async => true);
       when(() => favoritesRepo.removeFavorite(1)).thenAnswer((_) async {});
       when(
@@ -148,8 +164,12 @@ void main() {
     'late page from previous filter cannot replace current results',
     () async {
       final bloc = ProductListBloc(
-        productRepository: productRepo,
-        changeFavorite: ChangeProductFavorite(favoritesRepo, analytics),
+        searchProducts: SearchProductsUseCase(productRepo),
+        getCategories: GetCategoriesUseCase(productRepo),
+        getPriceBounds: GetPriceBoundsUseCase(productRepo),
+        getCatalogCount: GetCatalogCountUseCase(productRepo),
+        watchFavoriteIds: WatchFavoriteIdsUseCase(productRepo),
+        changeFavorite: ChangeProductFavoriteUseCase(favoritesRepo, analytics),
         analytics: analytics,
         crashReporting: crashReporting,
       );
@@ -223,8 +243,12 @@ void main() {
         );
       },
       build: () => ProductListBloc(
-        productRepository: productRepo,
-        changeFavorite: ChangeProductFavorite(favoritesRepo, analytics),
+        searchProducts: SearchProductsUseCase(productRepo),
+        getCategories: GetCategoriesUseCase(productRepo),
+        getPriceBounds: GetPriceBoundsUseCase(productRepo),
+        getCatalogCount: GetCatalogCountUseCase(productRepo),
+        watchFavoriteIds: WatchFavoriteIdsUseCase(productRepo),
+        changeFavorite: ChangeProductFavoriteUseCase(favoritesRepo, analytics),
         analytics: analytics,
         crashReporting: crashReporting,
       ),
@@ -278,8 +302,9 @@ void main() {
             .thenAnswer((_) async => detail);
       },
       build: () => ProductDetailBloc(
-        productRepository: productRepo,
-        changeFavorite: ChangeProductFavorite(favoritesRepo, analytics),
+        getProductDetail: GetProductDetailUseCase(productRepo),
+        watchFavoriteIds: WatchFavoriteIdsUseCase(productRepo),
+        changeFavorite: ChangeProductFavoriteUseCase(favoritesRepo, analytics),
         analytics: analytics,
         crashReporting: crashReporting,
       ),
@@ -314,7 +339,11 @@ void main() {
         );
       },
       build: () => CartBloc(
-        repository: cartRepo,
+        watchCart: WatchCartUseCase(cartRepo),
+        addToCart: AddToCartUseCase(cartRepo),
+        updateCartQuantity: UpdateCartQuantityUseCase(cartRepo),
+        removeFromCart: RemoveFromCartUseCase(cartRepo),
+        clearCart: ClearCartUseCase(cartRepo),
         analytics: analytics,
         crashReporting: crashReporting,
       ),
@@ -348,7 +377,10 @@ void main() {
         ).thenAnswer((_) async => user);
       },
       build: () => AuthBloc(
-        repository: authRepo,
+        getDemoCredentials: GetDemoCredentialsUseCase(authRepo),
+        restoreSession: RestoreSessionUseCase(authRepo),
+        login: LoginUseCase(authRepo),
+        logout: LogoutUseCase(authRepo),
         analytics: analytics,
         crashReporting: crashReporting,
       ),

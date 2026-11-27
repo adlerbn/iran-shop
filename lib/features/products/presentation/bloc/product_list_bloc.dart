@@ -1,3 +1,8 @@
+import 'package:iran_shop_hub/features/products/domain/usecases/watch_favorite_ids_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/get_catalog_count_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/get_price_bounds_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/get_categories_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/search_products_use_case.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 
 import 'dart:async';
@@ -7,16 +12,19 @@ import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
-import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite.dart';
+import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite_use_case.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_filter.dart';
-import 'package:iran_shop_hub/features/products/domain/repositories/product_repository.dart';
 import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_event.dart';
 import 'package:iran_shop_hub/features/products/presentation/bloc/product_list_state.dart';
 
 @injectable
 class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   ProductListBloc({
-    required this._productRepository,
+    required this._searchProducts,
+    required this._getCategories,
+    required this._getPriceBounds,
+    required this._getCatalogCount,
+    required this._watchFavoriteIds,
     required this._changeFavorite,
     required this._analytics,
     required this._crashReporting,
@@ -36,13 +44,17 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     on<ProductListFavoriteToggled>(_onFavoriteToggled);
     on<ProductListFavoritesSynced>(_onFavoritesSynced);
 
-    _favoriteIdsSub = _productRepository.watchFavoriteIds().listen(
+    _favoriteIdsSub = _watchFavoriteIds().listen(
       (ids) => add(ProductListFavoritesSynced(ids)),
     );
   }
 
-  final ProductRepository _productRepository;
-  final ChangeProductFavorite _changeFavorite;
+  final SearchProductsUseCase _searchProducts;
+  final GetCategoriesUseCase _getCategories;
+  final GetPriceBoundsUseCase _getPriceBounds;
+  final GetCatalogCountUseCase _getCatalogCount;
+  final WatchFavoriteIdsUseCase _watchFavoriteIds;
+  final ChangeProductFavoriteUseCase _changeFavorite;
   final AnalyticsService _analytics;
   final CrashReportingService _crashReporting;
   StreamSubscription<Set<int>>? _favoriteIdsSub;
@@ -64,9 +76,9 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       ),
     );
     try {
-      final categories = await _productRepository.getCategories();
-      final bounds = await _productRepository.getPriceBounds();
-      final totalCatalog = await _productRepository.getTotalProductCount();
+      final categories = await _getCategories();
+      final bounds = await _getPriceBounds();
+      final totalCatalog = await _getCatalogCount();
       final metadata = state.copyWith(
         categories: categories,
         minBoundPrice: bounds.minPrice,
@@ -77,7 +89,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
         emit(metadata);
         return;
       }
-      final firstPage = await _productRepository.fetchProductsPage(
+      final firstPage = await _searchProducts(
         filter: state.filter,
         page: 0,
       );
@@ -140,7 +152,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     emit(state.copyWith(isLoadingMore: true));
     try {
       final nextPage = state.currentPage + 1;
-      final pageResult = await _productRepository.fetchProductsPage(
+      final pageResult = await _searchProducts(
         filter: state.filter,
         page: nextPage,
       );
@@ -218,7 +230,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       ),
     );
     try {
-      final result = await _productRepository.fetchProductsPage(
+      final result = await _searchProducts(
         filter: filter,
         page: 0,
       );

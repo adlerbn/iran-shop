@@ -4,8 +4,8 @@ import 'package:iran_shop_hub/features/favorites/domain/repositories/favorites_r
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
 
 @injectable
-class ChangeProductFavorite {
-  const ChangeProductFavorite(this._repository, this._analytics);
+class ChangeProductFavoriteUseCase {
+  const ChangeProductFavoriteUseCase(this._repository, this._analytics);
   final FavoritesRepository _repository;
   final AnalyticsService _analytics;
 

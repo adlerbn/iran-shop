@@ -1,6 +1,13 @@
+import 'package:iran_shop_hub/features/cart/domain/usecases/watch_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/add_to_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/update_cart_quantity_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/remove_from_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/clear_cart_use_case.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
-import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
-import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:iran_shop_hub/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -58,14 +65,23 @@ void main() {
       await tester.pumpWidget(
         BlocProvider(
           create: (_) => CartBloc(
-            repository: cartRepo,
+            watchCart: WatchCartUseCase(cartRepo),
+            addToCart: AddToCartUseCase(cartRepo),
+            updateCartQuantity: UpdateCartQuantityUseCase(cartRepo),
+            removeFromCart: RemoveFromCartUseCase(cartRepo),
+            clearCart: ClearCartUseCase(cartRepo),
             analytics: analytics,
             crashReporting: crashReporting,
           )..add(const CartStarted()),
           child: MaterialApp(
             locale: const Locale('fa'),
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
             theme: AppTheme.light(),
             home: Scaffold(
               body: SizedBox(
@@ -101,14 +117,23 @@ void main() {
       await tester.pumpWidget(
         BlocProvider(
           create: (_) => CartBloc(
-            repository: cartRepo,
+            watchCart: WatchCartUseCase(cartRepo),
+            addToCart: AddToCartUseCase(cartRepo),
+            updateCartQuantity: UpdateCartQuantityUseCase(cartRepo),
+            removeFromCart: RemoveFromCartUseCase(cartRepo),
+            clearCart: ClearCartUseCase(cartRepo),
             analytics: analytics,
             crashReporting: crashReporting,
           )..add(const CartStarted()),
           child: MaterialApp(
             locale: const Locale('fa'),
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
             theme: AppTheme.light(),
             home: const CartPage(),
           ),

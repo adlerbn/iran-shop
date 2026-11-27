@@ -1,3 +1,8 @@
+import 'package:iran_shop_hub/features/cart/domain/usecases/clear_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/remove_from_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/update_cart_quantity_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/add_to_cart_use_case.dart';
+import 'package:iran_shop_hub/features/cart/domain/usecases/watch_cart_use_case.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 
@@ -7,7 +12,7 @@ import 'package:equatable/equatable.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
 import 'package:iran_shop_hub/features/cart/domain/entities/cart_item.dart';
-import 'package:iran_shop_hub/features/cart/domain/repositories/cart_repository.dart';
+import 'package:iran_shop_hub/features/cart/domain/entities/cart_mutation_status.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_summary.dart';
 
 part 'cart_event.dart';
@@ -23,7 +28,11 @@ part 'events/cart_cleared.dart';
 @injectable
 class CartBloc extends Bloc<CartEvent, CartState> {
   CartBloc({
-    required this._repository,
+    required this._watchCart,
+    required this._addToCart,
+    required this._updateCartQuantity,
+    required this._removeFromCart,
+    required this._clearCart,
     required this._analytics,
     required this._crashReporting,
   })  : super(const CartState()) {
@@ -35,14 +44,18 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     on<CartCleared>(_onCleared);
   }
 
-  final CartRepository _repository;
+  final WatchCartUseCase _watchCart;
+  final AddToCartUseCase _addToCart;
+  final UpdateCartQuantityUseCase _updateCartQuantity;
+  final RemoveFromCartUseCase _removeFromCart;
+  final ClearCartUseCase _clearCart;
   final AnalyticsService _analytics;
   final CrashReportingService _crashReporting;
   StreamSubscription<List<CartItem>>? _sub;
 
   void _onStarted(CartStarted event, Emitter<CartState> emit) {
     _sub?.cancel();
-    _sub = _repository.watchCartItems().listen(
+    _sub = _watchCart().listen(
           (items) => add(_CartItemsUpdated(items)),
         );
   }
@@ -56,7 +69,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     Emitter<CartState> emit,
   ) async {
     try {
-      final result = await _repository.addToCart(
+      final result = await _addToCart(
         event.product.id,
         delta: event.delta,
       );
@@ -116,7 +129,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   ) async {
     try {
       final result =
-          await _repository.updateQuantity(event.productId, event.quantity);
+          await _updateCartQuantity(event.productId, event.quantity);
       if (result.status == CartMutationStatus.maxStockReached) {
         emit(
           state.copyWith(
@@ -136,11 +149,11 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     CartItemRemoved event,
     Emitter<CartState> emit,
   ) async {
-    await _repository.removeFromCart(event.productId);
+    await _removeFromCart(event.productId);
   }
 
   Future<void> _onCleared(CartCleared event, Emitter<CartState> emit) async {
-    await _repository.clearCart();
+    await _clearCart();
   }
 
   @override

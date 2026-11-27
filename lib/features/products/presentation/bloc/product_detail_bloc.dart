@@ -1,3 +1,5 @@
+import 'package:iran_shop_hub/features/products/domain/usecases/watch_favorite_ids_use_case.dart';
+import 'package:iran_shop_hub/features/products/domain/usecases/get_product_detail_use_case.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'dart:async';
 
@@ -6,9 +8,8 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
-import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite.dart';
+import 'package:iran_shop_hub/features/favorites/domain/usecases/change_product_favorite_use_case.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_detail.dart';
-import 'package:iran_shop_hub/features/products/domain/repositories/product_repository.dart';
 
 part 'product_detail_event.dart';
 part 'product_detail_state.dart';
@@ -23,7 +24,8 @@ part 'product_detail_status.dart';
 @injectable
 class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
   ProductDetailBloc({
-    required this._productRepository,
+    required this._getProductDetail,
+    required this._watchFavoriteIds,
     required this._changeFavorite,
     required this._analytics,
     required this._crashReporting,
@@ -33,13 +35,14 @@ class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
     on<ProductDetailFavoriteToggled>(_onFavoriteToggled);
     on<ProductDetailFavoritesSynced>(_onFavoritesSynced);
 
-    _favoriteIdsSub = _productRepository.watchFavoriteIds().listen(
+    _favoriteIdsSub = _watchFavoriteIds().listen(
           (ids) => add(ProductDetailFavoritesSynced(ids)),
         );
   }
 
-  final ProductRepository _productRepository;
-  final ChangeProductFavorite _changeFavorite;
+  final GetProductDetailUseCase _getProductDetail;
+  final WatchFavoriteIdsUseCase _watchFavoriteIds;
+  final ChangeProductFavoriteUseCase _changeFavorite;
   final AnalyticsService _analytics;
   final CrashReportingService _crashReporting;
   StreamSubscription<Set<int>>? _favoriteIdsSub;
@@ -56,7 +59,7 @@ class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
       ),
     );
     try {
-      final detail = await _productRepository.getProductById(event.productId);
+      final detail = await _getProductDetail(event.productId);
       if (detail == null) {
         emit(state.copyWith(status: ProductDetailStatus.notFound));
         return;
