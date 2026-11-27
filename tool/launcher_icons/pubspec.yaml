@@ -1,0 +1,6 @@
+name: iran_shop_icon_tools
+publish_to: none
+environment:
+  sdk: ^3.14.0
+dependencies:
+  flutter_launcher_icons: 0.14.4
