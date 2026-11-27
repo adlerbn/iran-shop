@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iran_shop_hub/core/deep_link/deep_link_service.dart';
 import 'package:iran_shop_hub/core/utils/persian_text_normalizer.dart';
@@ -11,6 +12,12 @@ void main() {
         normalizePersianSearch('  كيف   يحيى  آزمایشی  '),
         'کیف یحیی ازمایشی',
       );
+    });
+
+    test('formats Nowruz and the preceding leap day in Persian', () {
+      expect(formatDateShort(DateTime(2025, 3, 20)), '۱۴۰۳/۱۲/۳۰');
+      expect(formatDateShort(DateTime(2025, 3, 21)), '۱۴۰۴/۰۱/۰۱');
+      expect(formatDateShort(DateTime(2025, 3, 21), locale: const Locale('en')), '2025/03/21');
     });
 
     test('formats Toman prices with thousand separators', () {

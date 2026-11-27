@@ -1,3 +1,4 @@
+import 'package:shamsi_date/shamsi_date.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 
 import 'dart:ui';
@@ -33,9 +34,16 @@ String formatPriceToman(int price) => appLanguage.strings.priceInTomans(
   formatPriceAmount(price, appLanguage.value),
 );
 
-String formatDateShort(DateTime date) {
-  final y = date.year.toString();
-  final m = date.month.toString().padLeft(2, '0');
-  final d = date.day.toString().padLeft(2, '0');
-  return displayDigits('$y/$m/$d', appLanguage.value);
+String formatDateShort(DateTime date, {Locale? locale}) {
+  final language = locale ?? appLanguage.value;
+  final local = date.toLocal();
+  final (year, month, day) = language.languageCode == 'fa'
+      ? _jalaliParts(local)
+      : (local.year, local.month, local.day);
+  return displayDigits('$year/${month.toString().padLeft(2, '0')}/${day.toString().padLeft(2, '0')}', language);
+}
+
+(int, int, int) _jalaliParts(DateTime date) {
+  final jalali = Jalali.fromDateTime(date);
+  return (jalali.year, jalali.month, jalali.day);
 }
