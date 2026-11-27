@@ -41,7 +41,7 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     outOfStockBg: Color(0xFF7F1D1D),
     outOfStockFg: Color(0xFFFECACA),
     accentAmber: Color(0xFFFBBF24),
-    cardBorder: Color(0xFF1E293B),
+    cardBorder: Color(0xFF353535),
   );
 
   @override

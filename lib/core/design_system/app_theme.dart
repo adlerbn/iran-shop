@@ -25,10 +25,26 @@ class AppTheme {
 
   static ThemeData dark() {
     final scheme = ColorScheme.fromSeed(
-      seedColor: _seedColor,
+      seedColor: Colors.grey,
+      dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
       brightness: Brightness.dark,
-      surface: const Color(0xFF101625),
-      surfaceContainerLowest: const Color(0xFF192133),
+      surface: const Color(0xFF0C0C0C),
+      surfaceDim: const Color(0xFF0C0C0C),
+      surfaceContainerLowest: const Color(0xFF181818),
+      surfaceContainerLow: const Color(0xFF1C1C1C),
+      surfaceContainer: const Color(0xFF222222),
+      surfaceContainerHigh: const Color(0xFF282828),
+      surfaceContainerHighest: const Color(0xFF303030),
+      surfaceBright: const Color(0xFF383838),
+      surfaceTint: Colors.transparent,
+      onSurface: const Color(0xFFEDEDED),
+      onSurfaceVariant: const Color(0xFFB4B4B4),
+      primary: const Color(0xFFE6E6E6),
+      onPrimary: const Color(0xFF171717),
+      primaryContainer: const Color(0xFF383838),
+      onPrimaryContainer: const Color(0xFFF1F1F1),
+      outline: const Color(0xFF787878),
+      outlineVariant: const Color(0xFF393939),
     );
     return _buildTheme(scheme, AppSemanticColors.dark);
   }
