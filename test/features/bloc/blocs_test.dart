@@ -326,6 +326,26 @@ void main() {
     );
   });
 
+  test('add-to-cart analytics counts only the added units', () async {
+    when(() => cartRepo.addToCart(sampleProduct.id)).thenAnswer(
+      (_) async => const CartMutationResult(
+        status: CartMutationStatus.success,
+        newQuantity: 3,
+        availableStock: 4,
+      ),
+    );
+    final result = await AddToCartUseCase(cartRepo, analytics)(sampleProduct);
+    expect(result.newQuantity, 3);
+    verify(
+      () => analytics.logAddToCart(
+        productId: sampleProduct.id,
+        productName: sampleProduct.name,
+        quantity: 1,
+        price: sampleProduct.price,
+      ),
+    ).called(1);
+  });
+
   group('CartBloc', () {
     blocTest<CartBloc, CartState>(
       'emits max stock warning when CartRepository rejects exceeding stock',
@@ -340,11 +360,10 @@ void main() {
       },
       build: () => CartBloc(
         watchCart: WatchCartUseCase(cartRepo),
-        addToCart: AddToCartUseCase(cartRepo),
+        addToCart: AddToCartUseCase(cartRepo, analytics),
         updateCartQuantity: UpdateCartQuantityUseCase(cartRepo),
         removeFromCart: RemoveFromCartUseCase(cartRepo),
         clearCart: ClearCartUseCase(cartRepo),
-        analytics: analytics,
         crashReporting: crashReporting,
       ),
       act: (bloc) => bloc.add(CartItemAdded(sampleProduct)),
@@ -379,9 +398,8 @@ void main() {
       build: () => AuthBloc(
         getDemoCredentials: GetDemoCredentialsUseCase(authRepo),
         restoreSession: RestoreSessionUseCase(authRepo),
-        login: LoginUseCase(authRepo),
-        logout: LogoutUseCase(authRepo),
-        analytics: analytics,
+        login: LoginUseCase(authRepo, analytics),
+        logout: LogoutUseCase(authRepo, analytics),
         crashReporting: crashReporting,
       ),
       act: (bloc) => bloc.add(

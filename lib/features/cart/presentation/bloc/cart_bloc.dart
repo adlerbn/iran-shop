@@ -9,7 +9,6 @@ import 'dart:async';
 import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
 import 'package:iran_shop_hub/features/cart/domain/entities/cart_item.dart';
 import 'package:iran_shop_hub/features/cart/domain/entities/cart_mutation_status.dart';
@@ -33,7 +32,6 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     required this._updateCartQuantity,
     required this._removeFromCart,
     required this._clearCart,
-    required this._analytics,
     required this._crashReporting,
   })  : super(const CartState()) {
     on<CartStarted>(_onStarted);
@@ -49,7 +47,6 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   final UpdateCartQuantityUseCase _updateCartQuantity;
   final RemoveFromCartUseCase _removeFromCart;
   final ClearCartUseCase _clearCart;
-  final AnalyticsService _analytics;
   final CrashReportingService _crashReporting;
   StreamSubscription<List<CartItem>>? _sub;
 
@@ -70,19 +67,11 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   ) async {
     try {
       final result = await _addToCart(
-        event.product.id,
+        event.product,
         delta: event.delta,
       );
       switch (result.status) {
         case CartMutationStatus.success:
-          if (event.delta > 0) {
-            await _analytics.logAddToCart(
-              productId: event.product.id,
-              productName: event.product.name,
-              quantity: result.newQuantity,
-              price: event.product.price,
-            );
-          }
           emit(
             state.copyWith(
               feedbackMessage: () => event.delta > 0

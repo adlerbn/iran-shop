@@ -66,11 +66,10 @@ void main() {
         BlocProvider(
           create: (_) => CartBloc(
             watchCart: WatchCartUseCase(cartRepo),
-            addToCart: AddToCartUseCase(cartRepo),
+            addToCart: AddToCartUseCase(cartRepo, analytics),
             updateCartQuantity: UpdateCartQuantityUseCase(cartRepo),
             removeFromCart: RemoveFromCartUseCase(cartRepo),
             clearCart: ClearCartUseCase(cartRepo),
-            analytics: analytics,
             crashReporting: crashReporting,
           )..add(const CartStarted()),
           child: MaterialApp(
@@ -118,11 +117,10 @@ void main() {
         BlocProvider(
           create: (_) => CartBloc(
             watchCart: WatchCartUseCase(cartRepo),
-            addToCart: AddToCartUseCase(cartRepo),
+            addToCart: AddToCartUseCase(cartRepo, analytics),
             updateCartQuantity: UpdateCartQuantityUseCase(cartRepo),
             removeFromCart: RemoveFromCartUseCase(cartRepo),
             clearCart: ClearCartUseCase(cartRepo),
-            analytics: analytics,
             crashReporting: crashReporting,
           )..add(const CartStarted()),
           child: MaterialApp(

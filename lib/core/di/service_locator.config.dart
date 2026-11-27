@@ -137,12 +137,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i39.GetDemoCredentialsUseCase>(
       () => _i39.GetDemoCredentialsUseCase(gh<_i245.AuthRepository>()),
     );
-    gh.factory<_i371.LoginUseCase>(
-      () => _i371.LoginUseCase(gh<_i245.AuthRepository>()),
-    );
-    gh.factory<_i185.LogoutUseCase>(
-      () => _i185.LogoutUseCase(gh<_i245.AuthRepository>()),
-    );
     gh.factory<_i862.RestoreSessionUseCase>(
       () => _i862.RestoreSessionUseCase(gh<_i245.AuthRepository>()),
     );
@@ -185,18 +179,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i105.WatchFavoriteIdsUseCase>(
       () => _i105.WatchFavoriteIdsUseCase(gh<_i582.ProductRepository>()),
     );
-    gh.factory<_i607.AuthBloc>(
-      () => _i607.AuthBloc(
-        getDemoCredentials: gh<_i39.GetDemoCredentialsUseCase>(),
-        restoreSession: gh<_i862.RestoreSessionUseCase>(),
-        login: gh<_i371.LoginUseCase>(),
-        logout: gh<_i185.LogoutUseCase>(),
-        analytics: gh<_i643.AnalyticsService>(),
-        crashReporting: gh<_i594.CrashReportingService>(),
+    gh.factory<_i371.LoginUseCase>(
+      () => _i371.LoginUseCase(
+        gh<_i245.AuthRepository>(),
+        gh<_i643.AnalyticsService>(),
+      ),
+    );
+    gh.factory<_i185.LogoutUseCase>(
+      () => _i185.LogoutUseCase(
+        gh<_i245.AuthRepository>(),
+        gh<_i643.AnalyticsService>(),
       ),
     );
     gh.factory<_i951.AddToCartUseCase>(
-      () => _i951.AddToCartUseCase(gh<_i78.CartRepository>()),
+      () => _i951.AddToCartUseCase(
+        gh<_i78.CartRepository>(),
+        gh<_i643.AnalyticsService>(),
+      ),
     );
     gh.factory<_i896.ClearCartUseCase>(
       () => _i896.ClearCartUseCase(gh<_i78.CartRepository>()),
@@ -238,12 +237,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i205.ReceiveNotificationUseCase>(
       () => _i205.ReceiveNotificationUseCase(gh<_i484.NotificationService>()),
     );
-    gh.factory<_i258.FavoritesCubit>(
-      () => _i258.FavoritesCubit(
-        watchFavorites: gh<_i925.WatchFavoritesUseCase>(),
-        changeFavorite: gh<_i241.ChangeProductFavoriteUseCase>(),
-      ),
-    );
     gh.factory<_i56.CartBloc>(
       () => _i56.CartBloc(
         watchCart: gh<_i152.WatchCartUseCase>(),
@@ -251,8 +244,13 @@ extension GetItInjectableX on _i174.GetIt {
         updateCartQuantity: gh<_i390.UpdateCartQuantityUseCase>(),
         removeFromCart: gh<_i662.RemoveFromCartUseCase>(),
         clearCart: gh<_i896.ClearCartUseCase>(),
-        analytics: gh<_i643.AnalyticsService>(),
         crashReporting: gh<_i594.CrashReportingService>(),
+      ),
+    );
+    gh.factory<_i258.FavoritesCubit>(
+      () => _i258.FavoritesCubit(
+        watchFavorites: gh<_i925.WatchFavoritesUseCase>(),
+        changeFavorite: gh<_i241.ChangeProductFavoriteUseCase>(),
       ),
     );
     gh.factory<_i644.ProductListBloc>(
@@ -264,6 +262,15 @@ extension GetItInjectableX on _i174.GetIt {
         watchFavoriteIds: gh<_i105.WatchFavoriteIdsUseCase>(),
         changeFavorite: gh<_i241.ChangeProductFavoriteUseCase>(),
         analytics: gh<_i643.AnalyticsService>(),
+        crashReporting: gh<_i594.CrashReportingService>(),
+      ),
+    );
+    gh.factory<_i607.AuthBloc>(
+      () => _i607.AuthBloc(
+        getDemoCredentials: gh<_i39.GetDemoCredentialsUseCase>(),
+        restoreSession: gh<_i862.RestoreSessionUseCase>(),
+        login: gh<_i371.LoginUseCase>(),
+        logout: gh<_i185.LogoutUseCase>(),
         crashReporting: gh<_i594.CrashReportingService>(),
       ),
     );

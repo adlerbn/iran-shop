@@ -5,7 +5,6 @@ import 'package:iran_shop_hub/features/auth/domain/usecases/get_demo_credentials
 import 'package:injectable/injectable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:iran_shop_hub/core/analytics/analytics_service.dart';
 import 'package:iran_shop_hub/core/analytics/crash_reporting_service.dart';
 import 'package:iran_shop_hub/features/auth/domain/entities/user_profile.dart';
 import 'package:iran_shop_hub/features/auth/domain/entities/demo_credential.dart';
@@ -26,7 +25,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this._restoreSession,
     required this._login,
     required this._logout,
-    required this._analytics,
     required this._crashReporting,
   })  : super(const AuthState()) {
     on<AuthSessionChecked>(_onSessionChecked);
@@ -38,7 +36,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final RestoreSessionUseCase _restoreSession;
   final LoginUseCase _login;
   final LogoutUseCase _logout;
-  final AnalyticsService _analytics;
   final CrashReportingService _crashReporting;
 
   List<DemoCredential> get demoCredentials => _getDemoCredentials();
@@ -71,7 +68,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         email: event.email,
         password: event.password,
       );
-      await _analytics.logAuthEvent(isLogin: true, userId: user.id);
       emit(
         state.copyWith(
           status: AuthStatus.authenticated,
@@ -94,8 +90,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     final userId = state.user?.id ?? 'unknown';
-    await _logout();
-    await _analytics.logAuthEvent(isLogin: false, userId: userId);
+    await _logout(userId);
     emit(
       state.copyWith(
         status: AuthStatus.unauthenticated,
