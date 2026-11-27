@@ -1,82 +1,64 @@
-# ایران‌شاپ هاب (Iran Shop Hub)
+# ایران‌شاپ
 
-یک اپلیکیشن فروشگاهی موبایل (Android & iOS) با معماری **Feature-First Clean Architecture**، مدیریت وضعیت **`flutter_bloc`**، دیتابیس محلی ایندکس‌شده **`Drift (SQLite)`** و طراحی **Material 3**، توسعه‌یافته روی آخرین نسخه پایدار **Flutter 3.50.1 / Dart 3.14.0**.
+ایران‌شاپ یک فروشگاه آزمایشی برای Android و iOS است. برای بررسی مسیر خرید می‌توانید محصولی پیدا کنید، گالری آن را ببینید و همان کالا را به علاقه‌مندی‌ها یا سبد اضافه کنید. کاتالوگ و حساب‌های نمونه همراه پروژه‌اند و برای این مسیر به سرور فروشگاه نیاز ندارید.
 
----
+## اجرای پروژه
 
-## پیش‌نیازها و راه‌اندازی
+نسخهٔ Flutter در `.fvmrc` روی `3.50.1` تنظیم شده است. برای Android به SDK با API 37 و ابزار ساخت سازگار با Java 17 نیاز دارید. برای iOS از macOS و Xcode استفاده کنید. اجرای نسخه روی آیفون فیزیکی به انتخاب تیم توسعه و امضای برنامه نیاز دارد.
 
-* **Flutter SDK:** `3.50.1` (`channel stable`)
-* **Dart SDK:** `3.14.0`
-* **Java:** JDK 17+ (برای بیلد اندروید با AGP 9 / Gradle 9.5)
-* **مدیریت نسخه SDK:** پروژه شامل فایل `.fvmrc` برای **FVM** است.
+از ریشهٔ مخزن اجرا کنید.
 
-### اجرای پروژه
 ```bash
-# ۱. انتخاب نسخه SDK پروژه
-fvm use 3.50.1
-
-# ۲. دریافت پکیج‌ها
+fvm install
+fvm flutter doctor -v
 fvm flutter pub get
-
-# ۳. (در صورت تغییر جداول Drift یا وابستگی‌های injectable) تولید کد
-fvm dart run build_runner build
-
-# ۴. اجرای اپلیکیشن
-fvm flutter run
+fvm flutter devices
+fvm flutter run -d <device-id>
 ```
 
-### اجرای تست‌ها و تحلیل استاتیک
+در دستور آخر، شناسهٔ دستگاه یا شبیه‌ساز را از خروجی دستور قبلی جایگزین کنید. در اولین اجرا، برنامه ابتدا کاتالوگ را می‌سازد و سپس فروشگاه باز می‌شود. زبان پیش‌فرض فارسی است. زبان را از حساب کاربری تغییر دهید. ظاهر روشن یا تاریک از تنظیمات سیستم پیروی می‌کند.
+
+## داده‌های آزمایشی
+
+| داده | روش بررسی |
+|---|---|
+| کاتالوگ | یک نصب تازه ۱۰٬۵۰۰ محصول در ۸ دسته می‌سازد. «موبایل» را جستجو کنید یا از فیلتر دسته و قیمت استفاده کنید. |
+| حساب | با `ali@iranshop.ir` یا `sara@iranshop.ir` و رمز نمونهٔ `password123` وارد شوید. هر کدام پروفایل جداگانه دارند. |
+| تصاویر | صفحهٔ جزئیات هر محصول ۱۰۰ تا ۳۰۰ تصویر تولیدشدهٔ محلی در اختیار گالری می‌گذارد. |
+| سبد و علاقه‌مندی‌ها | از جزئیات یک محصول موجود، آن را به هر دو بخش اضافه کنید. برنامه را ببندید و دوباره باز کنید تا ماندگاری را بررسی کنید. |
+| اعلان | از بخش اعلان‌ها یک اعلان محصول، عمومی یا حساب بسازید و همان اعلان را لمس کنید تا مقصدش باز شود. |
+
+## تست، تولید کد و ساخت APK
+
 ```bash
 fvm flutter analyze
-fvm flutter test
-```
-
-### ساخت خروجی Release APK
-```bash
+fvm flutter test --reporter expanded
 fvm flutter build apk --release
-# فایل خروجی: build/app/outputs/flutter-apk/app-release.apk
 ```
 
----
+خروجی Android در `build/app/outputs/flutter-apk/app-release.apk` قرار می‌گیرد. تنظیم فعلی Release برای تحویل آزمایشی از کلید debug استفاده می‌کند. پس از تغییر مدل‌های Drift یا ثبت وابستگی‌ها، `fvm dart run build_runner build` و پس از ویرایش ترجمه‌ها، `fvm flutter gen-l10n` را اجرا کنید.
 
-## داده‌های آزمایشی (Offline-First)
-* **کاتالوگ محصولات:** ۱۰,۵۰۰ محصول در ۸ دسته‌بندی مختلف به‌صورت خودکار در اولین اجرا در یک **Background Isolate** درون SQLite Seed می‌شوند.
-* **گالری تصاویر:** هر محصول بین **۱۰۰ تا ۳۰۰ تصویر** مجزا دارد که همگی هم‌زمان در مدل جزئیات محصول ارائه می‌شوند و با رندر دقیق در سایز هدف (`ProductArtworkProvider`) بدون نیاز به اینترنت نمایش داده می‌شوند.
-* **حساب‌های کاربری آزمایشی:**
-  * کاربر ویژه: `ali@iranshop.ir` / رمز: `password123`
-  * کاربر استاندارد: `sara@iranshop.ir` / رمز: `password123`
-  * یا ورود با هر ایمیل معتبر و رمز حداقل ۶ کاراکتری.
+## بررسی لینک محصول
 
----
-
-## تست ورود از طریق لینک (Deep Linking)
-اپلیکیشن از لینک‌های `iranshop://...` و `https://iranshop.hub/...` (هم در Cold Start و هم در Warm State) پشتیبانی می‌کند:
+پس از نصب برنامه، یکی از این دستورها محصول ۴۲ را باز می‌کند.
 
 ```bash
-# باز کردن صفحه جزئیات محصول شماره ۴۲
 adb shell am start -a android.intent.action.VIEW -d "iranshop://product/42" com.iranshop.hub.iran_shop_hub
-
-# باز کردن سبد خرید
-adb shell am start -a android.intent.action.VIEW -d "iranshop://cart" com.iranshop.hub.iran_shop_hub
-
-# باز کردن علاقه‌مندی‌ها
-adb shell am start -a android.intent.action.VIEW -d "iranshop://favorites" com.iranshop.hub.iran_shop_hub
-
-# باز کردن حساب کاربری
-adb shell am start -a android.intent.action.VIEW -d "iranshop://account" com.iranshop.hub.iran_shop_hub
-
-# باز کردن صفحه جشنواره (اعلان عمومی)
-adb shell am start -a android.intent.action.VIEW -d "https://iranshop.hub/promo/autumn-festival" com.iranshop.hub.iran_shop_hub
+xcrun simctl openurl booted "iranshop://product/42"
 ```
 
-همچنین از طریق آیکون **آنالیتیکس / Diagnostics** در صفحه اصلی یا منوی حساب کاربری می‌توانید تست Deep Link، شبیه‌سازی اعلان‌ها و مشاهده زنده رویدادهای Firebase را انجام دهید.
+برای مرور تحویل طبق بند ۱۳ صورت‌مسئله، [قابلیت‌ها](docs/FEATURES.md)، [تصمیم‌های فنی و عملکرد](docs/ARCHITECTURE_AND_PERFORMANCE.md) و [گزارش تست](docs/TEST_REPORT.md) را ببینید.
 
----
+## نشان و آیکون نصب
 
-## مستندات تکمیلی
-* [مستندات قابلیت‌های پیاده‌سازی‌شده](docs/FEATURES.md)
-* [تصمیم‌های معماری و بهینه‌سازی گلوگاه‌های عملکردی (ADRs)](docs/ARCHITECTURE_AND_PERFORMANCE.md)
-* [گزارش تست‌های انجام‌شده](docs/TEST_REPORT.md)
+نشان ایران‌شاپ یک ساک خرید با طاق و نقطه‌ای لوزی‌شکل در مرکز آن است. [طرح برداری](assets/branding/iran-shop.svg) برای ویرایش و [نسخهٔ ۱۰۲۴ پیکسلی](assets/branding/launcher.png) برای پیش‌نمایش در مخزن قرار دارند. Android علاوه بر آیکون معمولی، لایهٔ تطبیقی و ماسک تک‌رنگ دارد. iOS از مجموعهٔ AppIcon استفاده می‌کند.
 
-زبان پیش‌فرض رابط فارسی است. از آیکون کرهٔ زمین در «حساب من» می‌توانید انگلیسی یا فارسی را انتخاب کنید. انتخاب پس از اجرای مجدد حفظ می‌شود. رشته‌های رابط در `lib/l10n` قرار دارند و با `fvm flutter gen-l10n` تولید می‌شوند.
+پس از تغییر طرح برداری، در macOS با Python و Pillow دستور `python3 tool/render_brand_assets.py` را از ریشه اجرا کنید. اگر از PNGهای آمادهٔ مخزن استفاده می‌کنید، این مرحله لازم نیست. سپس خروجی‌های بومی را بسازید.
+
+```bash
+cd tool/launcher_icons
+../../.fvm/flutter_sdk/bin/dart pub get
+../../.fvm/flutter_sdk/bin/dart run bin/generate.dart
+```
+
+ابزار ساخت در یک پکیج توسعهٔ جدا قرار دارد چون نسخهٔ موردنیاز `cli_util` در مولد آیکون با زنجیرهٔ وابستگی `flutter_svg` اپ متفاوت است. تنظیم لایه‌ها و رنگ پس‌زمینه در [پیکربندی آیکون](flutter_launcher_icons.yaml) قرار دارد. برای مشاهدهٔ تغییر روی صفحهٔ اصلی گوشی، نسخهٔ ساخته‌شده با منابع جدید را نصب کنید.
