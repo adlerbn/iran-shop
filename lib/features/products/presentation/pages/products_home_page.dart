@@ -86,7 +86,6 @@ class _ProductsHomePageState extends State<ProductsHomePage> {
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
                     TabHeader(
-                      sliver: true,
                       title: context.strings.iranShop,
                       subtitle: state.totalCatalogCount > 0
                           ? context.strings.productsPerPage(

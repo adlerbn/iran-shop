@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/app_breakpoints.dart';
 import 'package:iran_shop_hub/features/products/presentation/widgets/product_detail_app_bar.dart';
 import 'package:iran_shop_hub/features/cart/presentation/widgets/cart_quantity_control.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
@@ -237,7 +238,7 @@ class ProductDetailView extends StatelessWidget {
                     ],
                   ),
                 );
-                if (constraints.maxWidth < 720) {
+                if (constraints.maxWidth < AppBreakpoints.splitProductDetail) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [gallery, information],

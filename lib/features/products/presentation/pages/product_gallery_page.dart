@@ -1,3 +1,5 @@
+import 'package:iran_shop_hub/core/design_system/app_breakpoints.dart';
+import 'package:iran_shop_hub/core/design_system/product_image_sizes.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/design_system/widgets/product_image_view.dart';
@@ -22,12 +24,10 @@ class ProductGalleryGridPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final columns = width >= 800 ? 5 : 3;
+    final columns = width >= AppBreakpoints.expandedGallery ? 5 : 3;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.strings.galleryImages(images.length)),
-      ),
+      appBar: AppBar(title: Text(context.strings.galleryImages(images.length))),
       body: GridView.builder(
         padding: const EdgeInsets.all(AppSpacing.sm),
         itemCount: images.length,
@@ -61,7 +61,7 @@ class ProductGalleryGridPage extends StatelessWidget {
                   networkUrl: img.networkUrl,
                   primaryColorHex: img.primaryColorHex,
                   accentColorHex: img.accentColorHex,
-                  targetSize: 220,
+                  targetSize: ProductImageSizes.grid,
                   borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
                 Positioned(

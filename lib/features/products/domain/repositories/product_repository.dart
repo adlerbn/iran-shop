@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/features/products/domain/catalog_defaults.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/category_item.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_detail.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_filter.dart';
@@ -9,7 +10,7 @@ abstract interface class ProductRepository {
   Future<ProductPageResult> fetchProductsPage({
     required ProductFilter filter,
     required int page,
-    int pageSize = 20,
+    int pageSize = CatalogDefaults.pageSize,
   });
 
   Future<ProductDetail?> getProductById(int productId);

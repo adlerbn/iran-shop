@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/app_motion.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,7 +22,7 @@ class _AppShimmerBoxState extends State<AppShimmerBox>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1100),
+    duration: AppMotion.shimmer,
   )..repeat(reverse: true);
 
   @override

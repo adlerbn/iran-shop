@@ -1,3 +1,5 @@
+import 'package:iran_shop_hub/core/design_system/app_motion.dart';
+import 'package:iran_shop_hub/core/design_system/product_image_sizes.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
@@ -69,7 +71,7 @@ class _ProductGalleryCarouselState extends State<ProductGalleryCarousel> {
     );
     _thumbController.animateTo(
       clamped,
-      duration: const Duration(milliseconds: 220),
+      duration: AppMotion.galleryScroll,
       curve: Curves.easeOutCubic,
     );
   }
@@ -122,7 +124,7 @@ class _ProductGalleryCarouselState extends State<ProductGalleryCarousel> {
                               networkUrl: img.networkUrl,
                               primaryColorHex: img.primaryColorHex,
                               accentColorHex: img.accentColorHex,
-                              targetSize: 640,
+                              targetSize: ProductImageSizes.preview,
                               borderRadius: BorderRadius.circular(AppRadius.md),
                             ),
                           ),
@@ -204,12 +206,12 @@ class _ProductGalleryCarouselState extends State<ProductGalleryCarousel> {
                         widget.onIndexChanged(index);
                         _pageController.animateToPage(
                           index,
-                          duration: const Duration(milliseconds: 220),
+                          duration: AppMotion.galleryScroll,
                           curve: Curves.easeOutCubic,
                         );
                       },
                       child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 160),
+                        duration: AppMotion.thumbnailScroll,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(AppRadius.sm),
                           border: Border.all(
@@ -226,7 +228,7 @@ class _ProductGalleryCarouselState extends State<ProductGalleryCarousel> {
                           networkUrl: img.networkUrl,
                           primaryColorHex: img.primaryColorHex,
                           accentColorHex: img.accentColorHex,
-                          targetSize: 128,
+                          targetSize: ProductImageSizes.thumbnail,
                           borderRadius: BorderRadius.circular(AppRadius.sm - 2),
                         ),
                       ),

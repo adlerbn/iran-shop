@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/features/products/domain/catalog_defaults.dart';
 import 'package:injectable/injectable.dart';
 import 'package:iran_shop_hub/features/products/domain/repositories/product_repository.dart';
 import 'package:iran_shop_hub/features/products/domain/entities/product_filter.dart';
@@ -10,7 +11,7 @@ class SearchProductsUseCase {
   Future<ProductPageResult> call({
     required ProductFilter filter,
     required int page,
-    int pageSize = 20,
+    int pageSize = CatalogDefaults.pageSize,
   }) =>
       _source.fetchProductsPage(filter: filter, page: page, pageSize: pageSize);
 }

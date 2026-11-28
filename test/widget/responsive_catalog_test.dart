@@ -143,6 +143,21 @@ void main() {
         );
         await tester.tap(find.byTooltip('حذف از علاقه‌مندی‌ها'));
         verify(() => favorites.removeFavorite(saved)).called(1);
+        if (size.width == 390) {
+          when(() => favorites.state).thenReturn(
+            FavoritesState(items: List.filled(30, saved), isLoading: false),
+          );
+          await show(const SizedBox.shrink());
+          await show(const FavoritesPage());
+          final header = find.text('علاقه‌مندی‌ها').hitTestable();
+          expect(header, findsOneWidget);
+          await tester.drag(find.byType(CustomScrollView), const Offset(0, -360));
+          await tester.pumpAndSettle();
+          expect(header, findsNothing);
+          await tester.drag(find.byType(CustomScrollView), const Offset(0, 100));
+          await tester.pumpAndSettle();
+          expect(header, findsOneWidget);
+        }
         await show(const ProductDetailView(productId: 42));
         expect(
           find.descendant(

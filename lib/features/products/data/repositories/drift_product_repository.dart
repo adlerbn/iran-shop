@@ -1,3 +1,5 @@
+import 'package:iran_shop_hub/features/products/domain/catalog_defaults.dart';
+
 import 'dart:convert';
 
 import 'package:injectable/injectable.dart';
@@ -45,7 +47,7 @@ class DriftProductRepository implements ProductRepository {
   Future<ProductPageResult> fetchProductsPage({
     required ProductFilter filter,
     required int page,
-    int pageSize = 20,
+    int pageSize = CatalogDefaults.pageSize,
   }) async {
     final predicate = _buildFilterPredicate(filter);
 
@@ -64,11 +66,11 @@ class DriftProductRepository implements ProductRepository {
     query
       ..orderBy([
         (p) => switch (filter.sortBy) {
-              ProductSortBy.newest => OrderingTerm.desc(p.createdAt),
-              ProductSortBy.oldest => OrderingTerm.asc(p.createdAt),
-              ProductSortBy.priceAsc => OrderingTerm.asc(p.price),
-              ProductSortBy.priceDesc => OrderingTerm.desc(p.price),
-            },
+          ProductSortBy.newest => OrderingTerm.desc(p.createdAt),
+          ProductSortBy.oldest => OrderingTerm.asc(p.createdAt),
+          ProductSortBy.priceAsc => OrderingTerm.asc(p.price),
+          ProductSortBy.priceDesc => OrderingTerm.desc(p.price),
+        },
         (p) => OrderingTerm.asc(p.id),
       ])
       ..limit(pageSize, offset: page * pageSize);
@@ -97,7 +99,9 @@ class DriftProductRepository implements ProductRepository {
       conditions.add(_db.products.price.isBiggerOrEqualValue(filter.minPrice!));
     }
     if (filter.maxPrice != null) {
-      conditions.add(_db.products.price.isSmallerOrEqualValue(filter.maxPrice!));
+      conditions.add(
+        _db.products.price.isSmallerOrEqualValue(filter.maxPrice!),
+      );
     }
 
     if (conditions.isEmpty) return null;
@@ -106,9 +110,9 @@ class DriftProductRepository implements ProductRepository {
 
   @override
   Future<ProductDetail?> getProductById(int productId) async {
-    final row = await (_db.select(_db.products)
-          ..where((p) => p.id.equals(productId)))
-        .getSingleOrNull();
+    final row = await (_db.select(
+      _db.products,
+    )..where((p) => p.id.equals(productId))).getSingleOrNull();
     if (row == null) return null;
 
     final decodedSpecs = (jsonDecode(row.specsJson) as List<dynamic>)
@@ -128,7 +132,8 @@ class DriftProductRepository implements ProductRepository {
         productId: row.id,
         index: index,
         angleLabel: angle,
-        caption: '${row.name} — $angle (تصویر ${index + 1} از ${row.imageCount})',
+        caption:
+            '${row.name} — $angle (تصویر ${index + 1} از ${row.imageCount})',
         primaryColorHex: pair.$1,
         accentColorHex: pair.$2,
       );
@@ -161,8 +166,9 @@ class DriftProductRepository implements ProductRepository {
   Future<({int minPrice, int maxPrice})> getPriceBounds() async {
     final minExp = _db.products.price.min();
     final maxExp = _db.products.price.max();
-    final row = await (_db.selectOnly(_db.products)..addColumns([minExp, maxExp]))
-        .getSingle();
+    final row = await (_db.selectOnly(
+      _db.products,
+    )..addColumns([minExp, maxExp])).getSingle();
     final minVal = row.read(minExp) ?? 0;
     final maxVal = row.read(maxExp) ?? 50000000;
     return (minPrice: minVal, maxPrice: maxVal);
@@ -171,14 +177,16 @@ class DriftProductRepository implements ProductRepository {
   @override
   Future<int> getTotalProductCount() async {
     final countExp = _db.products.id.count();
-    final row = await (_db.selectOnly(_db.products)..addColumns([countExp]))
-        .getSingle();
+    final row = await (_db.selectOnly(
+      _db.products,
+    )..addColumns([countExp])).getSingle();
     return row.read(countExp) ?? 0;
   }
 
   @override
   Stream<Set<int>> watchFavoriteIds() {
-    final query = _db.select(_db.products)..where((p) => p.isFavorite.equals(true));
+    final query = _db.select(_db.products)
+      ..where((p) => p.isFavorite.equals(true));
     return query.watch().map((rows) => rows.map((r) => r.id).toSet());
   }
 

@@ -18,43 +18,66 @@ class FavoritesPage extends StatelessWidget {
     final subtitle = context.select<FavoritesCubit, int>(
       (bloc) => bloc.state.items.length,
     );
+    final header = TabHeader(
+      subtitle: context.strings.products(subtitle),
+      title: context.strings.favorites,
+    );
     return Scaffold(
-      appBar: TabHeader(
-        subtitle: context.strings.products(subtitle),
-        title: context.strings.favorites,
-      ),
       body: BlocBuilder<FavoritesCubit, FavoritesState>(
         builder: (context, state) {
           if (state.isLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return CustomScrollView(
+              slivers: [
+                header,
+                const SliverFillRemaining(
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+              ],
+            );
           }
           if (state.items.isEmpty) {
-            return AppEmptyState(
-              icon: tabler.Heart.new,
-              title: context.strings.yourFavoritesListIsEmpty,
-              subtitle: context.strings.tapTheHeartOnAProductTo,
-              actionLabel: context.strings.browseProducts,
-              onAction: () => context.go('/products'),
+            return CustomScrollView(
+              slivers: [
+                header,
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: AppEmptyState(
+                    icon: tabler.Heart.new,
+                    title: context.strings.yourFavoritesListIsEmpty,
+                    subtitle: context.strings.tapTheHeartOnAProductTo,
+                    actionLabel: context.strings.browseProducts,
+                    onAction: () => context.go('/products'),
+                  ),
+                ),
+              ],
             );
           }
 
           return LayoutBuilder(
             builder: (context, constraints) {
               final layout = ProductGridLayout(constraints.maxWidth);
-              return GridView.builder(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                itemCount: state.items.length,
-                gridDelegate: layout.delegate,
-                itemBuilder: (context, index) {
-                  final product = state.items[index];
-                  return ProductCard(
-                    horizontal: layout.horizontal,
-                    product: product,
-                    onTap: () => context.push('/products/${product.id}'),
-                    onToggleFavorite: () =>
-                        context.read<FavoritesCubit>().removeFavorite(product),
-                  );
-                },
+              return CustomScrollView(
+                slivers: [
+                  header,
+                  SliverPadding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    sliver: SliverGrid.builder(
+                      itemCount: state.items.length,
+                      gridDelegate: layout.delegate,
+                      itemBuilder: (context, index) {
+                        final product = state.items[index];
+                        return ProductCard(
+                          horizontal: layout.horizontal,
+                          product: product,
+                          onTap: () => context.push('/products/${product.id}'),
+                          onToggleFavorite: () => context
+                              .read<FavoritesCubit>()
+                              .removeFavorite(product),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               );
             },
           );

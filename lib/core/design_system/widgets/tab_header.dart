@@ -1,20 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 
-class TabHeader extends StatelessWidget implements PreferredSizeWidget {
+class TabHeader extends StatelessWidget {
   const TabHeader({
     super.key,
     required this.title,
     this.subtitle,
     this.actions,
-    this.sliver = false,
   });
   final String title;
   final String? subtitle;
   final List<Widget>? actions;
-  final bool sliver;
-  @override
-  Size get preferredSize => const Size.fromHeight(72);
+  static const double toolbarHeight = 72;
 
   @override
   Widget build(BuildContext context) {
@@ -39,17 +36,10 @@ class TabHeader extends StatelessWidget implements PreferredSizeWidget {
           ),
       ],
     );
-    if (sliver) {
-      return SliverAppBar(
-        toolbarHeight: preferredSize.height,
-        floating: true,
-        snap: true,
-        title: heading,
-        actions: actions,
-      );
-    }
-    return AppBar(
-      toolbarHeight: preferredSize.height,
+    return SliverAppBar(
+      toolbarHeight: toolbarHeight,
+      floating: true,
+      snap: true,
       title: heading,
       actions: actions,
     );

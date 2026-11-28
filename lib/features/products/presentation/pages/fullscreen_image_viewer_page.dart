@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/product_image_sizes.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:iran_shop_hub/core/design_system/app_tokens.dart';
 import 'package:iran_shop_hub/core/design_system/widgets/product_artwork_provider.dart';
@@ -70,8 +71,8 @@ class _FullscreenImageViewerPageState extends State<FullscreenImageViewerPage> {
                   productId: widget.productId,
                   imageIndex: img.index,
                   categoryId: widget.categoryId,
-                  targetWidth: 1100,
-                  targetHeight: 1100,
+                  targetWidth: ProductImageSizes.fullscreen,
+                  targetHeight: ProductImageSizes.fullscreen,
                   primaryColorHex: img.primaryColorHex,
                   accentColorHex: img.accentColorHex,
                 ),

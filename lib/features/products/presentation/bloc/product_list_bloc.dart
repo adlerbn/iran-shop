@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/features/products/domain/catalog_defaults.dart';
 import 'package:iran_shop_hub/features/products/domain/usecases/watch_favorite_ids_use_case.dart';
 import 'package:iran_shop_hub/features/products/domain/usecases/get_catalog_count_use_case.dart';
 import 'package:iran_shop_hub/features/products/domain/usecases/get_price_bounds_use_case.dart';
@@ -62,7 +63,8 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   int _queryRevision = 0;
   int _searchRevision = 0;
 
-  static const int pageSize = 20;
+  static const _searchDebounce = Duration(milliseconds: 280);
+  static const int pageSize = CatalogDefaults.pageSize;
 
   Future<void> _onStarted(
     ProductListStarted event,
@@ -89,10 +91,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
         emit(metadata);
         return;
       }
-      final firstPage = await _searchProducts(
-        filter: state.filter,
-        page: 0,
-      );
+      final firstPage = await _searchProducts(filter: state.filter, page: 0);
 
       if (revision != _queryRevision) {
         emit(
@@ -185,7 +184,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   ) async {
     // Debounce typing to prevent redundant SQLite FTS/LIKE queries per keystroke.
     final searchRevision = ++_searchRevision;
-    await Future<void>.delayed(const Duration(milliseconds: 280));
+    await Future<void>.delayed(_searchDebounce);
     if (emit.isDone || searchRevision != _searchRevision) return;
     final updatedFilter = state.filter.copyWith(query: event.query);
     await _reloadFirstPage(updatedFilter, emit);
@@ -230,10 +229,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       ),
     );
     try {
-      final result = await _searchProducts(
-        filter: filter,
-        page: 0,
-      );
+      final result = await _searchProducts(filter: filter, page: 0);
       if (emit.isDone || revision != _queryRevision) return;
       emit(
         state.copyWith(

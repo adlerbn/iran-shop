@@ -1,3 +1,4 @@
+import 'package:iran_shop_hub/core/design_system/product_image_sizes.dart';
 import 'package:tabler_icons_next/tabler_icons_next.dart' as tabler;
 import 'package:iran_shop_hub/core/design_system/widgets/app_icon.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
@@ -35,7 +36,7 @@ class ProductCard extends StatelessWidget {
             productId: product.id,
             categoryId: product.categoryId,
             networkUrl: product.thumbnailUrl,
-            targetSize: 280,
+            targetSize: ProductImageSizes.card,
             borderRadius: BorderRadius.circular(AppRadius.sm),
           ),
         ),
