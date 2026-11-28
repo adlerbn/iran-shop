@@ -4,7 +4,7 @@
 
 ## اجرای پروژه
 
-نسخهٔ Flutter در `.fvmrc` روی `3.50.1` تنظیم شده است. برای Android به SDK با API 37 و ابزار ساخت سازگار با Java 17 نیاز دارید. برای iOS از macOS و Xcode استفاده کنید. اجرای نسخه روی آیفون فیزیکی به انتخاب تیم توسعه و امضای برنامه نیاز دارد.
+نسخهٔ Flutter در `.fvmrc` روی `3.50.1` تنظیم شده است. برای Android به SDK با API 37 و ابزار ساخت سازگار با Java 17 نیاز دارید. برای iOS از macOS و Xcode استفاده کنید. اجرای دستورهای زیر به نصب FVM نیاز دارد. اجرای نسخه روی آیفون فیزیکی با تنظیمات پوش فعلی به تیمی با قابلیت Push Notifications و پروفایل امضای آن نیاز دارد. برای اجرای محلی می‌توانید شبیه‌ساز iOS را انتخاب کنید.
 
 از ریشهٔ مخزن اجرا کنید.
 
@@ -33,6 +33,7 @@ fvm flutter run -d <device-id>
 ## تست، تولید کد و ساخت APK
 
 ```bash
+(cd tool/launcher_icons && ../../.fvm/flutter_sdk/bin/dart pub get)
 fvm flutter analyze
 fvm flutter test --reporter expanded
 fvm flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols/android
