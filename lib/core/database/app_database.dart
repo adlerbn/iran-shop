@@ -19,9 +19,7 @@ class AppDatabase extends _$AppDatabase {
   static QueryExecutor _openConnection() {
     return driftDatabase(
       name: 'iran_shop_hub_v1',
-      native: const DriftNativeOptions(
-        
-      ),
+      native: const DriftNativeOptions(shareAcrossIsolates: true),
     );
   }
 }

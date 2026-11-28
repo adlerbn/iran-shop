@@ -16,29 +16,31 @@ class DriftNotificationsRepository implements NotificationsRepository {
       ..orderBy([(n) => OrderingTerm.desc(n.receivedAt)]);
 
     return query.watch().map(
-          (rows) => rows
-              .map(
-                (row) => AppNotification(
-                  id: row.id,
-                  title: row.title,
-                  body: row.body,
-                  type: NotificationType.values.firstWhere(
-                    (t) => t.name == row.type,
-                    orElse: () => NotificationType.general,
-                  ),
-                  receivedAt: row.receivedAt,
-                  isRead: row.isRead,
-                  productId: row.productId,
-                  topicId: row.topicId,
-                ),
-              )
-              .toList(growable: false),
-        );
+      (rows) => rows
+          .map(
+            (row) => AppNotification(
+              id: row.id,
+              title: row.title,
+              body: row.body,
+              type: NotificationType.values.firstWhere(
+                (t) => t.name == row.type,
+                orElse: () => NotificationType.general,
+              ),
+              receivedAt: row.receivedAt,
+              isRead: row.isRead,
+              productId: row.productId,
+              topicId: row.topicId,
+            ),
+          )
+          .toList(growable: false),
+    );
   }
 
   @override
   Future<void> addNotification(AppNotification notification) async {
-    await _db.into(_db.notifications).insertOnConflictUpdate(
+    await _db
+        .into(_db.notifications)
+        .insert(
           NotificationsCompanion.insert(
             id: notification.id,
             title: notification.title,
@@ -49,13 +51,16 @@ class DriftNotificationsRepository implements NotificationsRepository {
             productId: Value(notification.productId),
             topicId: Value(notification.topicId),
           ),
+          mode: InsertMode.insertOrIgnore,
         );
+    if (notification.isRead) await markAsRead(notification.id);
   }
 
   @override
   Future<void> markAsRead(String id) async {
-    await (_db.update(_db.notifications)..where((n) => n.id.equals(id)))
-        .write(const NotificationsCompanion(isRead: Value(true)));
+    await (_db.update(_db.notifications)..where((n) => n.id.equals(id))).write(
+      const NotificationsCompanion(isRead: Value(true)),
+    );
   }
 
   @override

@@ -1,3 +1,6 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:iran_shop_hub/features/notifications/data/services/handle_background_message.dart';
+import 'package:iran_shop_hub/core/design_system/product_image_sizes.dart';
 import 'package:iran_shop_hub/l10n/app_language.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -14,12 +17,13 @@ Future<void> main() async {
 
   // Bound the Flutter image cache to prevent OOM when browsing 100-300 image galleries.
   PaintingBinding.instance.imageCache
-    ..maximumSize = 220
-    ..maximumSizeBytes = 80 << 20; // 80 MB
+    ..maximumSize = ProductImageSizes.cacheEntries
+    ..maximumSizeBytes = ProductImageSizes.cacheBytes;
 
   var firebaseAvailable = false;
   try {
     await Firebase.initializeApp();
+    FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
     firebaseAvailable = true;
   } catch (e) {
     debugPrint(
@@ -37,7 +41,8 @@ Future<void> main() async {
 
   final notificationRoute = await getIt<NotificationService>().initialize();
 
-  final initialRoute = notificationRoute ?? await getIt<DeepLinkService>().getInitialRoute();
+  final initialRoute =
+      notificationRoute ?? await getIt<DeepLinkService>().getInitialRoute();
 
   runApp(IranShopHubApp(initialRoute: initialRoute));
 }
