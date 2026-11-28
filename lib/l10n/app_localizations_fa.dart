@@ -177,7 +177,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chooseADemoAccountBelowOrEnter =>
-      'برای تست سریع یکی از حساب‌های آماده زیر را انتخاب کنید یا ایمیل دلخواه وارد نمایید.';
+      'یکی از دو حساب آزمایشی را انتخاب کنید یا ایمیل و رمز همان حساب را وارد کنید.';
+
+  @override
+  String get invalidCredentials => 'ایمیل یا رمز عبور اشتباه است.';
 
   @override
   String get enterAValidEmailAddress => 'ایمیل معتبر وارد کنید';

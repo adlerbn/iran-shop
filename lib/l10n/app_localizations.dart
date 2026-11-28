@@ -348,8 +348,14 @@ abstract class AppLocalizations {
   /// No description provided for @chooseADemoAccountBelowOrEnter.
   ///
   /// In en, this message translates to:
-  /// **'Choose a demo account below or enter your own email address.'**
+  /// **'Choose a demo account or enter its email and password.'**
   String get chooseADemoAccountBelowOrEnter;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get invalidCredentials;
 
   /// No description provided for @enterAValidEmailAddress.
   ///

@@ -38,51 +38,55 @@ void main() {
     expect(reseeded, isFalse);
   });
 
-  test('paginates products in pages of 20 with no duplicate IDs across pages',
-      () async {
-    final p0 = await productRepo.fetchProductsPage(
-      filter: const ProductFilter(),
-      page: 0,
-    );
-    final p1 = await productRepo.fetchProductsPage(
-      filter: const ProductFilter(),
-      page: 1,
-    );
+  test(
+    'paginates products in pages of 20 with no duplicate IDs across pages',
+    () async {
+      final p0 = await productRepo.fetchProductsPage(
+        filter: const ProductFilter(),
+        page: 0,
+      );
+      final p1 = await productRepo.fetchProductsPage(
+        filter: const ProductFilter(),
+        page: 1,
+      );
 
-    expect(p0.items.length, 20);
-    expect(p1.items.length, 20);
-    expect(p0.hasMore, isTrue);
+      expect(p0.items.length, 20);
+      expect(p1.items.length, 20);
+      expect(p0.hasMore, isTrue);
 
-    final ids0 = p0.items.map((e) => e.id).toSet();
-    final ids1 = p1.items.map((e) => e.id).toSet();
-    expect(ids0.intersection(ids1), isEmpty);
-  });
+      final ids0 = p0.items.map((e) => e.id).toSet();
+      final ids1 = p1.items.map((e) => e.id).toSet();
+      expect(ids0.intersection(ids1), isEmpty);
+    },
+  );
 
-  test('supports simultaneous search, category, price range, and sorting',
-      () async {
-    const filter = ProductFilter(
-      query: 'هدفون',
-      categoryIds: {'electronics'},
-      minPrice: 1000000,
-      maxPrice: 20000000,
-      sortBy: ProductSortBy.priceAsc,
-    );
+  test(
+    'supports simultaneous search, category, price range, and sorting',
+    () async {
+      const filter = ProductFilter(
+        query: 'هدفون',
+        categoryIds: {'electronics'},
+        minPrice: 1000000,
+        maxPrice: 20000000,
+        sortBy: ProductSortBy.priceAsc,
+      );
 
-    final result = await productRepo.fetchProductsPage(
-      filter: filter,
-      page: 0,
-    );
+      final result = await productRepo.fetchProductsPage(
+        filter: filter,
+        page: 0,
+      );
 
-    expect(result.items, isNotEmpty);
-    for (var i = 0; i < result.items.length; i++) {
-      final item = result.items[i];
-      expect(item.categoryId, 'electronics');
-      expect(item.price, inInclusiveRange(1000000, 20000000));
-      if (i > 0) {
-        expect(item.price, greaterThanOrEqualTo(result.items[i - 1].price));
+      expect(result.items, isNotEmpty);
+      for (var i = 0; i < result.items.length; i++) {
+        final item = result.items[i];
+        expect(item.categoryId, 'electronics');
+        expect(item.price, inInclusiveRange(1000000, 20000000));
+        if (i > 0) {
+          expect(item.price, greaterThanOrEqualTo(result.items[i - 1].price));
+        }
       }
-    }
-  });
+    },
+  );
 
   test('delivers 100 to 300 images simultaneously in ProductDetail', () async {
     for (final id in [1, 17, 250, 5432, 10500]) {
@@ -122,6 +126,43 @@ void main() {
     await cartRepo.clearCart();
   });
 
+  test('demo login requires an exact password and a known email', () async {
+    SharedPreferences.setMockInitialValues({
+      'iran_shop_hub_auth_user_v1': '{"id":"legacy"}',
+    });
+    final repo = LocalAuthRepository(
+      prefs: await SharedPreferences.getInstance(),
+    );
+    expect(await repo.getCurrentUser(), isNull);
+    for (final pair in [
+      ('ali@iranshop.ir', 'wrong-password'),
+      ('unknown@example.com', 'password123'),
+      ('sara@iranshop.ir', 'password123 '),
+    ]) {
+      expect(await repo.login(email: pair.$1, password: pair.$2), isNull);
+      expect(await repo.getCurrentUser(), isNull);
+    }
+    expect(
+      (await repo.login(
+        email: ' SARA@IRANSHOP.IR ',
+        password: 'password123',
+      ))?.email,
+      'sara@iranshop.ir',
+    );
+  });
+
+  test('invalid stored profiles restore as a signed-out session', () async {
+    for (final raw in ['{', '[]', '{"fullName":""}']) {
+      SharedPreferences.setMockInitialValues({
+        'iran_shop_hub_auth_user_v2': raw,
+      });
+      final repo = LocalAuthRepository(
+        prefs: await SharedPreferences.getInstance(),
+      );
+      expect(await repo.getCurrentUser(), isNull);
+    }
+  });
+
   test('LocalAuthRepository persists user session across instances', () async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
@@ -133,7 +174,7 @@ void main() {
       email: 'ali@iranshop.ir',
       password: 'password123',
     );
-    expect(user.fullName, 'علی رضایی');
+    expect(user?.fullName, 'علی رضایی');
 
     // Simulate app restart with a fresh repository instance sharing prefs.
     final auth2 = LocalAuthRepository(prefs: prefs);

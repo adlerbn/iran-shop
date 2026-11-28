@@ -8,7 +8,7 @@ abstract interface class AuthRepository {
 
   Future<UserProfile?> getCurrentUser();
 
-  Future<UserProfile> login({
+  Future<UserProfile?> login({
     required String email,
     required String password,
   });

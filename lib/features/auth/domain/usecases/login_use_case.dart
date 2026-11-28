@@ -9,11 +9,12 @@ class LoginUseCase {
   final AnalyticsService _analytics;
   final AuthRepository _source;
 
-  Future<UserProfile> call({
+  Future<UserProfile?> call({
     required String email,
     required String password,
   }) async {
     final user = await _source.login(email: email, password: password);
+    if (user == null) return null;
     await _analytics.logAuthEvent(isLogin: true, userId: user.id);
     return user;
   }

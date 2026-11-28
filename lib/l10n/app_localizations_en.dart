@@ -177,7 +177,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseADemoAccountBelowOrEnter =>
-      'Choose a demo account below or enter your own email address.';
+      'Choose a demo account or enter its email and password.';
+
+  @override
+  String get invalidCredentials => 'Incorrect email or password.';
 
   @override
   String get enterAValidEmailAddress => 'Enter a valid email address';
