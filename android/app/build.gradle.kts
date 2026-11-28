@@ -6,7 +6,19 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val releaseStore = providers.environmentVariable("IRAN_SHOP_KEYSTORE")
+val releasePassword = providers.environmentVariable("IRAN_SHOP_KEYSTORE_PASSWORD")
+
 android {
+    signingConfigs {
+        create("release") {
+            storeFile = releaseStore.orNull?.let { file(it) }
+            storePassword = releasePassword.orNull
+            keyAlias = "iran-shop"
+            keyPassword = releasePassword.orNull
+        }
+    }
+
     namespace = "com.iranshop.hub.iran_shop_hub"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
@@ -34,9 +46,18 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+        }
+    }
+}
+
+// Fail explicitly before assembling an unsigned distribution APK.
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    doFirst {
+        check(releaseStore.isPresent && releasePassword.isPresent) {
+            "Set IRAN_SHOP_KEYSTORE and IRAN_SHOP_KEYSTORE_PASSWORD to sign the release."
         }
     }
 }

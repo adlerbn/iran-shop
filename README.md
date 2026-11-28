@@ -35,10 +35,10 @@ fvm flutter run -d <device-id>
 ```bash
 fvm flutter analyze
 fvm flutter test --reporter expanded
-fvm flutter build apk --release
+fvm flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols/android
 ```
 
-خروجی Android در `build/app/outputs/flutter-apk/app-release.apk` قرار می‌گیرد. تنظیم فعلی Release برای تحویل آزمایشی از کلید debug استفاده می‌کند. پس از تغییر مدل‌های Drift یا ثبت وابستگی‌ها، `fvm dart run build_runner build` و پس از ویرایش ترجمه‌ها، `fvm flutter gen-l10n` را اجرا کنید.
+برای ساخت APK امضاشده، مسیر keystore را در `IRAN_SHOP_KEYSTORE` و رمز آن را در `IRAN_SHOP_KEYSTORE_PASSWORD` تنظیم کنید. نمادهای Dart در `build/symbols/android` برای خواندن گزارش خطا نگهداری می‌شوند. نام کلید `iran-shop` است. کلید و رمز بیرون از مخزن نگهداری می‌شوند. خروجی‌های جداگانه در `build/app/outputs/flutter-apk/` قرار می‌گیرند. برای گوشی‌های ARM64، فایل `app-arm64-v8a-release.apk` را نصب کنید. نسخهٔ امضاشده با کلید جدید روی نصب قبلی با کلید debug به‌صورت به‌روزرسانی نصب نمی‌شود. پس از تغییر مدل‌های Drift یا ثبت وابستگی‌ها، `fvm dart run build_runner build` و پس از ویرایش ترجمه‌ها، `fvm flutter gen-l10n` را اجرا کنید.
 
 ## بررسی لینک محصول
 
